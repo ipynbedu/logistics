@@ -1,0 +1,1819 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>창고 물류 · 클릭센스 상관관계</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/opt.css"></head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span class="mark">Q</span><span>클릭센스 상관관계 시각화 · 옵션 편집판</span></a>
+<nav class="tabs"><a href="index.html" class="">요약</a><a href="supply.html" class="">공급 물류</a><a href="warehouse.html" class="on">창고 물류</a><a href="water.html" class="">하천·수위</a><a href="cert.html" class="">증명서·문서 검증</a><a href="semi.html" class="">반도체</a><a href="tax.html" class="">세금 징수</a><a href="catalog.html" class="dict ">📚 데이터 사전</a><a href="../클릭센스_머신러닝_보고서_20261205/index.html" class="dict">🤖 머신러닝 보고서</a></nav>
+<button class="theme" type="button" title="밝게/어둡게">◐</button></header>
+<div class="layout with-nav"><aside class="side"><p class="side-title">데이터셋</p><a href="#d-wh_med"><span>의료 물자 창고 재고관리 (국가·지역·군 단위)</span><i>2</i></a><a href="#d-wh_sample"><span>창고 재고 층화 표본 (210건)</span><i>1</i></a><a href="#d-retail"><span>UCI 온라인 소매 거래 II (2009–2010)</span><i>2</i></a><a href="#d-icn_wh"><span>인천광역시 물류창고업체 현황</span><i>1</i></a><a href="#d-suhyup_stock"><span>수협 조합창고 품목별 재고</span><i>1</i></a><a href="#d-post_center"><span>우체국 물류센터별 처리물류량</span><i>1</i></a><a href="#d-agri_store"><span>정부 비축농산물 보관시설</span><i>1</i></a><a href="#d-spill_stock"><span>해양 방제물품 재고수량</span><i>1</i></a></aside><main><div class="hero small"><p class="eyebrow">2_창고물류</p><h1>창고 물류</h1><p>데이터셋 8개 · 차트 10개. 차트 아래의 접힌 칸에 클릭센스 표현식·시각화 JSON·미리보기 재현 스크립트가 있어요.</p></div><section class="dataset" id="d-wh_med">
+  <div class="ds-head">
+    <h2>의료 물자 창고 재고관리 (국가·지역·군 단위)</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>30,000</span><span class="chip"><b>열</b>36</span><span class="chip"><b>차트</b>2</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>의료 물자 창고 재고관리 (국가·지역·군 단위)(HF__electricsheepafrica__warehouse-inventory-management) · 원본 10,000행 · 필드 38개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>재고 정확도(%)(inventory_accuracy_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">523</td><td class="num">0%</td><td><span class="sv">81.8</span><span class="sv">100.0</span><span class="sv">85.5</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>직원 수(staff_count)</td><td><span class="fk fk-n">숫자</span></td><td class="num">47</td><td class="num">0%</td><td><span class="sv">44</span><span class="sv">34</span><span class="sv">36</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>완전 처리 주문 수(orders_fulfilled_complete)</td><td><span class="fk fk-n">숫자</span></td><td class="num">63</td><td class="num">0%</td><td><span class="sv">47</span><span class="sv">32</span><span class="sv">35</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>창고 면적(㎡)(warehouse_size_sqm)</td><td><span class="fk fk-n">숫자</span></td><td class="num">4,775</td><td class="num">0%</td><td><span class="sv">3440</span><span class="sv">4768</span><span class="sv">5348</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>창고 단계(warehouse_level)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">1</td><td class="num">0%</td><td><span class="sv">국가 중앙창고(national_CMS)</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>공간 활용률(%)(capacity_utilisation_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">662</td><td class="num">0%</td><td><span class="sv">70.6</span><span class="sv">94.8</span><span class="sv">99.5</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>연도(year)</td><td><span class="fk fk-n">숫자</span></td><td class="num">4</td><td class="num">0%</td><td><span class="sv">2024</span><span class="sv">2022</span><span class="sv">2023</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>유효기간 경과 재고액(USD)(expired_stock_value_usd)</td><td><span class="fk fk-n">숫자</span></td><td class="num">6,570</td><td class="num">0%</td><td><span class="sv">769.0</span><span class="sv">1610.0</span><span class="sv">648.0</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>파손 재고액(USD)(damaged_goods_value_usd)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,795</td><td class="num">0%</td><td><span class="sv">46.0</span><span class="sv">439.0</span><span class="sv">542.0</span></td></tr><tr><td class="fn">번호(id)</td><td><span class="fk fk-n">숫자</span></td><td class="num">10,000</td><td class="num">0%</td><td><span class="sv">1</span><span class="sv">2</span><span class="sv">3</span></td></tr><tr><td class="fn">창고 ID(warehouse_id)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">99</td><td class="num">0%</td><td><span class="sv">WH_0009</span><span class="sv">WH_0007</span><span class="sv">WH_0077</span></td></tr><tr><td class="fn">지역 유형(region_type)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">3</td><td class="num">0%</td><td><span class="sv">rural</span><span class="sv">peri_urban</span><span class="sv">urban</span></td></tr><tr><td class="fn">창고관리시스템 보유(has_WMS)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1</td><td class="num">0%</td><td><span class="sv">1</span></td></tr><tr><td class="fn">온도 감시 보유(has_temperature_monitoring)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1</td><td class="num">0%</td><td><span class="sv">1</span></td></tr></tbody></table></div><p class="fmore">원본 필드 38개 중 주요 14개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>2_창고물류/HF__electricsheepafrica__warehouse-inventory-management/data/*.csv</code></li></ul></details>
+  <p class="note">HF__rishirajpathak 폴더는 같은 파일의 사본이라 제외했어요.</p>
+  <div class="grid"><article class="card" id="c-wh_med-3" data-chart="wh_med-3">
+  <header><span class="kind kind-bar">막대</span><h3>창고 단계(warehouse_level)별 평균 공간 활용률(%)(capacity_utilisation_pct)</h3></header>
+  <p class="meaning"><span>💡</span>국가 중앙창고는 85% 차 있고 군 단위 창고는 40%만 써요 — 재고가 위에만 쌓이고 현장까지 내려가지 않는다는 뜻이에요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.61</span><span class="chip"><b>건수</b>30,000</span><span class="chip"><b>범주 수</b>3</span></div>
+  <ul class="insight"><li>창고 단계(warehouse_level)에 따라 평균 공간 활용률(%)(capacity_utilisation_pct)이(가) 뚜렷하게 달라요 (η² = 0.61: 공간 활용률(%)(capacity_utilisation_pct) 차이의 61%를 창고 단계(warehouse_level)로 설명).</li><li>가장 높은 &#x27;국가 중앙창고(national_CMS)&#x27;는 84.91, 가장 낮은 &#x27;군 단위 창고(district_store)&#x27;는 39.94로 2.1배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="wh_med-3" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 창고 단계(warehouse_level)
+[warehouse_level]
+// 측정값 1: 평균 공간 활용률(%)(capacity_utilisation_pct)  (원본 행 데이터 기준)
+Avg([capacity_utilisation_pct])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 공간 활용률(%)(capacity_utilisation_pct)
+Sum([capacity_utilisation_pct 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;창고 단계(warehouse_level)별 평균 공간 활용률(%)(capacity_utilisation_pct)&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.61 · n 30,000&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[warehouse_level]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;창고 단계(warehouse_level)&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([capacity_utilisation_pct])&quot;,
+          &quot;qLabel&quot;: &quot;평균 공간 활용률(%)(capacity_utilisation_pct)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;창고 단계(warehouse_level)&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[wh_med_미리보기3]:
+LOAD * INLINE [
+warehouse_level, capacity_utilisation_pct 합계, 건수
+국가 중앙창고(national_CMS), 849054, 10000
+지역 창고(regional_warehouse), 651695, 10000
+군 단위 창고(district_store), 399385, 10000
+];</code></pre></details>
+  </div>
+</article><article class="card" id="c-wh_med-1" data-chart="wh_med-1">
+  <header><span class="kind kind-scatter">산점도</span><h3>직원 수(staff_count) ↔ 재고 정확도(%)(inventory_accuracy_pct)</h3></header>
+  <p class="meaning"><span>💡</span>직원이 많은 창고일수록 재고 기록이 정확해요 — 재고 정확도는 시스템보다 사람 손에 달려 있어요.</p>
+  <div class="chips"><span class="chip"><b>순위상관 ρ</b>0.84</span><span class="chip"><b>선형상관 r</b>0.82</span><span class="chip"><b>건수</b>30,000</span></div>
+  <ul class="insight"><li>직원 수(staff_count)와(과) 재고 정확도(%)(inventory_accuracy_pct)는 매우 강한 양(+)의 관계예요 (스피어만 ρ = 0.84, 피어슨 r = 0.82, n = 30,000).</li><li>재고 정확도(%)(inventory_accuracy_pct) 상위 25% 구간의 평균 직원 수(staff_count)는 38.38, 하위 25% 구간은 3.56예요.</li><li>점은 무작위 240개 표본이에요 (상관계수는 전체 30,000건으로 계산).</li><li>점 색: 빨강 = 세로축 값 상위 25%, 파랑 = 하위 25%, 보라 = 가운데.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="wh_med-1" data-height="360" style="min-height:360px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 표본 점
+[행번호]
+// 측정값 1: 재고 정확도(%)(inventory_accuracy_pct)  (원본 행 데이터 기준)
+Avg([inventory_accuracy_pct])
+// 측정값 2: 직원 수(staff_count)  (원본 행 데이터 기준)
+Avg([staff_count])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 재고 정확도(%)(inventory_accuracy_pct)
+Sum([inventory_accuracy_pct])
+// 직원 수(staff_count)
+Sum([staff_count])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;scatterplot&quot;
+  },
+  &quot;visualization&quot;: &quot;scatterplot&quot;,
+  &quot;title&quot;: &quot;직원 수(staff_count) ↔ 재고 정확도(%)(inventory_accuracy_pct)&quot;,
+  &quot;subtitle&quot;: &quot;ρ 0.84 · r 0.82&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[행번호]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;표본 점&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([inventory_accuracy_pct])&quot;,
+          &quot;qLabel&quot;: &quot;재고 정확도(%)(inventory_accuracy_pct)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qAttributeExpressions&quot;: [
+          {
+            &quot;qExpression&quot;: &quot;If(Avg([staff_count]) &gt;= 35, RGB(240,68,82), If(Avg([staff_count]) &lt;= 4, RGB(49,130,246), RGB(139,92,246)))&quot;,
+            &quot;id&quot;: &quot;colorByExpression&quot;,
+            &quot;label&quot;: &quot;값 구간 색&quot;
+          }
+        ]
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([staff_count])&quot;,
+          &quot;qLabel&quot;: &quot;직원 수(staff_count)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 3,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byExpression&quot;,
+    &quot;expressionIsColor&quot;: true,
+    &quot;useBaseColors&quot;: &quot;off&quot;
+  }
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[wh_med_미리보기1]:
+LOAD * INLINE [
+점, inventory_accuracy_pct, staff_count
+1, 71.7, 38
+2, 22, 5
+3, 25.4, 3
+4, 26.4, 1
+5, 75, 39
+6, 80.8, 39
+7, 90.2, 33
+8, 84.2, 33
+9, 56, 7
+10, 50.8, 8
+11, 58.5, 5
+12, 32.1, 4
+13, 90.8, 34
+14, 52.5, 21
+15, 57.3, 6
+16, 50.8, 13
+17, 13.2, 3
+18, 67, 20
+19, 32.1, 5
+20, 60.3, 18
+21, 69.9, 16
+22, 84.5, 48
+23, 83.9, 36
+24, 92.3, 36
+25, 86.8, 31
+26, 10, 3
+27, 44.8, 16
+28, 91.8, 40
+29, 23.6, 2
+30, 81.7, 30
+31, 14.3, 2
+32, 10, 4
+33, 17.8, 1
+34, 81.4, 42
+35, 52.8, 2
+36, 23.5, 4
+37, 21, 3
+38, 49.4, 13
+39, 36.4, 1
+40, 40.9, 18
+41, 92.5, 34
+42, 62, 38
+43, 30.4, 2
+44, 47.6, 9
+45, 85.5, 42
+46, 36.6, 20
+47, 100, 37
+48, 80.2, 47
+49, 88.8, 36
+50, 68, 54
+51, 96.1, 31
+52, 63.2, 12
+53, 28.5, 8
+54, 48.1, 14
+55, 94.5, 42
+56, 31.1, 2
+57, 69.6, 14
+58, 82.2, 46
+59, 33.9, 1
+60, 58.2, 12
+61, 66.3, 15
+62, 45.1, 9
+63, 79.6, 36
+64, 34.6, 2
+65, 25.2, 4
+66, 23.8, 6
+67, 67.7, 11
+68, 55.6, 11
+69, 79.7, 46
+70, 52.6, 8
+71, 80, 41
+72, 100, 40
+73, 24.7, 4
+74, 59.7, 14
+75, 90.4, 40
+76, 91.3, 34
+77, 87.8, 33
+78, 43.6, 2
+79, 58.4, 8
+80, 26.8, 2
+81, 40.4, 4
+82, 59.3, 21
+83, 28.6, 1
+84, 79.4, 33
+85, 100, 41
+86, 43.8, 15
+87, 28.7, 4
+88, 66.8, 19
+89, 44.8, 16
+90, 78.3, 43
+91, 82.4, 48
+92, 74.4, 11
+93, 10, 1
+94, 85.4, 50
+95, 22.1, 9
+96, 82.8, 44
+97, 96.4, 46
+98, 26.6, 1
+99, 23.3, 2
+100, 35.5, 16
+101, 31.8, 5
+102, 50, 12
+103, 36.3, 11
+104, 72.4, 11
+105, 69, 32
+106, 51.6, 15
+107, 81.8, 45
+108, 74.2, 40
+109, 81.9, 43
+110, 59.2, 9
+111, 42.9, 10
+112, 52.6, 13
+113, 10.9, 3
+114, 55.2, 12
+115, 41.9, 16
+116, 33.6, 1
+117, 17.1, 6
+118, 48.2, 12
+119, 81.2, 9
+120, 27.9, 2
+121, 16.3, 4
+122, 29.7, 3
+123, 44.8, 14
+124, 64, 17
+125, 89.3, 29
+126, 53.3, 13
+127, 60.1, 14
+128, 70.5, 42
+129, 92.5, 29
+130, 45.1, 11
+131, 59.7, 10
+132, 94.5, 34
+133, 79.2, 10
+134, 100, 26
+135, 41.4, 16
+136, 44.5, 10
+137, 53.3, 14
+138, 73.2, 42
+139, 13.3, 3
+140, 84.3, 45
+141, 92.9, 34
+142, 10, 3
+143, 48, 15
+144, 74, 39
+145, 64.9, 10
+146, 27, 13
+147, 100, 42
+148, 89.3, 34
+149, 75.2, 41
+150, 52.1, 3
+151, 31.6, 1
+152, 21.4, 2
+153, 79.6, 47
+154, 51.5, 7
+155, 73.2, 43
+156, 61.1, 15
+157, 65, 15
+158, 49.6, 19
+159, 84, 47
+160, 76, 40
+161, 25.3, 1
+162, 68.7, 36
+163, 49.3, 10
+164, 80.8, 36
+165, 38.1, 18
+166, 36.3, 7
+167, 81, 36
+168, 33.6, 2
+169, 42.6, 1
+170, 86.2, 40
+171, 11.2, 3
+172, 78.2, 32
+173, 49.9, 8
+174, 73, 39
+175, 42.4, 10
+176, 85.4, 45
+177, 100, 38
+178, 40, 12
+179, 18.5, 4
+180, 12.5, 5
+181, 36, 11
+182, 71.6, 39
+183, 43.6, 2
+184, 62.2, 9
+185, 56.4, 11
+186, 66.7, 12
+187, 80.3, 11
+188, 80.5, 13
+189, 37.4, 2
+190, 44.4, 3
+191, 55.9, 12
+192, 63.4, 43
+193, 65.5, 39
+194, 53, 1
+195, 31.3, 3
+196, 100, 50
+197, 34.3, 4
+198, 33.2, 1
+199, 23.4, 6
+200, 15.3, 7
+201, 20.2, 2
+202, 66.5, 14
+203, 71.5, 35
+204, 91.8, 40
+205, 79.9, 55
+206, 72.3, 35
+207, 69.4, 21
+208, 30.5, 2
+209, 30.8, 4
+210, 23.5, 6
+211, 59.5, 47
+212, 23.2, 1
+213, 38.6, 2
+214, 37.6, 1
+215, 65.8, 39
+216, 80.8, 45
+217, 45, 1
+218, 24.5, 7
+219, 10, 4
+220, 20.6, 1
+221, 26.3, 2
+222, 96.6, 49
+223, 13.9, 5
+224, 50.5, 7
+225, 92.2, 34
+226, 29.3, 5
+227, 29.3, 4
+228, 30.2, 6
+229, 24.6, 3
+230, 44.1, 17
+231, 44.9, 3
+232, 41, 16
+233, 57.5, 11
+234, 82.3, 35
+235, 52.9, 7
+236, 30.5, 1
+237, 27.8, 5
+238, 100, 33
+239, 71.6, 28
+240, 34, 3
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 분석용 CSV(data 폴더)를 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본: 2_창고물류/HF__electricsheepafrica__warehouse-inventory-management/data/*.csv
+// 원본은 압축·JSON·이미지처럼 Qlik이 바로 읽기 어려운 형식이거나 파생 열이 필요해 분석용 CSV(data 폴더)로 정리했어요.
+// &#x27;lib://시각화자료&#x27; 연결은 이 시각화 폴더를 가리키게 만든다.
+[wh_med]:
+LOAD
+    [inventory_accuracy_pct],
+    [staff_count],
+    [orders_fulfilled_complete],
+    [warehouse_size_sqm],
+    [warehouse_level],
+    [capacity_utilisation_pct],
+    [year],
+    [expired_stock_value_usd],
+    [damaged_goods_value_usd],
+    RowNo() AS [행번호]
+FROM [lib://시각화자료/data/wh_med.csv]
+(txt, utf8, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-wh_sample">
+  <div class="ds-head">
+    <h2>창고 재고 층화 표본 (210건)</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>210</span><span class="chip"><b>열</b>37</span><span class="chip"><b>차트</b>1</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>창고 재고 층화 표본 (210건)(HF__EnRaoufi__warehouse-inventory-stratified-sample) · 원본 210행 · 필드 39개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>완전 처리 주문 수(orders_fulfilled_complete)</td><td><span class="fk fk-n">숫자</span></td><td class="num">47</td><td class="num">0%</td><td><span class="sv">1</span><span class="sv">0</span><span class="sv">2</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>창고 면적(㎡)(warehouse_size_sqm)</td><td><span class="fk fk-n">숫자</span></td><td class="num">197</td><td class="num">0%</td><td><span class="sv">137</span><span class="sv">220</span><span class="sv">173</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>월 접수 주문 수(orders_received_month)</td><td><span class="fk fk-n">숫자</span></td><td class="num">51</td><td class="num">0%</td><td><span class="sv">9</span><span class="sv">5</span><span class="sv">2</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>직원 수(staff_count)</td><td><span class="fk fk-n">숫자</span></td><td class="num">44</td><td class="num">0%</td><td><span class="sv">2</span><span class="sv">3</span><span class="sv">1</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>비상 발전기 보유(has_generator_backup)</td><td><span class="fk fk-n">숫자</span></td><td class="num">2</td><td class="num">0%</td><td><span class="sv">아니오(False)</span><span class="sv">예(True)</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>연도(year)</td><td><span class="fk fk-n">숫자</span></td><td class="num">4</td><td class="num">0%</td><td><span class="sv">2023</span><span class="sv">2024</span><span class="sv">2021</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>유효기간 경과 재고액(USD)(expired_stock_value_usd)</td><td><span class="fk fk-n">숫자</span></td><td class="num">189</td><td class="num">0%</td><td><span class="sv">69</span><span class="sv">335</span><span class="sv">12</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>파손 재고액(USD)(damaged_goods_value_usd)</td><td><span class="fk fk-n">숫자</span></td><td class="num">154</td><td class="num">0%</td><td><span class="sv">12</span><span class="sv">24</span><span class="sv">51</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>공간 활용률(%)(capacity_utilisation_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">186</td><td class="num">0%</td><td><span class="sv">33.9</span><span class="sv">37.3</span><span class="sv">26.3</span></td></tr><tr><td class="fn">번호(id)</td><td><span class="fk fk-n">숫자</span></td><td class="num">131</td><td class="num">0%</td><td><span class="sv">1</span><span class="sv">16</span><span class="sv">21</span></td></tr><tr><td class="fn">창고 단계(warehouse_level)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">3</td><td class="num">0%</td><td><span class="sv">군 단위 창고(district_store)</span><span class="sv">국가 중앙창고(national_CMS)</span><span class="sv">지역 창고(regional_warehouse)</span></td></tr><tr><td class="fn">창고 ID(warehouse_id)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">88</td><td class="num">0%</td><td><span class="sv">WH_0009</span><span class="sv">WH_0067</span><span class="sv">WH_0071</span></td></tr><tr><td class="fn">지역 유형(region_type)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">3</td><td class="num">0%</td><td><span class="sv">rural</span><span class="sv">peri_urban</span><span class="sv">urban</span></td></tr><tr><td class="fn">창고관리시스템 보유(has_WMS)</td><td><span class="fk fk-n">숫자</span></td><td class="num">2</td><td class="num">0%</td><td><span class="sv">아니오(False)</span><span class="sv">예(True)</span></td></tr></tbody></table></div><p class="fmore">원본 필드 39개 중 주요 14개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>2_창고물류/HF__EnRaoufi__warehouse-inventory-stratified-sample/warehouse_sample.jsonl</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-wh_sample-3" data-chart="wh_sample-3">
+  <header><span class="kind kind-bar">막대</span><h3>비상 발전기 보유(has_generator_backup)별 평균 창고 면적(㎡)(warehouse_size_sqm)</h3></header>
+  <p class="meaning"><span>💡</span>비상 발전기는 큰 창고에만 있어요 — 정전 시 백신 같은 냉장 의약품은 작은 창고에서 먼저 위험해져요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.60</span><span class="chip"><b>건수</b>210</span><span class="chip"><b>범주 수</b>2</span></div>
+  <ul class="insight"><li>비상 발전기 보유(has_generator_backup)에 따라 평균 창고 면적(㎡)(warehouse_size_sqm)이(가) 뚜렷하게 달라요 (η² = 0.60: 창고 면적(㎡)(warehouse_size_sqm) 차이의 60%를 비상 발전기 보유(has_generator_backup)로 설명).</li><li>가장 높은 &#x27;예(True)&#x27;는 4,503, 가장 낮은 &#x27;아니오(False)&#x27;는 895.8로 5.0배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="wh_sample-3" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 비상 발전기 보유(has_generator_backup)
+[has_generator_backup]
+// 측정값 1: 평균 창고 면적(㎡)(warehouse_size_sqm)  (원본 행 데이터 기준)
+Avg([warehouse_size_sqm])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 창고 면적(㎡)(warehouse_size_sqm)
+Sum([warehouse_size_sqm 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;비상 발전기 보유(has_generator_backup)별 평균 창고 면적(㎡)(warehouse_size_sqm)&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.60 · n 210&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[has_generator_backup]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;비상 발전기 보유(has_generator_backup)&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([warehouse_size_sqm])&quot;,
+          &quot;qLabel&quot;: &quot;평균 창고 면적(㎡)(warehouse_size_sqm)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;비상 발전기 보유(has_generator_backup)&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[wh_sample_미리보기3]:
+LOAD * INLINE [
+has_generator_backup, warehouse_size_sqm 합계, 건수
+1, 378275, 84
+0, 112872, 126
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 분석용 CSV(data 폴더)를 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본: 2_창고물류/HF__EnRaoufi__warehouse-inventory-stratified-sample/warehouse_sample.jsonl
+// 원본은 파생 열이 필요해 분석용 CSV(data 폴더)로 정리했어요.
+// &#x27;lib://시각화자료&#x27; 연결은 이 시각화 폴더를 가리키게 만든다.
+[wh_sample]:
+LOAD
+    [orders_fulfilled_complete],
+    [warehouse_size_sqm],
+    [orders_received_month],
+    [staff_count],
+    [has_generator_backup],
+    [year],
+    [expired_stock_value_usd],
+    [damaged_goods_value_usd],
+    [capacity_utilisation_pct],
+    RowNo() AS [행번호]
+FROM [lib://시각화자료/data/wh_sample.csv]
+(txt, utf8, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-retail">
+  <div class="ds-head">
+    <h2>UCI 온라인 소매 거래 II (2009–2010)</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>525,461</span><span class="chip"><b>열</b>5</span><span class="chip"><b>차트</b>2</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>UCI 온라인 소매 거래 II (2009–2010)(UCI_OnlineRetailII) · 원본 525,461행 · 필드 3개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>수량(Quantity)</td><td><span class="fk fk-n">숫자</span></td><td class="num">94</td><td class="num">0%</td><td><span class="sv">6</span><span class="sv">3</span><span class="sv">48</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>금액</td><td><span class="fk fk-n">숫자</span></td><td class="num">674</td><td class="num">0%</td><td><span class="sv">47.7</span><span class="sv">6.300000000000001</span><span class="sv">26.4</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>송장일(InvoiceDate)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">3,729</td><td class="num">0%</td><td><span class="sv">2010-10-14 12:54:00</span><span class="sv">2010-11-07 16:29:00</span><span class="sv">2010-10-03 14:08:00</span></td></tr></tbody></table></div><p class="fmore">원본 필드 3개 중 주요 3개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>2_창고물류/UCI_OnlineRetailII/online_retail_II.zip</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-retail-2" data-chart="retail-2">
+  <header><span class="kind kind-combo">콤보</span><h3>월별 건수와 평균 수량(Quantity) 추이</h3></header>
+  <p class="meaning"><span>💡</span>연말(12월)엔 주문 건수는 늘지만 한 번에 사는 수량은 줄어요 — 선물용 소량 주문이 몰리는 시기예요.</p>
+  <div class="chips"><span class="chip"><b>기간</b>13개 월</span><span class="chip"><b>추세 ρ</b>-0.46</span></div>
+  <ul class="insight"><li>월별 평균 수량(Quantity)는 하락 추세예요 (시간 순서와 ρ = -0.46).</li><li>가장 높은 때는 2010-08 (13.57), 가장 낮은 때는 2010-12 (7.40)예요.</li><li>막대는 월별 건수, 선은 평균 수량(Quantity)(오른쪽 축)예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="retail-2" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 월
+[월]
+// 측정값 1: 건수  (원본 행 데이터 기준)
+Count([InvoiceDate])
+// 측정값 2: 평균 수량(Quantity)  (원본 행 데이터 기준)
+Avg([Quantity])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 건수
+Sum([건수])
+// 평균 수량(Quantity)
+Sum([Quantity 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;combochart&quot;
+  },
+  &quot;visualization&quot;: &quot;combochart&quot;,
+  &quot;title&quot;: &quot;월별 건수와 평균 수량(Quantity) 추이&quot;,
+  &quot;subtitle&quot;: &quot;기간 13개 월 · ρ(시간) -0.46&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[월]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;월&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Count([InvoiceDate])&quot;,
+          &quot;qLabel&quot;: &quot;건수&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          },
+          &quot;series&quot;: {
+            &quot;type&quot;: &quot;bar&quot;,
+            &quot;axis&quot;: 0
+          }
+        }
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([Quantity])&quot;,
+          &quot;qLabel&quot;: &quot;평균 수량(Quantity)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          },
+          &quot;series&quot;: {
+            &quot;type&quot;: &quot;line&quot;,
+            &quot;axis&quot;: 1
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 3,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: true
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: true
+  }
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[retail_미리보기2]:
+LOAD * INLINE [
+월, Quantity 합계, 건수
+2009-12, 420088, 45228
+2010-01, 375363, 31555
+2010-02, 368402, 29388
+2010-03, 489370, 41511
+2010-04, 351971, 34057
+2010-05, 364095, 35323
+2010-06, 388253, 39983
+2010-07, 302201, 33383
+2010-08, 451803, 33306
+2010-09, 478262, 42091
+2010-10, 601729, 59098
+2010-11, 673856, 78015
+2010-12, 166648, 22523
+];</code></pre></details>
+  </div>
+</article><article class="card" id="c-retail-1" data-chart="retail-1">
+  <header><span class="kind kind-scatter">산점도</span><h3>금액 ↔ 수량(Quantity)</h3></header>
+  <p class="meaning"><span>💡</span>한 번에 많이 살수록 결제 금액이 커져요 — 묶음 할인으로 구매 수량을 늘리면 객단가가 올라가요.</p>
+  <div class="chips"><span class="chip"><b>순위상관 ρ</b>0.70</span><span class="chip"><b>선형상관 r</b>0.21</span><span class="chip"><b>건수</b>525,461</span></div>
+  <ul class="insight"><li>금액와(과) 수량(Quantity)는 강한 양(+)의 관계예요 (스피어만 ρ = 0.70, 피어슨 r = 0.21, n = 525,461).</li><li>수량(Quantity) 상위 25% 구간의 평균 금액는 42.95, 하위 25% 구간은 2.28예요.</li><li>점은 무작위 240개 표본이에요 (상관계수는 전체 525,461건으로 계산).</li><li>점 색: 빨강 = 세로축 값 상위 25%, 파랑 = 하위 25%, 보라 = 가운데.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="retail-1" data-height="360" style="min-height:360px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 표본 점
+[행번호]
+// 측정값 1: 수량(Quantity)  (원본 행 데이터 기준)
+Avg([Quantity])
+// 측정값 2: 금액  (원본 행 데이터 기준)
+Avg([금액])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 수량(Quantity)
+Sum([Quantity])
+// 금액
+Sum([금액])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;scatterplot&quot;
+  },
+  &quot;visualization&quot;: &quot;scatterplot&quot;,
+  &quot;title&quot;: &quot;금액 ↔ 수량(Quantity)&quot;,
+  &quot;subtitle&quot;: &quot;ρ 0.70 · r 0.21&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[행번호]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;표본 점&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([Quantity])&quot;,
+          &quot;qLabel&quot;: &quot;수량(Quantity)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qAttributeExpressions&quot;: [
+          {
+            &quot;qExpression&quot;: &quot;If(Avg([금액]) &gt;= 19.8, RGB(240,68,82), If(Avg([금액]) &lt;= 4.2, RGB(49,130,246), RGB(139,92,246)))&quot;,
+            &quot;id&quot;: &quot;colorByExpression&quot;,
+            &quot;label&quot;: &quot;값 구간 색&quot;
+          }
+        ]
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([금액])&quot;,
+          &quot;qLabel&quot;: &quot;금액&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 3,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byExpression&quot;,
+    &quot;expressionIsColor&quot;: true,
+    &quot;useBaseColors&quot;: &quot;off&quot;
+  }
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[retail_미리보기1]:
+LOAD * INLINE [
+점, Quantity, 금액
+1, 6, 47.7
+2, 3, 6.3
+3, 48, 26.4
+4, 12, 15
+5, 12, 59.4
+6, -96, -61.44
+7, 1, 5.91
+8, 6, 22.5
+9, 12, 15
+10, 16, 31.2
+11, 1, 1.25
+12, 1, 12.72
+13, 96, 36.48
+14, 12, 15
+15, 6, 17.7
+16, 1, 5.06
+17, 16, 136
+18, 1, 6.04
+19, 12, 19.8
+20, 6, 25.5
+21, 8, 33.68
+22, 1, 3.75
+23, 3, 17.73
+24, 3, 6.3
+25, 2, 21.9
+26, 1, 4.21
+27, 2, 27.74
+28, 25, 10.5
+29, 100, 10
+30, 1, 2.51
+31, 7, 17.57
+32, 12, 35.4
+33, 1, 4.21
+34, 25, 10.5
+35, 100, 145
+36, 6, 15.3
+37, 1, 1.66
+38, 5, 23.25
+39, 30, 166.5
+40, 1, 2.51
+41, 12, 7.8
+42, 1, 2.55
+43, -13, -18.85
+44, 1, 9.95
+45, 24, 30
+46, 3, 6.3
+47, 6, 11.7
+48, 10, 16.5
+49, 1, 0.87
+50, 12, 35.4
+51, 2, 1.7
+52, 2, 1.1
+53, 12, 19.8
+54, 2, 1.7
+55, 1, 8.49
+56, 4, 3.4
+57, 1, 5.91
+58, 1, 4.21
+59, 3, 6.3
+60, 1, 2.51
+61, 1, 1.95
+62, 3, 19.05
+63, 2, 1.3
+64, 2, 5.1
+65, 2, 17
+66, 3, 3.75
+67, 1, 10.95
+68, 10, 8.5
+69, 1, 13.57
+70, 24, 20.4
+71, 24, 20.4
+72, 4, 8.4
+73, 1, 3.75
+74, 10, 16.5
+75, 3, 38.25
+76, 3, 22.47
+77, 1, 1.66
+78, 3, 4.95
+79, 12, 91.8
+80, 1, 1.65
+81, 1, 2.95
+82, 24, 15.6
+83, 2, 5.1
+84, 24, 20.4
+85, 12, 10.2
+86, 2, 5.02
+87, 36, 30.6
+88, 1, 5.91
+89, 24, 102
+90, 1, 4.95
+91, 2, 36
+92, 8, 13.2
+93, 200, 330
+94, 32, 350.4
+95, 36, 91.8
+96, 2, 3.3
+97, 12, 15
+98, 3, 7.71
+99, 9, 22.95
+100, 6, 17.7
+101, 1, 0.85
+102, 10, 8.5
+103, 10, 16.5
+104, 25, 21.25
+105, 12, 7.8
+106, 8, 23.6
+107, -2, -17
+108, 1, 8.5
+109, 567, 45.36
+110, 6, 7.5
+111, 2, 2.5
+112, 2, 13.5
+113, 1, 6.75
+114, 18, 67.5
+115, 6, 17.7
+116, 1, 1.45
+117, -12, -15
+118, 6, 35.7
+119, 1, 4.65
+120, 1, 0.95
+121, 12, 10.2
+122, 6, 17.7
+123, 3, 4.95
+124, 2, 13.54
+125, 2, 4.2
+126, 1, 2.25
+127, 1, 4.21
+128, 16, 27.04
+129, 25, 10.5
+130, 12, 15
+131, 20, 33
+132, 20, 25
+133, 6, 15.3
+134, 2, 3.3
+135, 26, 66.82
+136, 10, 12.5
+137, 5, 12.55
+138, 1, 5.91
+139, 12, 5.04
+140, 3, 4.98
+141, 160, 940.8
+142, 3, 2.55
+143, 1, 0.21
+144, 12, 2.28
+145, 2, 3.3
+146, 2, 3.3
+147, 2, 3.38
+148, 75, 31.5
+149, 2, 9.9
+150, 6, 17.7
+151, 3, 11.25
+152, 40, 66
+153, 2, 3.3
+154, 1, 1.95
+155, 8, 13.52
+156, 1, 0.29
+157, 2, 11.9
+158, 2, 17
+159, 2, 4.2
+160, 1, 4.21
+161, 3, 8.85
+162, 2, 15.9
+163, 12, 19.8
+164, 3, 1.26
+165, 12, 15
+166, 12, 17.4
+167, -1, -1.65
+168, 2, 7.5
+169, 384, 138.24
+170, 1, 10.75
+171, 1, 12.75
+172, 1, 2.1
+173, 3, 3.75
+174, 9, 44.55
+175, 6, 15.3
+176, 120, 50.4
+177, 3, 17.85
+178, 12, 15
+179, 48, 81.12
+180, 8, 13.52
+181, 5, 8.25
+182, 3, 14.85
+183, 6, 11.04
+184, 1, 1.95
+185, 1, 4.65
+186, 12, 15
+187, 2, 1.7
+188, 3, 17.85
+189, 10, 19.5
+190, 1, 0.85
+191, 12, 5.04
+192, 10, 16.5
+193, 4, 17
+194, 12, 15
+195, 1, 4.95
+196, 12, 10.2
+197, 1, 2.55
+198, 300, 318
+199, -26, -0
+200, 48, 60
+201, 2, 8.5
+202, 1, 3.36
+203, 2, 1.7
+204, 1, 5.45
+205, 24, 46.8
+206, 2, 14.98
+207, 24, 30
+208, 50, 21
+209, 1, 7.62
+210, 12, 15
+211, 1, 2.51
+212, 7, 11.62
+213, 36, 30.6
+214, 6, 22.5
+215, 10, 19.5
+216, 10, 8.5
+217, 2, 5.9
+218, 1, 4.25
+219, 6, 12.6
+220, 1, 3.75
+221, 12, 17.4
+222, 2, 1.7
+223, 24, 10.08
+224, 8, 68
+225, 6, 20.7
+226, 1, 8.47
+227, 1, 8.95
+228, 2, 6.5
+229, 2, 1.7
+230, 12, 19.8
+231, 6, 5.1
+232, 12, 35.76
+233, 6, 17.7
+234, 2, 1.1
+235, 16, 60
+236, 2, 2.5
+237, 1, 1.65
+238, 1, 0.85
+239, 2, 14.98
+240, 2, 0.76
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 분석용 CSV(data 폴더)를 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본: 2_창고물류/UCI_OnlineRetailII/online_retail_II.zip
+// 원본은 압축·JSON·이미지처럼 Qlik이 바로 읽기 어려운 형식이거나 파생 열이 필요해 분석용 CSV(data 폴더)로 정리했어요.
+// &#x27;lib://시각화자료&#x27; 연결은 이 시각화 폴더를 가리키게 만든다.
+// 행이 많아 무작위 5만 행 표본만 담았어요 (원본 525,461행).
+[retail]:
+LOAD
+    [Quantity],
+    [금액],
+    [InvoiceDate],
+    Date(MonthStart([InvoiceDate]), &#x27;YYYY-MM&#x27;) AS [월],
+    RowNo() AS [행번호]
+FROM [lib://시각화자료/data/retail.csv]
+(txt, utf8, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-icn_wh">
+  <div class="ds-head">
+    <h2>인천광역시 물류창고업체 현황</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>182</span><span class="chip"><b>열</b>33</span><span class="chip"><b>차트</b>1</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>인천광역시 물류창고업체 현황(15146766_인천광역시_물류창고업체 현황_20250731) · 원본 182행 · 필드 30개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>일반창고_동수</td><td><span class="fk fk-n">숫자</span></td><td class="num">7</td><td class="num">0%</td><td><span class="sv">1</span><span class="sv">2</span><span class="sv">3</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>냉동_냉장창고_면적</td><td><span class="fk fk-n">숫자</span></td><td class="num">31</td><td class="num">0%</td><td><span class="sv">0.0</span><span class="sv">390.0</span><span class="sv">120.0</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>보관요율</td><td><span class="fk fk-n">숫자</span></td><td class="num">27</td><td class="num">77%</td><td><span class="sv">0.0</span><span class="sv">8153.0</span><span class="sv">34000.0</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>보관장소_면적</td><td><span class="fk fk-n">숫자</span></td><td class="num">34</td><td class="num">0%</td><td><span class="sv">42924.16</span><span class="sv">0.0</span><span class="sv">1917.0</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>냉동_냉장창고_동수</td><td><span class="fk fk-n">숫자</span></td><td class="num">4</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">1</span><span class="sv">2</span></td></tr><tr><td class="fn">번호</td><td><span class="fk fk-n">숫자</span></td><td class="num">182</td><td class="num">0%</td><td><span class="sv">1</span><span class="sv">2</span><span class="sv">3</span></td></tr><tr><td class="fn">개방서비스명</td><td><span class="fk fk-t">텍스트</span></td><td class="num">1</td><td class="num">0%</td><td><span class="sv">물류창고업체</span></td></tr><tr><td class="fn">개방자치단체코드</td><td><span class="fk fk-n">숫자</span></td><td class="num">9</td><td class="num">0%</td><td><span class="sv">3490000</span><span class="sv">3560000</span><span class="sv">3530000</span></td></tr><tr><td class="fn">관리번호</td><td><span class="fk fk-n">숫자</span></td><td class="num">3</td><td class="num">0%</td><td><span class="sv">2030000000000000000</span><span class="sv">2020000000000000000</span><span class="sv">2010000000000000000</span></td></tr><tr><td class="fn">인허가일자</td><td><span class="fk fk-t">텍스트</span></td><td class="num">155</td><td class="num">0%</td><td><span class="sv">2025-07-31</span><span class="sv">2025-07-22</span><span class="sv">2025-07-10</span></td></tr><tr><td class="fn">영업상태구분코드</td><td><span class="fk fk-n">숫자</span></td><td class="num">1</td><td class="num">0%</td><td><span class="sv">1</span></td></tr><tr><td class="fn">영업상태명</td><td><span class="fk fk-t">텍스트</span></td><td class="num">1</td><td class="num">0%</td><td><span class="sv">영업/정상</span></td></tr><tr><td class="fn">상세영업상태코드</td><td><span class="fk fk-n">숫자</span></td><td class="num">1</td><td class="num">0%</td><td><span class="sv">1</span></td></tr><tr><td class="fn">상세영업상태명</td><td><span class="fk fk-t">텍스트</span></td><td class="num">1</td><td class="num">0%</td><td><span class="sv">영업중</span></td></tr></tbody></table></div><p class="fmore">원본 필드 30개 중 주요 14개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>2_창고물류/KR_공공데이터포털/15146766_인천광역시_물류창고업체 현황_20250731.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-icn_wh-2" data-chart="icn_wh-2">
+  <header><span class="kind kind-scatter">산점도</span><h3>보관장소_면적 ↔ 보관요율</h3></header>
+  <p class="meaning"><span>💡</span>보관 면적이 넓은 곳일수록 보관료가 싸요 — 대형 창고의 규모의 경제가 보관 단가로 나타나요.</p>
+  <div class="chips"><span class="chip"><b>순위상관 ρ</b>-0.30</span><span class="chip"><b>선형상관 r</b>-0.13</span><span class="chip"><b>건수</b>41</span></div>
+  <ul class="insight"><li>보관장소_면적와(과) 보관요율는 약한 음(−)의 관계예요 (스피어만 ρ = -0.30, 피어슨 r = -0.13, n = 41).</li><li>보관요율 상위 25% 구간의 평균 보관장소_면적는 554.9, 하위 25% 구간은 3,420예요.</li><li>점은 무작위 41개 표본이에요 (상관계수는 전체 41건으로 계산).</li><li>점 색: 빨강 = 세로축 값 상위 25%, 파랑 = 하위 25%, 보라 = 가운데.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="icn_wh-2" data-height="360" style="min-height:360px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 표본 점
+[행번호]
+// 측정값 1: 보관요율  (원본 행 데이터 기준)
+Avg([보관요율])
+// 측정값 2: 보관장소_면적  (원본 행 데이터 기준)
+Avg([보관장소_면적])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 보관요율
+Sum([보관요율])
+// 보관장소_면적
+Sum([보관장소_면적])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;scatterplot&quot;
+  },
+  &quot;visualization&quot;: &quot;scatterplot&quot;,
+  &quot;title&quot;: &quot;보관장소_면적 ↔ 보관요율&quot;,
+  &quot;subtitle&quot;: &quot;ρ -0.30 · r -0.13&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[행번호]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;표본 점&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([보관요율])&quot;,
+          &quot;qLabel&quot;: &quot;보관요율&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qAttributeExpressions&quot;: [
+          {
+            &quot;qExpression&quot;: &quot;If(Avg([보관장소_면적]) &gt;= 0, RGB(240,68,82), If(Avg([보관장소_면적]) &lt;= 0, RGB(49,130,246), RGB(139,92,246)))&quot;,
+            &quot;id&quot;: &quot;colorByExpression&quot;,
+            &quot;label&quot;: &quot;값 구간 색&quot;
+          }
+        ]
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([보관장소_면적])&quot;,
+          &quot;qLabel&quot;: &quot;보관장소_면적&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;0.000&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 3,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byExpression&quot;,
+    &quot;expressionIsColor&quot;: true,
+    &quot;useBaseColors&quot;: &quot;off&quot;
+  }
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[icn_wh_미리보기2]:
+LOAD * INLINE [
+점, 보관요율, 보관장소_면적
+1, 0, 9598.58
+2, 0, 8621.23
+3, 8153, 0
+4, 34000, 0
+5, 50000, 0
+6, 0, 0
+7, 0, 0
+8, 284, 0
+9, 0, 0
+10, 34680, 6103.5
+11, 5197, 0
+12, 0, 0
+13, 35000, 0
+14, 2117, 2688
+15, 50000, 0
+16, 9278, 0
+17, 35000, 0
+18, 25000, 0
+19, 1e+06, 0
+20, 624222, 0
+21, 3000, 0
+22, 6500, 0
+23, 200, 0
+24, 1610, 5087.99
+25, 1610, 10318.4
+26, 11000, 0
+27, 0, 5902.4
+28, 65, 4092.68
+29, 0, 13492.8
+30, 88, 0
+31, 30, 0
+32, 12121, 0
+33, 12121, 0
+34, 60, 0
+35, 10000, 0
+36, 50000, 0
+37, 0, 0
+38, 21000, 0
+39, 10000, 7519
+40, 225, 0
+41, 18, 0
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 2_창고물류/KR_공공데이터포털/15146766_인천광역시_물류창고업체 현황_20250731.csv
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[icn_wh]:
+LOAD
+    [일반창고_동수],
+    [냉동_냉장창고_면적],
+    [보관요율],
+    [보관장소_면적],
+    [냉동_냉장창고_동수],
+    RowNo() AS [행번호]
+FROM [lib://공개데이터/2_창고물류/KR_공공데이터포털/15146766_인천광역시_물류창고업체 현황_20250731.csv]
+(txt, codepage is 949, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-suhyup_stock">
+  <div class="ds-head">
+    <h2>수협 조합창고 품목별 재고</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>41,870</span><span class="chip"><b>열</b>8</span><span class="chip"><b>차트</b>1</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>수협 조합창고 품목별 재고(15102800_해양수산부_수협조합창고품목별창고재고현황_20261031) · 원본 41,870행 · 필드 8개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>조합명</td><td><span class="fk fk-t">텍스트</span></td><td class="num">51</td><td class="num">0%</td><td><span class="sv">경인북부수산업협동조합</span><span class="sv">인천수산업협동조합</span><span class="sv">경기수산업협동조합</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>수량</td><td><span class="fk fk-n">숫자</span></td><td class="num">4,665</td><td class="num">0%</td><td><span class="sv">26659.0</span><span class="sv">2.0</span><span class="sv">117.0</span></td></tr><tr><td class="fn">조합코드</td><td><span class="fk fk-n">숫자</span></td><td class="num">51</td><td class="num">0%</td><td><span class="sv">300</span><span class="sv">303</span><span class="sv">304</span></td></tr><tr><td class="fn">창고코드</td><td><span class="fk fk-n">숫자</span></td><td class="num">59</td><td class="num">0%</td><td><span class="sv">3000002</span><span class="sv">3000114</span><span class="sv">3030002</span></td></tr><tr><td class="fn">표준어종코드</td><td><span class="fk fk-t">텍스트</span></td><td class="num">257</td><td class="num">0%</td><td><span class="sv">614401</span><span class="sv">618600</span><span class="sv">619601</span></td></tr><tr><td class="fn">기준일자</td><td><span class="fk fk-t">텍스트</span></td><td class="num">31</td><td class="num">0%</td><td><span class="sv">2026-10-01</span><span class="sv">2026-10-02</span><span class="sv">2026-10-03</span></td></tr><tr><td class="fn">창고명</td><td><span class="fk fk-t">텍스트</span></td><td class="num">45</td><td class="num">0%</td><td><span class="sv">판매사업과(이용)</span><span class="sv">유통2센터</span><span class="sv">이용가공팀(이용)</span></td></tr><tr><td class="fn">표준어종명</td><td><span class="fk fk-t">텍스트</span></td><td class="num">256</td><td class="num">0%</td><td><span class="sv">멸치</span><span class="sv">양태류</span><span class="sv">참조기</span></td></tr></tbody></table></div><p class="fmore">원본 필드 8개 중 주요 8개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>2_창고물류/KR_공공데이터포털/15102800_해양수산부_수협조합창고품목별창고재고현황_20261031.CSV</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-suhyup_stock-1" data-chart="suhyup_stock-1">
+  <header><span class="kind kind-bar">막대</span><h3>조합명별 평균 수량</h3></header>
+  <p class="meaning"><span>💡</span>진해수협 창고의 평균 재고는 동해시수협의 36배예요 — 남해안 수산물 저장 기능이 일부 조합에 몰려 있어요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.16</span><span class="chip"><b>건수</b>41,870</span><span class="chip"><b>범주 수</b>51</span></div>
+  <ul class="insight"><li>조합명에 따라 평균 수량이(가) 뚜렷하게 달라요 (η² = 0.16: 수량 차이의 16%를 조합명로 설명).</li><li>가장 높은 &#x27;진해수산업협동조합&#x27;는 7,055, 가장 낮은 &#x27;동해시수산업협동조합&#x27;는 195.3로 36.1배 차이예요.</li><li>조합명는 51개 값 중 건수가 많은 15개만 그렸어요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="suhyup_stock-1" data-height="450" style="min-height:450px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 조합명
+[조합명]
+// 측정값 1: 평균 수량  (원본 행 데이터 기준)
+Avg([수량])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 수량
+Sum([수량 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;조합명별 평균 수량&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.16 · n 41,870&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[조합명]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;조합명&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([수량])&quot;,
+          &quot;qLabel&quot;: &quot;평균 수량&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;조합명&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;horizontal&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[suhyup_stock_미리보기1]:
+LOAD * INLINE [
+조합명, 수량 합계, 건수
+진해수산업협동조합, 1.30022e+07, 1843
+서천군수산업협동조합, 4.46584e+06, 992
+마산수산업협동조합, 6.22561e+06, 1718
+영광군수산업협동조합, 4.74121e+06, 1488
+근해통발수산업협동조합, 4.20913e+06, 1332
+한림수산업협동조합, 6.18967e+06, 1979
+거제수산업협동조합, 2.75853e+06, 1437
+여수 수산업협동조합, 4.29051e+06, 2754
+통영수산업협동조합, 1.87522e+06, 1536
+모슬포수산업협동조합, 1.01985e+06, 1178
+강릉시수산업협동조합, 2.24637e+06, 2610
+포항수산업협동조합, 1.16181e+06, 1586
+울산수산업협동조합, 555043, 1114
+부안수산업협동조합, 507481, 1767
+동해시수산업협동조합, 230061, 1178
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 2_창고물류/KR_공공데이터포털/15102800_해양수산부_수협조합창고품목별창고재고현황_20261031.CSV
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[suhyup_stock]:
+LOAD
+    [조합명],
+    [수량]
+FROM [lib://공개데이터/2_창고물류/KR_공공데이터포털/15102800_해양수산부_수협조합창고품목별창고재고현황_20261031.CSV]
+(txt, codepage is 949, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-post_center">
+  <div class="ds-head">
+    <h2>우체국 물류센터별 처리물류량</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>42</span><span class="chip"><b>열</b>7</span><span class="chip"><b>차트</b>1</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>우체국 물류센터별 처리물류량(15132870_우체국물류지원단_물류센터별 처리물류량_20260630) · 원본 42행 · 필드 7개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>부평물류사업소</td><td><span class="fk fk-n">숫자</span></td><td class="num">42</td><td class="num">0%</td><td><span class="sv">3563005</span><span class="sv">3321417</span><span class="sv">3807088</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>안양물류사업소</td><td><span class="fk fk-n">숫자</span></td><td class="num">42</td><td class="num">0%</td><td><span class="sv">3172029</span><span class="sv">3013947</span><span class="sv">3540972</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>서서울물류사업소</td><td><span class="fk fk-n">숫자</span></td><td class="num">15</td><td class="num">0%</td><td><span class="sv">1982279</span><span class="sv">1805519</span><span class="sv">2022477</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>동서울물류사업소</td><td><span class="fk fk-n">숫자</span></td><td class="num">42</td><td class="num">0%</td><td><span class="sv">1978713</span><span class="sv">1836618</span><span class="sv">2219304</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>월</td><td><span class="fk fk-t">텍스트</span></td><td class="num">12</td><td class="num">0%</td><td><span class="sv">01월</span><span class="sv">02월</span><span class="sv">03월</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>년도</td><td><span class="fk fk-n">숫자</span></td><td class="num">4</td><td class="num">0%</td><td><span class="sv">2023</span><span class="sv">2024</span><span class="sv">2025</span></td></tr><tr><td class="fn">합계</td><td><span class="fk fk-n">숫자</span></td><td class="num">42</td><td class="num">0%</td><td><span class="sv">10696026</span><span class="sv">9977501</span><span class="sv">11589841</span></td></tr></tbody></table></div><p class="fmore">원본 필드 7개 중 주요 7개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>2_창고물류/KR_공공데이터포털/15132870_우체국물류지원단_물류센터별 처리물류량_20260630.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-post_center-3" data-chart="post_center-3">
+  <header><span class="kind kind-bar">막대</span><h3>월별 평균 안양물류사업소</h3></header>
+  <p class="meaning"><span>💡</span>12월 물량이 가장 많고 8월이 가장 적어요 — 연말 선물·우편 시즌에 대비한 인력 증원이 필요해요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.23</span><span class="chip"><b>건수</b>42</span><span class="chip"><b>범주 수</b>12</span></div>
+  <ul class="insight"><li>월에 따라 평균 안양물류사업소이(가) 뚜렷하게 달라요 (η² = 0.23: 안양물류사업소 차이의 23%를 월로 설명).</li><li>가장 높은 &#x27;12월&#x27;는 3.17M, 가장 낮은 &#x27;08월&#x27;는 2.63M로 1.2배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="post_center-3" data-height="372" style="min-height:372px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 월
+[월]
+// 측정값 1: 평균 안양물류사업소  (원본 행 데이터 기준)
+Avg([안양물류사업소])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 안양물류사업소
+Sum([안양물류사업소 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;월별 평균 안양물류사업소&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.23 · n 42&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[월]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;월&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([안양물류사업소])&quot;,
+          &quot;qLabel&quot;: &quot;평균 안양물류사업소&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;월&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;horizontal&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[post_center_미리보기3]:
+LOAD * INLINE [
+월, 안양물류사업소 합계, 건수
+12월, 9.49653e+06, 3
+11월, 9.42065e+06, 3
+04월, 1.24734e+07, 4
+03월, 1.24501e+07, 4
+05월, 1.22337e+07, 4
+07월, 9.12512e+06, 3
+01월, 1.20338e+07, 4
+06월, 1.18558e+07, 4
+10월, 8.87733e+06, 3
+09월, 8.85088e+06, 3
+02월, 1.13565e+07, 4
+08월, 7.89571e+06, 3
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 2_창고물류/KR_공공데이터포털/15132870_우체국물류지원단_물류센터별 처리물류량_20260630.csv
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[post_center]:
+LOAD
+    [부평물류사업소],
+    [안양물류사업소],
+    [서서울물류사업소],
+    [동서울물류사업소],
+    [월],
+    [년도],
+    RowNo() AS [행번호]
+FROM [lib://공개데이터/2_창고물류/KR_공공데이터포털/15132870_우체국물류지원단_물류센터별 처리물류량_20260630.csv]
+(txt, codepage is 949, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-agri_store">
+  <div class="ds-head">
+    <h2>정부 비축농산물 보관시설</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>14</span><span class="chip"><b>열</b>10</span><span class="chip"><b>차트</b>1</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>정부 비축농산물 보관시설(15052548_한국농수산식품유통공사_정부 비축농산물 보관시설 현황_20260301) · 원본 14행 · 필드 10개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>기지명</td><td><span class="fk fk-t">텍스트</span></td><td class="num">14</td><td class="num">0%</td><td><span class="sv">김포</span><span class="sv">평택</span><span class="sv">이천</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>대지(제곱미터)</td><td><span class="fk fk-n">숫자</span></td><td class="num">14</td><td class="num">0%</td><td><span class="sv">24534</span><span class="sv">43749</span><span class="sv">160027</span></td></tr><tr><td class="fn">구분</td><td><span class="fk fk-t">텍스트</span></td><td class="num">2</td><td class="num">0%</td><td><span class="sv">정부비축기지</span><span class="sv">aT비축기지</span></td></tr><tr><td class="fn">지역본부</td><td><span class="fk fk-t">텍스트</span></td><td class="num">8</td><td class="num">0%</td><td><span class="sv">서울경기</span><span class="sv">인천</span><span class="sv">충북</span></td></tr><tr><td class="fn">취득년월</td><td><span class="fk fk-t">텍스트</span></td><td class="num">13</td><td class="num">0%</td><td><span class="sv">2016-07</span><span class="sv">2008-06</span><span class="sv">1994-07</span></td></tr><tr><td class="fn">저온면적(제곱미터)</td><td><span class="fk fk-n">숫자</span></td><td class="num">14</td><td class="num">0%</td><td><span class="sv">8491</span><span class="sv">6128</span><span class="sv">16566</span></td></tr><tr><td class="fn">방열면적(제곱미터)</td><td><span class="fk fk-n">숫자</span></td><td class="num">7</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">2228</span><span class="sv">3214</span></td></tr><tr><td class="fn">보관능력(저온)</td><td><span class="fk fk-n">숫자</span></td><td class="num">14</td><td class="num">0%</td><td><span class="sv">9752</span><span class="sv">7038</span><span class="sv">19026</span></td></tr><tr><td class="fn">보관능력(방열)</td><td><span class="fk fk-n">숫자</span></td><td class="num">7</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">2930</span><span class="sv">4227</span></td></tr><tr><td class="fn">동수</td><td><span class="fk fk-n">숫자</span></td><td class="num">4</td><td class="num">0%</td><td><span class="sv">3</span><span class="sv">4</span><span class="sv">1</span></td></tr></tbody></table></div><p class="fmore">원본 필드 10개 중 주요 10개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>2_창고물류/KR_공공데이터포털/15052548_한국농수산식품유통공사_정부 비축농산물 보관시설 현황_20260301.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-agri_store-1" data-chart="agri_store-1">
+  <header><span class="kind kind-bar">막대</span><h3>기지명별 대지(제곱미터)</h3></header>
+  <p class="meaning"><span>💡</span>이천 비축기지가 전체 대지의 35%를 차지해요 — 정부 비축 농산물이 수도권 남부 한 곳에 크게 의존해요.</p>
+  <div class="chips"><span class="chip"><b>건수</b>14</span><span class="chip"><b>1위 비중</b>35%</span></div>
+  <ul class="insight"><li>기지명별 대지(제곱미터)를 비교했어요. 가장 큰 &#x27;이천&#x27;가 160,027로 전체의 35%를 차지해요.</li><li>대지(제곱미터)와(과) 가장 함께 움직이는 열은 저온면적(제곱미터)예요 (ρ = 0.80, 14행).</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="agri_store-1" data-height="424" style="min-height:424px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 기지명
+[기지명]
+// 측정값 1: 대지(제곱미터)  (원본 행 데이터 기준)
+Sum([대지(제곱미터)])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 대지(제곱미터)
+Sum([대지(제곱미터)])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;기지명별 대지(제곱미터)&quot;,
+  &quot;subtitle&quot;: &quot;n 14 · 1위 비중 35%&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[기지명]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;기지명&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Sum([대지(제곱미터)])&quot;,
+          &quot;qLabel&quot;: &quot;대지(제곱미터)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;기지명&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;horizontal&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[agri_store_미리보기1]:
+LOAD * INLINE [
+기지명, 대지(제곱미터)
+이천, 160027
+장성, 45567
+평택, 43749
+안심, 33126
+부산, 31586
+청원, 27660
+김포, 24534
+인천, 19199
+회덕, 18811
+광주, 16678
+노포, 11218
+학장, 11207
+청주, 10488
+전주, 9836
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 2_창고물류/KR_공공데이터포털/15052548_한국농수산식품유통공사_정부 비축농산물 보관시설 현황_20260301.csv
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[agri_store]:
+LOAD
+    [기지명],
+    [대지(제곱미터)]
+FROM [lib://공개데이터/2_창고물류/KR_공공데이터포털/15052548_한국농수산식품유통공사_정부 비축농산물 보관시설 현황_20260301.csv]
+(txt, codepage is 949, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-spill_stock">
+  <div class="ds-head">
+    <h2>해양 방제물품 재고수량</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>2,778</span><span class="chip"><b>열</b>8</span><span class="chip"><b>차트</b>1</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>해양 방제물품 재고수량(15065046_한국환경공단_방제물품정보 및 재고수량_20251215) · 원본 2,778행 · 필드 8개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>광주전남제주</td><td><span class="fk fk-n">숫자</span></td><td class="num">115</td><td class="num">0%</td><td><span class="sv">3</span><span class="sv">1</span><span class="sv">0</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>대구경북</td><td><span class="fk fk-n">숫자</span></td><td class="num">117</td><td class="num">0%</td><td><span class="sv">6</span><span class="sv">1</span><span class="sv">0</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>수도권동부</td><td><span class="fk fk-n">숫자</span></td><td class="num">103</td><td class="num">0%</td><td><span class="sv">5.0</span><span class="sv">0.0</span><span class="sv">1.0</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>충청권</td><td><span class="fk fk-n">숫자</span></td><td class="num">90</td><td class="num">0%</td><td><span class="sv">9</span><span class="sv">2</span><span class="sv">0</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>장비명</td><td><span class="fk fk-t">텍스트</span></td><td class="num">33</td><td class="num">0%</td><td><span class="sv">선박 총합</span><span class="sv">수질감시선</span><span class="sv">기동방제선</span></td></tr><tr><td class="fn">기준일</td><td><span class="fk fk-t">텍스트</span></td><td class="num">91</td><td class="num">0%</td><td><span class="sv">2025-12-15</span><span class="sv">2025-11-15</span><span class="sv">2025-10-15</span></td></tr><tr><td class="fn">합계</td><td><span class="fk fk-n">숫자</span></td><td class="num">282</td><td class="num">0%</td><td><span class="sv">23.0</span><span class="sv">4.0</span><span class="sv">2.0</span></td></tr><tr><td class="fn">본사</td><td><span class="fk fk-n">숫자</span></td><td class="num">5</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">2</span><span class="sv">3</span></td></tr></tbody></table></div><p class="fmore">원본 필드 8개 중 주요 8개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>2_창고물류/KR_공공데이터포털/15065046_한국환경공단_방제물품정보 및 재고수량_20251215.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-spill_stock-3" data-chart="spill_stock-3">
+  <header><span class="kind kind-bar">막대</span><h3>장비명별 평균 광주전남제주</h3></header>
+  <p class="meaning"><span>💡</span>흡착재처럼 소모품은 수백 개씩, 바지선 같은 대형 장비는 거의 없어요 — 대형 사고 땐 다른 지역 장비 지원이 필수예요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.96</span><span class="chip"><b>건수</b>2,778</span><span class="chip"><b>범주 수</b>33</span></div>
+  <ul class="insight"><li>장비명에 따라 평균 광주전남제주이(가) 뚜렷하게 달라요 (η² = 0.96: 광주전남제주 차이의 96%를 장비명로 설명).</li><li>가장 높은 &#x27;롤형유흡착재&#x27;는 119.1, 가장 낮은 &#x27;방제바지선&#x27;는 0예요.</li><li>장비명는 33개 값 중 건수가 많은 15개만 그렸어요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="spill_stock-3" data-height="450" style="min-height:450px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 장비명
+[장비명]
+// 측정값 1: 평균 광주전남제주  (원본 행 데이터 기준)
+Avg([광주전남제주])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 광주전남제주
+Sum([광주전남제주 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;장비명별 평균 광주전남제주&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.96 · n 2,778&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[장비명]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;장비명&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([광주전남제주])&quot;,
+          &quot;qLabel&quot;: &quot;평균 광주전남제주&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;장비명&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;horizontal&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[spill_stock_미리보기3]:
+LOAD * INLINE [
+장비명, 광주전남제주 합계, 건수
+롤형유흡착재, 10840, 91
+매트형유흡착재, 10315, 91
+동력분무기, 197, 91
+대형 유회수기, 182, 91
+발전기, 103, 91
+드론, 102, 91
+기동방제차량 3.5t, 91, 91
+RIB보트, 91, 91
+방제장비견인차량, 91, 91
+고무보트(2인), 90, 91
+고무보트(6인), 26, 91
+기동방제선, 0, 91
+FRP선, 0, 91
+방제물품트레일러, 0, 91
+방제바지선, 0, 91
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 2_창고물류/KR_공공데이터포털/15065046_한국환경공단_방제물품정보 및 재고수량_20251215.csv
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[spill_stock]:
+LOAD
+    [광주전남제주],
+    [대구경북],
+    [수도권동부],
+    [충청권],
+    [장비명],
+    RowNo() AS [행번호]
+FROM [lib://공개데이터/2_창고물류/KR_공공데이터포털/15065046_한국환경공단_방제물품정보 및 재고수량_20251215.csv]
+(txt, codepage is 65001, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><script type="application/json" id="models">{"wh_med-3": {"model": {"type": "barchart", "title": "창고 단계(warehouse_level)별 평균 공간 활용률(%)(capacity_utilisation_pct)", "subtitle": "η² 0.61 · n 30,000", "message": null, "dataSource": "wh_med_미리보기3 · 3행", "notes": [], "categories": ["국가 중앙창고(national_CMS)", "지역 창고(regional_warehouse)", "군 단위 창고(district_store)"], "series": [{"name": "평균 공간 활용률(%)(capacity_utilisation_pct)", "values": [84.9054, 65.1695, 39.9385], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "창고 단계(warehouse_level)", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "warehouse_level", "label": "창고 단계(warehouse_level)"}], "measures": [{"label": "평균 공간 활용률(%)(capacity_utilisation_pct)", "real": "Avg([capacity_utilisation_pct])", "preview": "Sum([capacity_utilisation_pct 합계]) / Sum([건수])", "fmt": "#,##0.0", "series": null}], "header": ["warehouse_level", "capacity_utilisation_pct 합계", "건수"], "rows": [["국가 중앙창고(national_CMS)", "849054", "10000"], ["지역 창고(regional_warehouse)", "651695", "10000"], ["군 단위 창고(district_store)", "399385", "10000"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "창고 단계(warehouse_level)별 평균 공간 활용률(%)(capacity_utilisation_pct)", "subtitle": "η² 0.61 · n 30,000", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[warehouse_level]"], "qFieldLabels": ["창고 단계(warehouse_level)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([capacity_utilisation_pct])", "qLabel": "평균 공간 활용률(%)(capacity_utilisation_pct)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "창고 단계(warehouse_level)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "창고 단계(warehouse_level)별 평균 공간 활용률(%)(capacity_utilisation_pct)", "subtitle": "η² 0.61 · n 30,000", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[warehouse_level]"], "qFieldLabels": ["창고 단계(warehouse_level)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([capacity_utilisation_pct 합계]) / Sum([건수])", "qLabel": "평균 공간 활용률(%)(capacity_utilisation_pct)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "창고 단계(warehouse_level)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}}, "wh_med-1": {"model": {"type": "scatterplot", "title": "직원 수(staff_count) ↔ 재고 정확도(%)(inventory_accuracy_pct)", "subtitle": "ρ 0.84 · r 0.82", "message": null, "dataSource": "wh_med_미리보기1 · 240행", "notes": [], "categories": [], "series": [{"name": "재고 정확도(%)(inventory_accuracy_pct)", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}, {"name": "직원 수(staff_count)", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": false, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "표본 점", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [{"label": "1", "x": 71.7, "y": 38, "size": null, "color": "#F04452"}, {"label": "2", "x": 22, "y": 5, "size": null, "color": "#8B5CF6"}, {"label": "3", "x": 25.4, "y": 3, "size": null, "color": "#3182F6"}, {"label": "4", "x": 26.4, "y": 1, "size": null, "color": "#3182F6"}, {"label": "5", "x": 75, "y": 39, "size": null, "color": "#F04452"}, {"label": "6", "x": 80.8, "y": 39, "size": null, "color": "#F04452"}, {"label": "7", "x": 90.2, "y": 33, "size": null, "color": "#8B5CF6"}, {"label": "8", "x": 84.2, "y": 33, "size": null, "color": "#8B5CF6"}, {"label": "9", "x": 56, "y": 7, "size": null, "color": "#8B5CF6"}, {"label": "10", "x": 50.8, "y": 8, "size": null, "color": "#8B5CF6"}, {"label": "11", "x": 58.5, "y": 5, "size": null, "color": "#8B5CF6"}, {"label": "12", "x": 32.1, "y": 4, "size": null, "color": "#3182F6"}, {"label": "13", "x": 90.8, "y": 34, "size": null, "color": "#8B5CF6"}, {"label": "14", "x": 52.5, "y": 21, "size": null, "color": "#8B5CF6"}, {"label": "15", "x": 57.3, "y": 6, "size": null, "color": "#8B5CF6"}, {"label": "16", "x": 50.8, "y": 13, "size": null, "color": "#8B5CF6"}, {"label": "17", "x": 13.2, "y": 3, "size": null, "color": "#3182F6"}, {"label": "18", "x": 67, "y": 20, "size": null, "color": "#8B5CF6"}, {"label": "19", "x": 32.1, "y": 5, "size": null, "color": "#8B5CF6"}, {"label": "20", "x": 60.3, "y": 18, "size": null, "color": "#8B5CF6"}, {"label": "21", "x": 69.9, "y": 16, "size": null, "color": "#8B5CF6"}, {"label": "22", "x": 84.5, "y": 48, "size": null, "color": "#F04452"}, {"label": "23", "x": 83.9, "y": 36, "size": null, "color": "#F04452"}, {"label": "24", "x": 92.3, "y": 36, "size": null, "color": "#F04452"}, {"label": "25", "x": 86.8, "y": 31, "size": null, "color": "#8B5CF6"}, {"label": "26", "x": 10, "y": 3, "size": null, "color": "#3182F6"}, {"label": "27", "x": 44.8, "y": 16, "size": null, "color": "#8B5CF6"}, {"label": "28", "x": 91.8, "y": 40, "size": null, "color": "#F04452"}, {"label": "29", "x": 23.6, "y": 2, "size": null, "color": "#3182F6"}, {"label": "30", "x": 81.7, "y": 30, "size": null, "color": "#8B5CF6"}, {"label": "31", "x": 14.3, "y": 2, "size": null, "color": "#3182F6"}, {"label": "32", "x": 10, "y": 4, "size": null, "color": "#3182F6"}, {"label": "33", "x": 17.8, "y": 1, "size": null, "color": "#3182F6"}, {"label": "34", "x": 81.4, "y": 42, "size": null, "color": "#F04452"}, {"label": "35", "x": 52.8, "y": 2, "size": null, "color": "#3182F6"}, {"label": "36", "x": 23.5, "y": 4, "size": null, "color": "#3182F6"}, {"label": "37", "x": 21, "y": 3, "size": null, "color": "#3182F6"}, {"label": "38", "x": 49.4, "y": 13, "size": null, "color": "#8B5CF6"}, {"label": "39", "x": 36.4, "y": 1, "size": null, "color": "#3182F6"}, {"label": "40", "x": 40.9, "y": 18, "size": null, "color": "#8B5CF6"}, {"label": "41", "x": 92.5, "y": 34, "size": null, "color": "#8B5CF6"}, {"label": "42", "x": 62, "y": 38, "size": null, "color": "#F04452"}, {"label": "43", "x": 30.4, "y": 2, "size": null, "color": "#3182F6"}, {"label": "44", "x": 47.6, "y": 9, "size": null, "color": "#8B5CF6"}, {"label": "45", "x": 85.5, "y": 42, "size": null, "color": "#F04452"}, {"label": "46", "x": 36.6, "y": 20, "size": null, "color": "#8B5CF6"}, {"label": "47", "x": 100, "y": 37, "size": null, "color": "#F04452"}, {"label": "48", "x": 80.2, "y": 47, "size": null, "color": "#F04452"}, {"label": "49", "x": 88.8, "y": 36, "size": null, "color": "#F04452"}, {"label": "50", "x": 68, "y": 54, "size": null, "color": "#F04452"}, {"label": "51", "x": 96.1, "y": 31, "size": null, "color": "#8B5CF6"}, {"label": "52", "x": 63.2, "y": 12, "size": null, "color": "#8B5CF6"}, {"label": "53", "x": 28.5, "y": 8, "size": null, "color": "#8B5CF6"}, {"label": "54", "x": 48.1, "y": 14, "size": null, "color": "#8B5CF6"}, {"label": "55", "x": 94.5, "y": 42, "size": null, "color": "#F04452"}, {"label": "56", "x": 31.1, "y": 2, "size": null, "color": "#3182F6"}, {"label": "57", "x": 69.6, "y": 14, "size": null, "color": "#8B5CF6"}, {"label": "58", "x": 82.2, "y": 46, "size": null, "color": "#F04452"}, {"label": "59", "x": 33.9, "y": 1, "size": null, "color": "#3182F6"}, {"label": "60", "x": 58.2, "y": 12, "size": null, "color": "#8B5CF6"}, {"label": "61", "x": 66.3, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "62", "x": 45.1, "y": 9, "size": null, "color": "#8B5CF6"}, {"label": "63", "x": 79.6, "y": 36, "size": null, "color": "#F04452"}, {"label": "64", "x": 34.6, "y": 2, "size": null, "color": "#3182F6"}, {"label": "65", "x": 25.2, "y": 4, "size": null, "color": "#3182F6"}, {"label": "66", "x": 23.8, "y": 6, "size": null, "color": "#8B5CF6"}, {"label": "67", "x": 67.7, "y": 11, "size": null, "color": "#8B5CF6"}, {"label": "68", "x": 55.6, "y": 11, "size": null, "color": "#8B5CF6"}, {"label": "69", "x": 79.7, "y": 46, "size": null, "color": "#F04452"}, {"label": "70", "x": 52.6, "y": 8, "size": null, "color": "#8B5CF6"}, {"label": "71", "x": 80, "y": 41, "size": null, "color": "#F04452"}, {"label": "72", "x": 100, "y": 40, "size": null, "color": "#F04452"}, {"label": "73", "x": 24.7, "y": 4, "size": null, "color": "#3182F6"}, {"label": "74", "x": 59.7, "y": 14, "size": null, "color": "#8B5CF6"}, {"label": "75", "x": 90.4, "y": 40, "size": null, "color": "#F04452"}, {"label": "76", "x": 91.3, "y": 34, "size": null, "color": "#8B5CF6"}, {"label": "77", "x": 87.8, "y": 33, "size": null, "color": "#8B5CF6"}, {"label": "78", "x": 43.6, "y": 2, "size": null, "color": "#3182F6"}, {"label": "79", "x": 58.4, "y": 8, "size": null, "color": "#8B5CF6"}, {"label": "80", "x": 26.8, "y": 2, "size": null, "color": "#3182F6"}, {"label": "81", "x": 40.4, "y": 4, "size": null, "color": "#3182F6"}, {"label": "82", "x": 59.3, "y": 21, "size": null, "color": "#8B5CF6"}, {"label": "83", "x": 28.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "84", "x": 79.4, "y": 33, "size": null, "color": "#8B5CF6"}, {"label": "85", "x": 100, "y": 41, "size": null, "color": "#F04452"}, {"label": "86", "x": 43.8, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "87", "x": 28.7, "y": 4, "size": null, "color": "#3182F6"}, {"label": "88", "x": 66.8, "y": 19, "size": null, "color": "#8B5CF6"}, {"label": "89", "x": 44.8, "y": 16, "size": null, "color": "#8B5CF6"}, {"label": "90", "x": 78.3, "y": 43, "size": null, "color": "#F04452"}, {"label": "91", "x": 82.4, "y": 48, "size": null, "color": "#F04452"}, {"label": "92", "x": 74.4, "y": 11, "size": null, "color": "#8B5CF6"}, {"label": "93", "x": 10, "y": 1, "size": null, "color": "#3182F6"}, {"label": "94", "x": 85.4, "y": 50, "size": null, "color": "#F04452"}, {"label": "95", "x": 22.1, "y": 9, "size": null, "color": "#8B5CF6"}, {"label": "96", "x": 82.8, "y": 44, "size": null, "color": "#F04452"}, {"label": "97", "x": 96.4, "y": 46, "size": null, "color": "#F04452"}, {"label": "98", "x": 26.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "99", "x": 23.3, "y": 2, "size": null, "color": "#3182F6"}, {"label": "100", "x": 35.5, "y": 16, "size": null, "color": "#8B5CF6"}, {"label": "101", "x": 31.8, "y": 5, "size": null, "color": "#8B5CF6"}, {"label": "102", "x": 50, "y": 12, "size": null, "color": "#8B5CF6"}, {"label": "103", "x": 36.3, "y": 11, "size": null, "color": "#8B5CF6"}, {"label": "104", "x": 72.4, "y": 11, "size": null, "color": "#8B5CF6"}, {"label": "105", "x": 69, "y": 32, "size": null, "color": "#8B5CF6"}, {"label": "106", "x": 51.6, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "107", "x": 81.8, "y": 45, "size": null, "color": "#F04452"}, {"label": "108", "x": 74.2, "y": 40, "size": null, "color": "#F04452"}, {"label": "109", "x": 81.9, "y": 43, "size": null, "color": "#F04452"}, {"label": "110", "x": 59.2, "y": 9, "size": null, "color": "#8B5CF6"}, {"label": "111", "x": 42.9, "y": 10, "size": null, "color": "#8B5CF6"}, {"label": "112", "x": 52.6, "y": 13, "size": null, "color": "#8B5CF6"}, {"label": "113", "x": 10.9, "y": 3, "size": null, "color": "#3182F6"}, {"label": "114", "x": 55.2, "y": 12, "size": null, "color": "#8B5CF6"}, {"label": "115", "x": 41.9, "y": 16, "size": null, "color": "#8B5CF6"}, {"label": "116", "x": 33.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "117", "x": 17.1, "y": 6, "size": null, "color": "#8B5CF6"}, {"label": "118", "x": 48.2, "y": 12, "size": null, "color": "#8B5CF6"}, {"label": "119", "x": 81.2, "y": 9, "size": null, "color": "#8B5CF6"}, {"label": "120", "x": 27.9, "y": 2, "size": null, "color": "#3182F6"}, {"label": "121", "x": 16.3, "y": 4, "size": null, "color": "#3182F6"}, {"label": "122", "x": 29.7, "y": 3, "size": null, "color": "#3182F6"}, {"label": "123", "x": 44.8, "y": 14, "size": null, "color": "#8B5CF6"}, {"label": "124", "x": 64, "y": 17, "size": null, "color": "#8B5CF6"}, {"label": "125", "x": 89.3, "y": 29, "size": null, "color": "#8B5CF6"}, {"label": "126", "x": 53.3, "y": 13, "size": null, "color": "#8B5CF6"}, {"label": "127", "x": 60.1, "y": 14, "size": null, "color": "#8B5CF6"}, {"label": "128", "x": 70.5, "y": 42, "size": null, "color": "#F04452"}, {"label": "129", "x": 92.5, "y": 29, "size": null, "color": "#8B5CF6"}, {"label": "130", "x": 45.1, "y": 11, "size": null, "color": "#8B5CF6"}, {"label": "131", "x": 59.7, "y": 10, "size": null, "color": "#8B5CF6"}, {"label": "132", "x": 94.5, "y": 34, "size": null, "color": "#8B5CF6"}, {"label": "133", "x": 79.2, "y": 10, "size": null, "color": "#8B5CF6"}, {"label": "134", "x": 100, "y": 26, "size": null, "color": "#8B5CF6"}, {"label": "135", "x": 41.4, "y": 16, "size": null, "color": "#8B5CF6"}, {"label": "136", "x": 44.5, "y": 10, "size": null, "color": "#8B5CF6"}, {"label": "137", "x": 53.3, "y": 14, "size": null, "color": "#8B5CF6"}, {"label": "138", "x": 73.2, "y": 42, "size": null, "color": "#F04452"}, {"label": "139", "x": 13.3, "y": 3, "size": null, "color": "#3182F6"}, {"label": "140", "x": 84.3, "y": 45, "size": null, "color": "#F04452"}, {"label": "141", "x": 92.9, "y": 34, "size": null, "color": "#8B5CF6"}, {"label": "142", "x": 10, "y": 3, "size": null, "color": "#3182F6"}, {"label": "143", "x": 48, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "144", "x": 74, "y": 39, "size": null, "color": "#F04452"}, {"label": "145", "x": 64.9, "y": 10, "size": null, "color": "#8B5CF6"}, {"label": "146", "x": 27, "y": 13, "size": null, "color": "#8B5CF6"}, {"label": "147", "x": 100, "y": 42, "size": null, "color": "#F04452"}, {"label": "148", "x": 89.3, "y": 34, "size": null, "color": "#8B5CF6"}, {"label": "149", "x": 75.2, "y": 41, "size": null, "color": "#F04452"}, {"label": "150", "x": 52.1, "y": 3, "size": null, "color": "#3182F6"}, {"label": "151", "x": 31.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "152", "x": 21.4, "y": 2, "size": null, "color": "#3182F6"}, {"label": "153", "x": 79.6, "y": 47, "size": null, "color": "#F04452"}, {"label": "154", "x": 51.5, "y": 7, "size": null, "color": "#8B5CF6"}, {"label": "155", "x": 73.2, "y": 43, "size": null, "color": "#F04452"}, {"label": "156", "x": 61.1, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "157", "x": 65, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "158", "x": 49.6, "y": 19, "size": null, "color": "#8B5CF6"}, {"label": "159", "x": 84, "y": 47, "size": null, "color": "#F04452"}, {"label": "160", "x": 76, "y": 40, "size": null, "color": "#F04452"}, {"label": "161", "x": 25.3, "y": 1, "size": null, "color": "#3182F6"}, {"label": "162", "x": 68.7, "y": 36, "size": null, "color": "#F04452"}, {"label": "163", "x": 49.3, "y": 10, "size": null, "color": "#8B5CF6"}, {"label": "164", "x": 80.8, "y": 36, "size": null, "color": "#F04452"}, {"label": "165", "x": 38.1, "y": 18, "size": null, "color": "#8B5CF6"}, {"label": "166", "x": 36.3, "y": 7, "size": null, "color": "#8B5CF6"}, {"label": "167", "x": 81, "y": 36, "size": null, "color": "#F04452"}, {"label": "168", "x": 33.6, "y": 2, "size": null, "color": "#3182F6"}, {"label": "169", "x": 42.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "170", "x": 86.2, "y": 40, "size": null, "color": "#F04452"}, {"label": "171", "x": 11.2, "y": 3, "size": null, "color": "#3182F6"}, {"label": "172", "x": 78.2, "y": 32, "size": null, "color": "#8B5CF6"}, {"label": "173", "x": 49.9, "y": 8, "size": null, "color": "#8B5CF6"}, {"label": "174", "x": 73, "y": 39, "size": null, "color": "#F04452"}, {"label": "175", "x": 42.4, "y": 10, "size": null, "color": "#8B5CF6"}, {"label": "176", "x": 85.4, "y": 45, "size": null, "color": "#F04452"}, {"label": "177", "x": 100, "y": 38, "size": null, "color": "#F04452"}, {"label": "178", "x": 40, "y": 12, "size": null, "color": "#8B5CF6"}, {"label": "179", "x": 18.5, "y": 4, "size": null, "color": "#3182F6"}, {"label": "180", "x": 12.5, "y": 5, "size": null, "color": "#8B5CF6"}, {"label": "181", "x": 36, "y": 11, "size": null, "color": "#8B5CF6"}, {"label": "182", "x": 71.6, "y": 39, "size": null, "color": "#F04452"}, {"label": "183", "x": 43.6, "y": 2, "size": null, "color": "#3182F6"}, {"label": "184", "x": 62.2, "y": 9, "size": null, "color": "#8B5CF6"}, {"label": "185", "x": 56.4, "y": 11, "size": null, "color": "#8B5CF6"}, {"label": "186", "x": 66.7, "y": 12, "size": null, "color": "#8B5CF6"}, {"label": "187", "x": 80.3, "y": 11, "size": null, "color": "#8B5CF6"}, {"label": "188", "x": 80.5, "y": 13, "size": null, "color": "#8B5CF6"}, {"label": "189", "x": 37.4, "y": 2, "size": null, "color": "#3182F6"}, {"label": "190", "x": 44.4, "y": 3, "size": null, "color": "#3182F6"}, {"label": "191", "x": 55.9, "y": 12, "size": null, "color": "#8B5CF6"}, {"label": "192", "x": 63.4, "y": 43, "size": null, "color": "#F04452"}, {"label": "193", "x": 65.5, "y": 39, "size": null, "color": "#F04452"}, {"label": "194", "x": 53, "y": 1, "size": null, "color": "#3182F6"}, {"label": "195", "x": 31.3, "y": 3, "size": null, "color": "#3182F6"}, {"label": "196", "x": 100, "y": 50, "size": null, "color": "#F04452"}, {"label": "197", "x": 34.3, "y": 4, "size": null, "color": "#3182F6"}, {"label": "198", "x": 33.2, "y": 1, "size": null, "color": "#3182F6"}, {"label": "199", "x": 23.4, "y": 6, "size": null, "color": "#8B5CF6"}, {"label": "200", "x": 15.3, "y": 7, "size": null, "color": "#8B5CF6"}, {"label": "201", "x": 20.2, "y": 2, "size": null, "color": "#3182F6"}, {"label": "202", "x": 66.5, "y": 14, "size": null, "color": "#8B5CF6"}, {"label": "203", "x": 71.5, "y": 35, "size": null, "color": "#F04452"}, {"label": "204", "x": 91.8, "y": 40, "size": null, "color": "#F04452"}, {"label": "205", "x": 79.9, "y": 55, "size": null, "color": "#F04452"}, {"label": "206", "x": 72.3, "y": 35, "size": null, "color": "#F04452"}, {"label": "207", "x": 69.4, "y": 21, "size": null, "color": "#8B5CF6"}, {"label": "208", "x": 30.5, "y": 2, "size": null, "color": "#3182F6"}, {"label": "209", "x": 30.8, "y": 4, "size": null, "color": "#3182F6"}, {"label": "210", "x": 23.5, "y": 6, "size": null, "color": "#8B5CF6"}, {"label": "211", "x": 59.5, "y": 47, "size": null, "color": "#F04452"}, {"label": "212", "x": 23.2, "y": 1, "size": null, "color": "#3182F6"}, {"label": "213", "x": 38.6, "y": 2, "size": null, "color": "#3182F6"}, {"label": "214", "x": 37.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "215", "x": 65.8, "y": 39, "size": null, "color": "#F04452"}, {"label": "216", "x": 80.8, "y": 45, "size": null, "color": "#F04452"}, {"label": "217", "x": 45, "y": 1, "size": null, "color": "#3182F6"}, {"label": "218", "x": 24.5, "y": 7, "size": null, "color": "#8B5CF6"}, {"label": "219", "x": 10, "y": 4, "size": null, "color": "#3182F6"}, {"label": "220", "x": 20.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "221", "x": 26.3, "y": 2, "size": null, "color": "#3182F6"}, {"label": "222", "x": 96.6, "y": 49, "size": null, "color": "#F04452"}, {"label": "223", "x": 13.9, "y": 5, "size": null, "color": "#8B5CF6"}, {"label": "224", "x": 50.5, "y": 7, "size": null, "color": "#8B5CF6"}, {"label": "225", "x": 92.2, "y": 34, "size": null, "color": "#8B5CF6"}, {"label": "226", "x": 29.3, "y": 5, "size": null, "color": "#8B5CF6"}, {"label": "227", "x": 29.3, "y": 4, "size": null, "color": "#3182F6"}, {"label": "228", "x": 30.2, "y": 6, "size": null, "color": "#8B5CF6"}, {"label": "229", "x": 24.6, "y": 3, "size": null, "color": "#3182F6"}, {"label": "230", "x": 44.1, "y": 17, "size": null, "color": "#8B5CF6"}, {"label": "231", "x": 44.9, "y": 3, "size": null, "color": "#3182F6"}, {"label": "232", "x": 41, "y": 16, "size": null, "color": "#8B5CF6"}, {"label": "233", "x": 57.5, "y": 11, "size": null, "color": "#8B5CF6"}, {"label": "234", "x": 82.3, "y": 35, "size": null, "color": "#F04452"}, {"label": "235", "x": 52.9, "y": 7, "size": null, "color": "#8B5CF6"}, {"label": "236", "x": 30.5, "y": 1, "size": null, "color": "#3182F6"}, {"label": "237", "x": 27.8, "y": 5, "size": null, "color": "#8B5CF6"}, {"label": "238", "x": 100, "y": 33, "size": null, "color": "#8B5CF6"}, {"label": "239", "x": 71.6, "y": 28, "size": null, "color": "#8B5CF6"}, {"label": "240", "x": 34, "y": 3, "size": null, "color": "#3182F6"}], "xLabel": "재고 정확도(%)(inventory_accuracy_pct)", "yLabel": "직원 수(staff_count)", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byExpression", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "kind": "scatter", "sort": null, "realDim": "[행번호]", "dims": [{"name": "점", "label": "표본 점"}], "measures": [{"label": "재고 정확도(%)(inventory_accuracy_pct)", "real": "Avg([inventory_accuracy_pct])", "preview": "Sum([inventory_accuracy_pct])", "fmt": "#,##0.0", "series": null}, {"label": "직원 수(staff_count)", "real": "Avg([staff_count])", "preview": "Sum([staff_count])", "fmt": "#,##0.0", "series": null}], "header": ["점", "inventory_accuracy_pct", "staff_count"], "rows": [["1", "71.7", "38"], ["2", "22", "5"], ["3", "25.4", "3"], ["4", "26.4", "1"], ["5", "75", "39"], ["6", "80.8", "39"], ["7", "90.2", "33"], ["8", "84.2", "33"], ["9", "56", "7"], ["10", "50.8", "8"], ["11", "58.5", "5"], ["12", "32.1", "4"], ["13", "90.8", "34"], ["14", "52.5", "21"], ["15", "57.3", "6"], ["16", "50.8", "13"], ["17", "13.2", "3"], ["18", "67", "20"], ["19", "32.1", "5"], ["20", "60.3", "18"], ["21", "69.9", "16"], ["22", "84.5", "48"], ["23", "83.9", "36"], ["24", "92.3", "36"], ["25", "86.8", "31"], ["26", "10", "3"], ["27", "44.8", "16"], ["28", "91.8", "40"], ["29", "23.6", "2"], ["30", "81.7", "30"], ["31", "14.3", "2"], ["32", "10", "4"], ["33", "17.8", "1"], ["34", "81.4", "42"], ["35", "52.8", "2"], ["36", "23.5", "4"], ["37", "21", "3"], ["38", "49.4", "13"], ["39", "36.4", "1"], ["40", "40.9", "18"], ["41", "92.5", "34"], ["42", "62", "38"], ["43", "30.4", "2"], ["44", "47.6", "9"], ["45", "85.5", "42"], ["46", "36.6", "20"], ["47", "100", "37"], ["48", "80.2", "47"], ["49", "88.8", "36"], ["50", "68", "54"], ["51", "96.1", "31"], ["52", "63.2", "12"], ["53", "28.5", "8"], ["54", "48.1", "14"], ["55", "94.5", "42"], ["56", "31.1", "2"], ["57", "69.6", "14"], ["58", "82.2", "46"], ["59", "33.9", "1"], ["60", "58.2", "12"], ["61", "66.3", "15"], ["62", "45.1", "9"], ["63", "79.6", "36"], ["64", "34.6", "2"], ["65", "25.2", "4"], ["66", "23.8", "6"], ["67", "67.7", "11"], ["68", "55.6", "11"], ["69", "79.7", "46"], ["70", "52.6", "8"], ["71", "80", "41"], ["72", "100", "40"], ["73", "24.7", "4"], ["74", "59.7", "14"], ["75", "90.4", "40"], ["76", "91.3", "34"], ["77", "87.8", "33"], ["78", "43.6", "2"], ["79", "58.4", "8"], ["80", "26.8", "2"], ["81", "40.4", "4"], ["82", "59.3", "21"], ["83", "28.6", "1"], ["84", "79.4", "33"], ["85", "100", "41"], ["86", "43.8", "15"], ["87", "28.7", "4"], ["88", "66.8", "19"], ["89", "44.8", "16"], ["90", "78.3", "43"], ["91", "82.4", "48"], ["92", "74.4", "11"], ["93", "10", "1"], ["94", "85.4", "50"], ["95", "22.1", "9"], ["96", "82.8", "44"], ["97", "96.4", "46"], ["98", "26.6", "1"], ["99", "23.3", "2"], ["100", "35.5", "16"], ["101", "31.8", "5"], ["102", "50", "12"], ["103", "36.3", "11"], ["104", "72.4", "11"], ["105", "69", "32"], ["106", "51.6", "15"], ["107", "81.8", "45"], ["108", "74.2", "40"], ["109", "81.9", "43"], ["110", "59.2", "9"], ["111", "42.9", "10"], ["112", "52.6", "13"], ["113", "10.9", "3"], ["114", "55.2", "12"], ["115", "41.9", "16"], ["116", "33.6", "1"], ["117", "17.1", "6"], ["118", "48.2", "12"], ["119", "81.2", "9"], ["120", "27.9", "2"], ["121", "16.3", "4"], ["122", "29.7", "3"], ["123", "44.8", "14"], ["124", "64", "17"], ["125", "89.3", "29"], ["126", "53.3", "13"], ["127", "60.1", "14"], ["128", "70.5", "42"], ["129", "92.5", "29"], ["130", "45.1", "11"], ["131", "59.7", "10"], ["132", "94.5", "34"], ["133", "79.2", "10"], ["134", "100", "26"], ["135", "41.4", "16"], ["136", "44.5", "10"], ["137", "53.3", "14"], ["138", "73.2", "42"], ["139", "13.3", "3"], ["140", "84.3", "45"], ["141", "92.9", "34"], ["142", "10", "3"], ["143", "48", "15"], ["144", "74", "39"], ["145", "64.9", "10"], ["146", "27", "13"], ["147", "100", "42"], ["148", "89.3", "34"], ["149", "75.2", "41"], ["150", "52.1", "3"], ["151", "31.6", "1"], ["152", "21.4", "2"], ["153", "79.6", "47"], ["154", "51.5", "7"], ["155", "73.2", "43"], ["156", "61.1", "15"], ["157", "65", "15"], ["158", "49.6", "19"], ["159", "84", "47"], ["160", "76", "40"], ["161", "25.3", "1"], ["162", "68.7", "36"], ["163", "49.3", "10"], ["164", "80.8", "36"], ["165", "38.1", "18"], ["166", "36.3", "7"], ["167", "81", "36"], ["168", "33.6", "2"], ["169", "42.6", "1"], ["170", "86.2", "40"], ["171", "11.2", "3"], ["172", "78.2", "32"], ["173", "49.9", "8"], ["174", "73", "39"], ["175", "42.4", "10"], ["176", "85.4", "45"], ["177", "100", "38"], ["178", "40", "12"], ["179", "18.5", "4"], ["180", "12.5", "5"], ["181", "36", "11"], ["182", "71.6", "39"], ["183", "43.6", "2"], ["184", "62.2", "9"], ["185", "56.4", "11"], ["186", "66.7", "12"], ["187", "80.3", "11"], ["188", "80.5", "13"], ["189", "37.4", "2"], ["190", "44.4", "3"], ["191", "55.9", "12"], ["192", "63.4", "43"], ["193", "65.5", "39"], ["194", "53", "1"], ["195", "31.3", "3"], ["196", "100", "50"], ["197", "34.3", "4"], ["198", "33.2", "1"], ["199", "23.4", "6"], ["200", "15.3", "7"], ["201", "20.2", "2"], ["202", "66.5", "14"], ["203", "71.5", "35"], ["204", "91.8", "40"], ["205", "79.9", "55"], ["206", "72.3", "35"], ["207", "69.4", "21"], ["208", "30.5", "2"], ["209", "30.8", "4"], ["210", "23.5", "6"], ["211", "59.5", "47"], ["212", "23.2", "1"], ["213", "38.6", "2"], ["214", "37.6", "1"], ["215", "65.8", "39"], ["216", "80.8", "45"], ["217", "45", "1"], ["218", "24.5", "7"], ["219", "10", "4"], ["220", "20.6", "1"], ["221", "26.3", "2"], ["222", "96.6", "49"], ["223", "13.9", "5"], ["224", "50.5", "7"], ["225", "92.2", "34"], ["226", "29.3", "5"], ["227", "29.3", "4"], ["228", "30.2", "6"], ["229", "24.6", "3"], ["230", "44.1", "17"], ["231", "44.9", "3"], ["232", "41", "16"], ["233", "57.5", "11"], ["234", "82.3", "35"], ["235", "52.9", "7"], ["236", "30.5", "1"], ["237", "27.8", "5"], ["238", "100", "33"], ["239", "71.6", "28"], ["240", "34", "3"]], "rjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "직원 수(staff_count) ↔ 재고 정확도(%)(inventory_accuracy_pct)", "subtitle": "ρ 0.84 · r 0.82", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[행번호]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([inventory_accuracy_pct])", "qLabel": "재고 정확도(%)(inventory_accuracy_pct)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Avg([staff_count]) >= 35, RGB(240,68,82), If(Avg([staff_count]) <= 4, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Avg([staff_count])", "qLabel": "직원 수(staff_count)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}, "pjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "직원 수(staff_count) ↔ 재고 정확도(%)(inventory_accuracy_pct)", "subtitle": "ρ 0.84 · r 0.82", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[점]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([inventory_accuracy_pct])", "qLabel": "재고 정확도(%)(inventory_accuracy_pct)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Sum([staff_count]) >= 35, RGB(240,68,82), If(Sum([staff_count]) <= 4, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Sum([staff_count])", "qLabel": "직원 수(staff_count)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}}, "wh_sample-3": {"model": {"type": "barchart", "title": "비상 발전기 보유(has_generator_backup)별 평균 창고 면적(㎡)(warehouse_size_sqm)", "subtitle": "η² 0.60 · n 210", "message": null, "dataSource": "wh_sample_미리보기3 · 2행", "notes": [], "categories": ["1", "0"], "series": [{"name": "평균 창고 면적(㎡)(warehouse_size_sqm)", "values": [4503.273809523809, 895.8095238095239], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "비상 발전기 보유(has_generator_backup)", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "has_generator_backup", "label": "비상 발전기 보유(has_generator_backup)"}], "measures": [{"label": "평균 창고 면적(㎡)(warehouse_size_sqm)", "real": "Avg([warehouse_size_sqm])", "preview": "Sum([warehouse_size_sqm 합계]) / Sum([건수])", "fmt": "#,##0", "series": null}], "header": ["has_generator_backup", "warehouse_size_sqm 합계", "건수"], "rows": [["1", "378275", "84"], ["0", "112872", "126"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "비상 발전기 보유(has_generator_backup)별 평균 창고 면적(㎡)(warehouse_size_sqm)", "subtitle": "η² 0.60 · n 210", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[has_generator_backup]"], "qFieldLabels": ["비상 발전기 보유(has_generator_backup)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([warehouse_size_sqm])", "qLabel": "평균 창고 면적(㎡)(warehouse_size_sqm)", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "비상 발전기 보유(has_generator_backup)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "비상 발전기 보유(has_generator_backup)별 평균 창고 면적(㎡)(warehouse_size_sqm)", "subtitle": "η² 0.60 · n 210", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[has_generator_backup]"], "qFieldLabels": ["비상 발전기 보유(has_generator_backup)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([warehouse_size_sqm 합계]) / Sum([건수])", "qLabel": "평균 창고 면적(㎡)(warehouse_size_sqm)", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "비상 발전기 보유(has_generator_backup)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}}, "retail-2": {"model": {"type": "combochart", "title": "월별 건수와 평균 수량(Quantity) 추이", "subtitle": "기간 13개 월 · ρ(시간) -0.46", "message": null, "dataSource": "retail_미리보기2 · 13행", "notes": [], "categories": ["2009-12", "2010-01", "2010-02", "2010-03", "2010-04", "2010-05", "2010-06", "2010-07", "2010-08", "2010-09", "2010-10", "2010-11", "2010-12"], "series": [{"name": "건수", "values": [45228, 31555, 29388, 41511, 34057, 35323, 39983, 33383, 33306, 42091, 59098, 78015, 22523], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}, {"name": "평균 수량(Quantity)", "values": [9.288228530998497, 11.895515766122642, 12.535796923914523, 11.788923417889235, 10.33476231024459, 10.30758995555304, 9.710451942075382, 9.052541712847857, 13.565213475049541, 11.362571571119716, 10.181884327726827, 8.637518425943728, 7.399014340895973], "kind": "line", "axis": 1, "pointColors": null, "format": "#,##0.0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": false, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": true, "footnote": "", "dimensionLabel": "월", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "auto", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "kind": "combo", "sort": "dim_text", "realDim": "[월]", "dims": [{"name": "월", "label": "월"}], "measures": [{"label": "건수", "real": "Count([InvoiceDate])", "preview": "Sum([건수])", "fmt": "#,##0", "series": {"type": "bar", "axis": 0}}, {"label": "평균 수량(Quantity)", "real": "Avg([Quantity])", "preview": "Sum([Quantity 합계]) / Sum([건수])", "fmt": "#,##0.0", "series": {"type": "line", "axis": 1}}], "header": ["월", "Quantity 합계", "건수"], "rows": [["2009-12", "420088", "45228"], ["2010-01", "375363", "31555"], ["2010-02", "368402", "29388"], ["2010-03", "489370", "41511"], ["2010-04", "351971", "34057"], ["2010-05", "364095", "35323"], ["2010-06", "388253", "39983"], ["2010-07", "302201", "33383"], ["2010-08", "451803", "33306"], ["2010-09", "478262", "42091"], ["2010-10", "601729", "59098"], ["2010-11", "673856", "78015"], ["2010-12", "166648", "22523"]], "rjson": {"qInfo": {"qType": "combochart"}, "visualization": "combochart", "title": "월별 건수와 평균 수량(Quantity) 추이", "subtitle": "기간 13개 월 · ρ(시간) -0.46", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[월]"], "qFieldLabels": ["월"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Count([InvoiceDate])", "qLabel": "건수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}, "series": {"type": "bar", "axis": 0}}}, {"qDef": {"qDef": "Avg([Quantity])", "qLabel": "평균 수량(Quantity)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}, "series": {"type": "line", "axis": 1}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": true}, "color": {"auto": true}}, "pjson": {"qInfo": {"qType": "combochart"}, "visualization": "combochart", "title": "월별 건수와 평균 수량(Quantity) 추이", "subtitle": "기간 13개 월 · ρ(시간) -0.46", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[월]"], "qFieldLabels": ["월"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([건수])", "qLabel": "건수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}, "series": {"type": "bar", "axis": 0}}}, {"qDef": {"qDef": "Sum([Quantity 합계]) / Sum([건수])", "qLabel": "평균 수량(Quantity)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}, "series": {"type": "line", "axis": 1}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": true}, "color": {"auto": true}}}, "retail-1": {"model": {"type": "scatterplot", "title": "금액 ↔ 수량(Quantity)", "subtitle": "ρ 0.70 · r 0.21", "message": null, "dataSource": "retail_미리보기1 · 240행", "notes": [], "categories": [], "series": [{"name": "수량(Quantity)", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}, {"name": "금액", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": false, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "표본 점", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [{"label": "1", "x": 6, "y": 47.7, "size": null, "color": "#F04452"}, {"label": "2", "x": 3, "y": 6.3, "size": null, "color": "#8B5CF6"}, {"label": "3", "x": 48, "y": 26.4, "size": null, "color": "#F04452"}, {"label": "4", "x": 12, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "5", "x": 12, "y": 59.4, "size": null, "color": "#F04452"}, {"label": "6", "x": -96, "y": -61.44, "size": null, "color": "#3182F6"}, {"label": "7", "x": 1, "y": 5.91, "size": null, "color": "#8B5CF6"}, {"label": "8", "x": 6, "y": 22.5, "size": null, "color": "#F04452"}, {"label": "9", "x": 12, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "10", "x": 16, "y": 31.2, "size": null, "color": "#F04452"}, {"label": "11", "x": 1, "y": 1.25, "size": null, "color": "#3182F6"}, {"label": "12", "x": 1, "y": 12.72, "size": null, "color": "#8B5CF6"}, {"label": "13", "x": 96, "y": 36.48, "size": null, "color": "#F04452"}, {"label": "14", "x": 12, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "15", "x": 6, "y": 17.7, "size": null, "color": "#8B5CF6"}, {"label": "16", "x": 1, "y": 5.06, "size": null, "color": "#8B5CF6"}, {"label": "17", "x": 16, "y": 136, "size": null, "color": "#F04452"}, {"label": "18", "x": 1, "y": 6.04, "size": null, "color": "#8B5CF6"}, {"label": "19", "x": 12, "y": 19.8, "size": null, "color": "#F04452"}, {"label": "20", "x": 6, "y": 25.5, "size": null, "color": "#F04452"}, {"label": "21", "x": 8, "y": 33.68, "size": null, "color": "#F04452"}, {"label": "22", "x": 1, "y": 3.75, "size": null, "color": "#3182F6"}, {"label": "23", "x": 3, "y": 17.73, "size": null, "color": "#8B5CF6"}, {"label": "24", "x": 3, "y": 6.3, "size": null, "color": "#8B5CF6"}, {"label": "25", "x": 2, "y": 21.9, "size": null, "color": "#F04452"}, {"label": "26", "x": 1, "y": 4.21, "size": null, "color": "#8B5CF6"}, {"label": "27", "x": 2, "y": 27.74, "size": null, "color": "#F04452"}, {"label": "28", "x": 25, "y": 10.5, "size": null, "color": "#8B5CF6"}, {"label": "29", "x": 100, "y": 10, "size": null, "color": "#8B5CF6"}, {"label": "30", "x": 1, "y": 2.51, "size": null, "color": "#3182F6"}, {"label": "31", "x": 7, "y": 17.57, "size": null, "color": "#8B5CF6"}, {"label": "32", "x": 12, "y": 35.4, "size": null, "color": "#F04452"}, {"label": "33", "x": 1, "y": 4.21, "size": null, "color": "#8B5CF6"}, {"label": "34", "x": 25, "y": 10.5, "size": null, "color": "#8B5CF6"}, {"label": "35", "x": 100, "y": 145, "size": null, "color": "#F04452"}, {"label": "36", "x": 6, "y": 15.3, "size": null, "color": "#8B5CF6"}, {"label": "37", "x": 1, "y": 1.66, "size": null, "color": "#3182F6"}, {"label": "38", "x": 5, "y": 23.25, "size": null, "color": "#F04452"}, {"label": "39", "x": 30, "y": 166.5, "size": null, "color": "#F04452"}, {"label": "40", "x": 1, "y": 2.51, "size": null, "color": "#3182F6"}, {"label": "41", "x": 12, "y": 7.8, "size": null, "color": "#8B5CF6"}, {"label": "42", "x": 1, "y": 2.55, "size": null, "color": "#3182F6"}, {"label": "43", "x": -13, "y": -18.85, "size": null, "color": "#3182F6"}, {"label": "44", "x": 1, "y": 9.95, "size": null, "color": "#8B5CF6"}, {"label": "45", "x": 24, "y": 30, "size": null, "color": "#F04452"}, {"label": "46", "x": 3, "y": 6.3, "size": null, "color": "#8B5CF6"}, {"label": "47", "x": 6, "y": 11.7, "size": null, "color": "#8B5CF6"}, {"label": "48", "x": 10, "y": 16.5, "size": null, "color": "#8B5CF6"}, {"label": "49", "x": 1, "y": 0.87, "size": null, "color": "#3182F6"}, {"label": "50", "x": 12, "y": 35.4, "size": null, "color": "#F04452"}, {"label": "51", "x": 2, "y": 1.7, "size": null, "color": "#3182F6"}, {"label": "52", "x": 2, "y": 1.1, "size": null, "color": "#3182F6"}, {"label": "53", "x": 12, "y": 19.8, "size": null, "color": "#F04452"}, {"label": "54", "x": 2, "y": 1.7, "size": null, "color": "#3182F6"}, {"label": "55", "x": 1, "y": 8.49, "size": null, "color": "#8B5CF6"}, {"label": "56", "x": 4, "y": 3.4, "size": null, "color": "#3182F6"}, {"label": "57", "x": 1, "y": 5.91, "size": null, "color": "#8B5CF6"}, {"label": "58", "x": 1, "y": 4.21, "size": null, "color": "#8B5CF6"}, {"label": "59", "x": 3, "y": 6.3, "size": null, "color": "#8B5CF6"}, {"label": "60", "x": 1, "y": 2.51, "size": null, "color": "#3182F6"}, {"label": "61", "x": 1, "y": 1.95, "size": null, "color": "#3182F6"}, {"label": "62", "x": 3, "y": 19.05, "size": null, "color": "#8B5CF6"}, {"label": "63", "x": 2, "y": 1.3, "size": null, "color": "#3182F6"}, {"label": "64", "x": 2, "y": 5.1, "size": null, "color": "#8B5CF6"}, {"label": "65", "x": 2, "y": 17, "size": null, "color": "#8B5CF6"}, {"label": "66", "x": 3, "y": 3.75, "size": null, "color": "#3182F6"}, {"label": "67", "x": 1, "y": 10.95, "size": null, "color": "#8B5CF6"}, {"label": "68", "x": 10, "y": 8.5, "size": null, "color": "#8B5CF6"}, {"label": "69", "x": 1, "y": 13.57, "size": null, "color": "#8B5CF6"}, {"label": "70", "x": 24, "y": 20.4, "size": null, "color": "#F04452"}, {"label": "71", "x": 24, "y": 20.4, "size": null, "color": "#F04452"}, {"label": "72", "x": 4, "y": 8.4, "size": null, "color": "#8B5CF6"}, {"label": "73", "x": 1, "y": 3.75, "size": null, "color": "#3182F6"}, {"label": "74", "x": 10, "y": 16.5, "size": null, "color": "#8B5CF6"}, {"label": "75", "x": 3, "y": 38.25, "size": null, "color": "#F04452"}, {"label": "76", "x": 3, "y": 22.47, "size": null, "color": "#F04452"}, {"label": "77", "x": 1, "y": 1.66, "size": null, "color": "#3182F6"}, {"label": "78", "x": 3, "y": 4.95, "size": null, "color": "#8B5CF6"}, {"label": "79", "x": 12, "y": 91.8, "size": null, "color": "#F04452"}, {"label": "80", "x": 1, "y": 1.65, "size": null, "color": "#3182F6"}, {"label": "81", "x": 1, "y": 2.95, "size": null, "color": "#3182F6"}, {"label": "82", "x": 24, "y": 15.6, "size": null, "color": "#8B5CF6"}, {"label": "83", "x": 2, "y": 5.1, "size": null, "color": "#8B5CF6"}, {"label": "84", "x": 24, "y": 20.4, "size": null, "color": "#F04452"}, {"label": "85", "x": 12, "y": 10.2, "size": null, "color": "#8B5CF6"}, {"label": "86", "x": 2, "y": 5.02, "size": null, "color": "#8B5CF6"}, {"label": "87", "x": 36, "y": 30.6, "size": null, "color": "#F04452"}, {"label": "88", "x": 1, "y": 5.91, "size": null, "color": "#8B5CF6"}, {"label": "89", "x": 24, "y": 102, "size": null, "color": "#F04452"}, {"label": "90", "x": 1, "y": 4.95, "size": null, "color": "#8B5CF6"}, {"label": "91", "x": 2, "y": 36, "size": null, "color": "#F04452"}, {"label": "92", "x": 8, "y": 13.2, "size": null, "color": "#8B5CF6"}, {"label": "93", "x": 200, "y": 330, "size": null, "color": "#F04452"}, {"label": "94", "x": 32, "y": 350.4, "size": null, "color": "#F04452"}, {"label": "95", "x": 36, "y": 91.8, "size": null, "color": "#F04452"}, {"label": "96", "x": 2, "y": 3.3, "size": null, "color": "#3182F6"}, {"label": "97", "x": 12, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "98", "x": 3, "y": 7.71, "size": null, "color": "#8B5CF6"}, {"label": "99", "x": 9, "y": 22.95, "size": null, "color": "#F04452"}, {"label": "100", "x": 6, "y": 17.7, "size": null, "color": "#8B5CF6"}, {"label": "101", "x": 1, "y": 0.85, "size": null, "color": "#3182F6"}, {"label": "102", "x": 10, "y": 8.5, "size": null, "color": "#8B5CF6"}, {"label": "103", "x": 10, "y": 16.5, "size": null, "color": "#8B5CF6"}, {"label": "104", "x": 25, "y": 21.25, "size": null, "color": "#F04452"}, {"label": "105", "x": 12, "y": 7.8, "size": null, "color": "#8B5CF6"}, {"label": "106", "x": 8, "y": 23.6, "size": null, "color": "#F04452"}, {"label": "107", "x": -2, "y": -17, "size": null, "color": "#3182F6"}, {"label": "108", "x": 1, "y": 8.5, "size": null, "color": "#8B5CF6"}, {"label": "109", "x": 567, "y": 45.36, "size": null, "color": "#F04452"}, {"label": "110", "x": 6, "y": 7.5, "size": null, "color": "#8B5CF6"}, {"label": "111", "x": 2, "y": 2.5, "size": null, "color": "#3182F6"}, {"label": "112", "x": 2, "y": 13.5, "size": null, "color": "#8B5CF6"}, {"label": "113", "x": 1, "y": 6.75, "size": null, "color": "#8B5CF6"}, {"label": "114", "x": 18, "y": 67.5, "size": null, "color": "#F04452"}, {"label": "115", "x": 6, "y": 17.7, "size": null, "color": "#8B5CF6"}, {"label": "116", "x": 1, "y": 1.45, "size": null, "color": "#3182F6"}, {"label": "117", "x": -12, "y": -15, "size": null, "color": "#3182F6"}, {"label": "118", "x": 6, "y": 35.7, "size": null, "color": "#F04452"}, {"label": "119", "x": 1, "y": 4.65, "size": null, "color": "#8B5CF6"}, {"label": "120", "x": 1, "y": 0.95, "size": null, "color": "#3182F6"}, {"label": "121", "x": 12, "y": 10.2, "size": null, "color": "#8B5CF6"}, {"label": "122", "x": 6, "y": 17.7, "size": null, "color": "#8B5CF6"}, {"label": "123", "x": 3, "y": 4.95, "size": null, "color": "#8B5CF6"}, {"label": "124", "x": 2, "y": 13.54, "size": null, "color": "#8B5CF6"}, {"label": "125", "x": 2, "y": 4.2, "size": null, "color": "#3182F6"}, {"label": "126", "x": 1, "y": 2.25, "size": null, "color": "#3182F6"}, {"label": "127", "x": 1, "y": 4.21, "size": null, "color": "#8B5CF6"}, {"label": "128", "x": 16, "y": 27.04, "size": null, "color": "#F04452"}, {"label": "129", "x": 25, "y": 10.5, "size": null, "color": "#8B5CF6"}, {"label": "130", "x": 12, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "131", "x": 20, "y": 33, "size": null, "color": "#F04452"}, {"label": "132", "x": 20, "y": 25, "size": null, "color": "#F04452"}, {"label": "133", "x": 6, "y": 15.3, "size": null, "color": "#8B5CF6"}, {"label": "134", "x": 2, "y": 3.3, "size": null, "color": "#3182F6"}, {"label": "135", "x": 26, "y": 66.82, "size": null, "color": "#F04452"}, {"label": "136", "x": 10, "y": 12.5, "size": null, "color": "#8B5CF6"}, {"label": "137", "x": 5, "y": 12.55, "size": null, "color": "#8B5CF6"}, {"label": "138", "x": 1, "y": 5.91, "size": null, "color": "#8B5CF6"}, {"label": "139", "x": 12, "y": 5.04, "size": null, "color": "#8B5CF6"}, {"label": "140", "x": 3, "y": 4.98, "size": null, "color": "#8B5CF6"}, {"label": "141", "x": 160, "y": 940.8, "size": null, "color": "#F04452"}, {"label": "142", "x": 3, "y": 2.55, "size": null, "color": "#3182F6"}, {"label": "143", "x": 1, "y": 0.21, "size": null, "color": "#3182F6"}, {"label": "144", "x": 12, "y": 2.28, "size": null, "color": "#3182F6"}, {"label": "145", "x": 2, "y": 3.3, "size": null, "color": "#3182F6"}, {"label": "146", "x": 2, "y": 3.3, "size": null, "color": "#3182F6"}, {"label": "147", "x": 2, "y": 3.38, "size": null, "color": "#3182F6"}, {"label": "148", "x": 75, "y": 31.5, "size": null, "color": "#F04452"}, {"label": "149", "x": 2, "y": 9.9, "size": null, "color": "#8B5CF6"}, {"label": "150", "x": 6, "y": 17.7, "size": null, "color": "#8B5CF6"}, {"label": "151", "x": 3, "y": 11.25, "size": null, "color": "#8B5CF6"}, {"label": "152", "x": 40, "y": 66, "size": null, "color": "#F04452"}, {"label": "153", "x": 2, "y": 3.3, "size": null, "color": "#3182F6"}, {"label": "154", "x": 1, "y": 1.95, "size": null, "color": "#3182F6"}, {"label": "155", "x": 8, "y": 13.52, "size": null, "color": "#8B5CF6"}, {"label": "156", "x": 1, "y": 0.29, "size": null, "color": "#3182F6"}, {"label": "157", "x": 2, "y": 11.9, "size": null, "color": "#8B5CF6"}, {"label": "158", "x": 2, "y": 17, "size": null, "color": "#8B5CF6"}, {"label": "159", "x": 2, "y": 4.2, "size": null, "color": "#3182F6"}, {"label": "160", "x": 1, "y": 4.21, "size": null, "color": "#8B5CF6"}, {"label": "161", "x": 3, "y": 8.85, "size": null, "color": "#8B5CF6"}, {"label": "162", "x": 2, "y": 15.9, "size": null, "color": "#8B5CF6"}, {"label": "163", "x": 12, "y": 19.8, "size": null, "color": "#F04452"}, {"label": "164", "x": 3, "y": 1.26, "size": null, "color": "#3182F6"}, {"label": "165", "x": 12, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "166", "x": 12, "y": 17.4, "size": null, "color": "#8B5CF6"}, {"label": "167", "x": -1, "y": -1.65, "size": null, "color": "#3182F6"}, {"label": "168", "x": 2, "y": 7.5, "size": null, "color": "#8B5CF6"}, {"label": "169", "x": 384, "y": 138.24, "size": null, "color": "#F04452"}, {"label": "170", "x": 1, "y": 10.75, "size": null, "color": "#8B5CF6"}, {"label": "171", "x": 1, "y": 12.75, "size": null, "color": "#8B5CF6"}, {"label": "172", "x": 1, "y": 2.1, "size": null, "color": "#3182F6"}, {"label": "173", "x": 3, "y": 3.75, "size": null, "color": "#3182F6"}, {"label": "174", "x": 9, "y": 44.55, "size": null, "color": "#F04452"}, {"label": "175", "x": 6, "y": 15.3, "size": null, "color": "#8B5CF6"}, {"label": "176", "x": 120, "y": 50.4, "size": null, "color": "#F04452"}, {"label": "177", "x": 3, "y": 17.85, "size": null, "color": "#8B5CF6"}, {"label": "178", "x": 12, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "179", "x": 48, "y": 81.12, "size": null, "color": "#F04452"}, {"label": "180", "x": 8, "y": 13.52, "size": null, "color": "#8B5CF6"}, {"label": "181", "x": 5, "y": 8.25, "size": null, "color": "#8B5CF6"}, {"label": "182", "x": 3, "y": 14.85, "size": null, "color": "#8B5CF6"}, {"label": "183", "x": 6, "y": 11.04, "size": null, "color": "#8B5CF6"}, {"label": "184", "x": 1, "y": 1.95, "size": null, "color": "#3182F6"}, {"label": "185", "x": 1, "y": 4.65, "size": null, "color": "#8B5CF6"}, {"label": "186", "x": 12, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "187", "x": 2, "y": 1.7, "size": null, "color": "#3182F6"}, {"label": "188", "x": 3, "y": 17.85, "size": null, "color": "#8B5CF6"}, {"label": "189", "x": 10, "y": 19.5, "size": null, "color": "#8B5CF6"}, {"label": "190", "x": 1, "y": 0.85, "size": null, "color": "#3182F6"}, {"label": "191", "x": 12, "y": 5.04, "size": null, "color": "#8B5CF6"}, {"label": "192", "x": 10, "y": 16.5, "size": null, "color": "#8B5CF6"}, {"label": "193", "x": 4, "y": 17, "size": null, "color": "#8B5CF6"}, {"label": "194", "x": 12, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "195", "x": 1, "y": 4.95, "size": null, "color": "#8B5CF6"}, {"label": "196", "x": 12, "y": 10.2, "size": null, "color": "#8B5CF6"}, {"label": "197", "x": 1, "y": 2.55, "size": null, "color": "#3182F6"}, {"label": "198", "x": 300, "y": 318, "size": null, "color": "#F04452"}, {"label": "199", "x": -26, "y": 0, "size": null, "color": "#3182F6"}, {"label": "200", "x": 48, "y": 60, "size": null, "color": "#F04452"}, {"label": "201", "x": 2, "y": 8.5, "size": null, "color": "#8B5CF6"}, {"label": "202", "x": 1, "y": 3.36, "size": null, "color": "#3182F6"}, {"label": "203", "x": 2, "y": 1.7, "size": null, "color": "#3182F6"}, {"label": "204", "x": 1, "y": 5.45, "size": null, "color": "#8B5CF6"}, {"label": "205", "x": 24, "y": 46.8, "size": null, "color": "#F04452"}, {"label": "206", "x": 2, "y": 14.98, "size": null, "color": "#8B5CF6"}, {"label": "207", "x": 24, "y": 30, "size": null, "color": "#F04452"}, {"label": "208", "x": 50, "y": 21, "size": null, "color": "#F04452"}, {"label": "209", "x": 1, "y": 7.62, "size": null, "color": "#8B5CF6"}, {"label": "210", "x": 12, "y": 15, "size": null, "color": "#8B5CF6"}, {"label": "211", "x": 1, "y": 2.51, "size": null, "color": "#3182F6"}, {"label": "212", "x": 7, "y": 11.62, "size": null, "color": "#8B5CF6"}, {"label": "213", "x": 36, "y": 30.6, "size": null, "color": "#F04452"}, {"label": "214", "x": 6, "y": 22.5, "size": null, "color": "#F04452"}, {"label": "215", "x": 10, "y": 19.5, "size": null, "color": "#8B5CF6"}, {"label": "216", "x": 10, "y": 8.5, "size": null, "color": "#8B5CF6"}, {"label": "217", "x": 2, "y": 5.9, "size": null, "color": "#8B5CF6"}, {"label": "218", "x": 1, "y": 4.25, "size": null, "color": "#8B5CF6"}, {"label": "219", "x": 6, "y": 12.6, "size": null, "color": "#8B5CF6"}, {"label": "220", "x": 1, "y": 3.75, "size": null, "color": "#3182F6"}, {"label": "221", "x": 12, "y": 17.4, "size": null, "color": "#8B5CF6"}, {"label": "222", "x": 2, "y": 1.7, "size": null, "color": "#3182F6"}, {"label": "223", "x": 24, "y": 10.08, "size": null, "color": "#8B5CF6"}, {"label": "224", "x": 8, "y": 68, "size": null, "color": "#F04452"}, {"label": "225", "x": 6, "y": 20.7, "size": null, "color": "#F04452"}, {"label": "226", "x": 1, "y": 8.47, "size": null, "color": "#8B5CF6"}, {"label": "227", "x": 1, "y": 8.95, "size": null, "color": "#8B5CF6"}, {"label": "228", "x": 2, "y": 6.5, "size": null, "color": "#8B5CF6"}, {"label": "229", "x": 2, "y": 1.7, "size": null, "color": "#3182F6"}, {"label": "230", "x": 12, "y": 19.8, "size": null, "color": "#F04452"}, {"label": "231", "x": 6, "y": 5.1, "size": null, "color": "#8B5CF6"}, {"label": "232", "x": 12, "y": 35.76, "size": null, "color": "#F04452"}, {"label": "233", "x": 6, "y": 17.7, "size": null, "color": "#8B5CF6"}, {"label": "234", "x": 2, "y": 1.1, "size": null, "color": "#3182F6"}, {"label": "235", "x": 16, "y": 60, "size": null, "color": "#F04452"}, {"label": "236", "x": 2, "y": 2.5, "size": null, "color": "#3182F6"}, {"label": "237", "x": 1, "y": 1.65, "size": null, "color": "#3182F6"}, {"label": "238", "x": 1, "y": 0.85, "size": null, "color": "#3182F6"}, {"label": "239", "x": 2, "y": 14.98, "size": null, "color": "#8B5CF6"}, {"label": "240", "x": 2, "y": 0.76, "size": null, "color": "#3182F6"}], "xLabel": "수량(Quantity)", "yLabel": "금액", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byExpression", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "kind": "scatter", "sort": null, "realDim": "[행번호]", "dims": [{"name": "점", "label": "표본 점"}], "measures": [{"label": "수량(Quantity)", "real": "Avg([Quantity])", "preview": "Sum([Quantity])", "fmt": "#,##0.0", "series": null}, {"label": "금액", "real": "Avg([금액])", "preview": "Sum([금액])", "fmt": "#,##0.0", "series": null}], "header": ["점", "Quantity", "금액"], "rows": [["1", "6", "47.7"], ["2", "3", "6.3"], ["3", "48", "26.4"], ["4", "12", "15"], ["5", "12", "59.4"], ["6", "-96", "-61.44"], ["7", "1", "5.91"], ["8", "6", "22.5"], ["9", "12", "15"], ["10", "16", "31.2"], ["11", "1", "1.25"], ["12", "1", "12.72"], ["13", "96", "36.48"], ["14", "12", "15"], ["15", "6", "17.7"], ["16", "1", "5.06"], ["17", "16", "136"], ["18", "1", "6.04"], ["19", "12", "19.8"], ["20", "6", "25.5"], ["21", "8", "33.68"], ["22", "1", "3.75"], ["23", "3", "17.73"], ["24", "3", "6.3"], ["25", "2", "21.9"], ["26", "1", "4.21"], ["27", "2", "27.74"], ["28", "25", "10.5"], ["29", "100", "10"], ["30", "1", "2.51"], ["31", "7", "17.57"], ["32", "12", "35.4"], ["33", "1", "4.21"], ["34", "25", "10.5"], ["35", "100", "145"], ["36", "6", "15.3"], ["37", "1", "1.66"], ["38", "5", "23.25"], ["39", "30", "166.5"], ["40", "1", "2.51"], ["41", "12", "7.8"], ["42", "1", "2.55"], ["43", "-13", "-18.85"], ["44", "1", "9.95"], ["45", "24", "30"], ["46", "3", "6.3"], ["47", "6", "11.7"], ["48", "10", "16.5"], ["49", "1", "0.87"], ["50", "12", "35.4"], ["51", "2", "1.7"], ["52", "2", "1.1"], ["53", "12", "19.8"], ["54", "2", "1.7"], ["55", "1", "8.49"], ["56", "4", "3.4"], ["57", "1", "5.91"], ["58", "1", "4.21"], ["59", "3", "6.3"], ["60", "1", "2.51"], ["61", "1", "1.95"], ["62", "3", "19.05"], ["63", "2", "1.3"], ["64", "2", "5.1"], ["65", "2", "17"], ["66", "3", "3.75"], ["67", "1", "10.95"], ["68", "10", "8.5"], ["69", "1", "13.57"], ["70", "24", "20.4"], ["71", "24", "20.4"], ["72", "4", "8.4"], ["73", "1", "3.75"], ["74", "10", "16.5"], ["75", "3", "38.25"], ["76", "3", "22.47"], ["77", "1", "1.66"], ["78", "3", "4.95"], ["79", "12", "91.8"], ["80", "1", "1.65"], ["81", "1", "2.95"], ["82", "24", "15.6"], ["83", "2", "5.1"], ["84", "24", "20.4"], ["85", "12", "10.2"], ["86", "2", "5.02"], ["87", "36", "30.6"], ["88", "1", "5.91"], ["89", "24", "102"], ["90", "1", "4.95"], ["91", "2", "36"], ["92", "8", "13.2"], ["93", "200", "330"], ["94", "32", "350.4"], ["95", "36", "91.8"], ["96", "2", "3.3"], ["97", "12", "15"], ["98", "3", "7.71"], ["99", "9", "22.95"], ["100", "6", "17.7"], ["101", "1", "0.85"], ["102", "10", "8.5"], ["103", "10", "16.5"], ["104", "25", "21.25"], ["105", "12", "7.8"], ["106", "8", "23.6"], ["107", "-2", "-17"], ["108", "1", "8.5"], ["109", "567", "45.36"], ["110", "6", "7.5"], ["111", "2", "2.5"], ["112", "2", "13.5"], ["113", "1", "6.75"], ["114", "18", "67.5"], ["115", "6", "17.7"], ["116", "1", "1.45"], ["117", "-12", "-15"], ["118", "6", "35.7"], ["119", "1", "4.65"], ["120", "1", "0.95"], ["121", "12", "10.2"], ["122", "6", "17.7"], ["123", "3", "4.95"], ["124", "2", "13.54"], ["125", "2", "4.2"], ["126", "1", "2.25"], ["127", "1", "4.21"], ["128", "16", "27.04"], ["129", "25", "10.5"], ["130", "12", "15"], ["131", "20", "33"], ["132", "20", "25"], ["133", "6", "15.3"], ["134", "2", "3.3"], ["135", "26", "66.82"], ["136", "10", "12.5"], ["137", "5", "12.55"], ["138", "1", "5.91"], ["139", "12", "5.04"], ["140", "3", "4.98"], ["141", "160", "940.8"], ["142", "3", "2.55"], ["143", "1", "0.21"], ["144", "12", "2.28"], ["145", "2", "3.3"], ["146", "2", "3.3"], ["147", "2", "3.38"], ["148", "75", "31.5"], ["149", "2", "9.9"], ["150", "6", "17.7"], ["151", "3", "11.25"], ["152", "40", "66"], ["153", "2", "3.3"], ["154", "1", "1.95"], ["155", "8", "13.52"], ["156", "1", "0.29"], ["157", "2", "11.9"], ["158", "2", "17"], ["159", "2", "4.2"], ["160", "1", "4.21"], ["161", "3", "8.85"], ["162", "2", "15.9"], ["163", "12", "19.8"], ["164", "3", "1.26"], ["165", "12", "15"], ["166", "12", "17.4"], ["167", "-1", "-1.65"], ["168", "2", "7.5"], ["169", "384", "138.24"], ["170", "1", "10.75"], ["171", "1", "12.75"], ["172", "1", "2.1"], ["173", "3", "3.75"], ["174", "9", "44.55"], ["175", "6", "15.3"], ["176", "120", "50.4"], ["177", "3", "17.85"], ["178", "12", "15"], ["179", "48", "81.12"], ["180", "8", "13.52"], ["181", "5", "8.25"], ["182", "3", "14.85"], ["183", "6", "11.04"], ["184", "1", "1.95"], ["185", "1", "4.65"], ["186", "12", "15"], ["187", "2", "1.7"], ["188", "3", "17.85"], ["189", "10", "19.5"], ["190", "1", "0.85"], ["191", "12", "5.04"], ["192", "10", "16.5"], ["193", "4", "17"], ["194", "12", "15"], ["195", "1", "4.95"], ["196", "12", "10.2"], ["197", "1", "2.55"], ["198", "300", "318"], ["199", "-26", "-0"], ["200", "48", "60"], ["201", "2", "8.5"], ["202", "1", "3.36"], ["203", "2", "1.7"], ["204", "1", "5.45"], ["205", "24", "46.8"], ["206", "2", "14.98"], ["207", "24", "30"], ["208", "50", "21"], ["209", "1", "7.62"], ["210", "12", "15"], ["211", "1", "2.51"], ["212", "7", "11.62"], ["213", "36", "30.6"], ["214", "6", "22.5"], ["215", "10", "19.5"], ["216", "10", "8.5"], ["217", "2", "5.9"], ["218", "1", "4.25"], ["219", "6", "12.6"], ["220", "1", "3.75"], ["221", "12", "17.4"], ["222", "2", "1.7"], ["223", "24", "10.08"], ["224", "8", "68"], ["225", "6", "20.7"], ["226", "1", "8.47"], ["227", "1", "8.95"], ["228", "2", "6.5"], ["229", "2", "1.7"], ["230", "12", "19.8"], ["231", "6", "5.1"], ["232", "12", "35.76"], ["233", "6", "17.7"], ["234", "2", "1.1"], ["235", "16", "60"], ["236", "2", "2.5"], ["237", "1", "1.65"], ["238", "1", "0.85"], ["239", "2", "14.98"], ["240", "2", "0.76"]], "rjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "금액 ↔ 수량(Quantity)", "subtitle": "ρ 0.70 · r 0.21", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[행번호]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([Quantity])", "qLabel": "수량(Quantity)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Avg([금액]) >= 19.8, RGB(240,68,82), If(Avg([금액]) <= 4.2, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Avg([금액])", "qLabel": "금액", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}, "pjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "금액 ↔ 수량(Quantity)", "subtitle": "ρ 0.70 · r 0.21", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[점]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([Quantity])", "qLabel": "수량(Quantity)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Sum([금액]) >= 19.8, RGB(240,68,82), If(Sum([금액]) <= 4.2, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Sum([금액])", "qLabel": "금액", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}}, "icn_wh-2": {"model": {"type": "scatterplot", "title": "보관장소_면적 ↔ 보관요율", "subtitle": "ρ -0.30 · r -0.13", "message": null, "dataSource": "icn_wh_미리보기2 · 41행", "notes": [], "categories": [], "series": [{"name": "보관요율", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}, {"name": "보관장소_면적", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "0.000"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": false, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "표본 점", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [{"label": "1", "x": 0, "y": 9598.58, "size": null, "color": "#F04452"}, {"label": "2", "x": 0, "y": 8621.23, "size": null, "color": "#F04452"}, {"label": "3", "x": 8153, "y": 0, "size": null, "color": "#F04452"}, {"label": "4", "x": 34000, "y": 0, "size": null, "color": "#F04452"}, {"label": "5", "x": 50000, "y": 0, "size": null, "color": "#F04452"}, {"label": "6", "x": 0, "y": 0, "size": null, "color": "#F04452"}, {"label": "7", "x": 0, "y": 0, "size": null, "color": "#F04452"}, {"label": "8", "x": 284, "y": 0, "size": null, "color": "#F04452"}, {"label": "9", "x": 0, "y": 0, "size": null, "color": "#F04452"}, {"label": "10", "x": 34680, "y": 6103.5, "size": null, "color": "#F04452"}, {"label": "11", "x": 5197, "y": 0, "size": null, "color": "#F04452"}, {"label": "12", "x": 0, "y": 0, "size": null, "color": "#F04452"}, {"label": "13", "x": 35000, "y": 0, "size": null, "color": "#F04452"}, {"label": "14", "x": 2117, "y": 2688, "size": null, "color": "#F04452"}, {"label": "15", "x": 50000, "y": 0, "size": null, "color": "#F04452"}, {"label": "16", "x": 9278, "y": 0, "size": null, "color": "#F04452"}, {"label": "17", "x": 35000, "y": 0, "size": null, "color": "#F04452"}, {"label": "18", "x": 25000, "y": 0, "size": null, "color": "#F04452"}, {"label": "19", "x": 1000000, "y": 0, "size": null, "color": "#F04452"}, {"label": "20", "x": 624222, "y": 0, "size": null, "color": "#F04452"}, {"label": "21", "x": 3000, "y": 0, "size": null, "color": "#F04452"}, {"label": "22", "x": 6500, "y": 0, "size": null, "color": "#F04452"}, {"label": "23", "x": 200, "y": 0, "size": null, "color": "#F04452"}, {"label": "24", "x": 1610, "y": 5087.99, "size": null, "color": "#F04452"}, {"label": "25", "x": 1610, "y": 10318.4, "size": null, "color": "#F04452"}, {"label": "26", "x": 11000, "y": 0, "size": null, "color": "#F04452"}, {"label": "27", "x": 0, "y": 5902.4, "size": null, "color": "#F04452"}, {"label": "28", "x": 65, "y": 4092.68, "size": null, "color": "#F04452"}, {"label": "29", "x": 0, "y": 13492.8, "size": null, "color": "#F04452"}, {"label": "30", "x": 88, "y": 0, "size": null, "color": "#F04452"}, {"label": "31", "x": 30, "y": 0, "size": null, "color": "#F04452"}, {"label": "32", "x": 12121, "y": 0, "size": null, "color": "#F04452"}, {"label": "33", "x": 12121, "y": 0, "size": null, "color": "#F04452"}, {"label": "34", "x": 60, "y": 0, "size": null, "color": "#F04452"}, {"label": "35", "x": 10000, "y": 0, "size": null, "color": "#F04452"}, {"label": "36", "x": 50000, "y": 0, "size": null, "color": "#F04452"}, {"label": "37", "x": 0, "y": 0, "size": null, "color": "#F04452"}, {"label": "38", "x": 21000, "y": 0, "size": null, "color": "#F04452"}, {"label": "39", "x": 10000, "y": 7519, "size": null, "color": "#F04452"}, {"label": "40", "x": 225, "y": 0, "size": null, "color": "#F04452"}, {"label": "41", "x": 18, "y": 0, "size": null, "color": "#F04452"}], "xLabel": "보관요율", "yLabel": "보관장소_면적", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byExpression", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "kind": "scatter", "sort": null, "realDim": "[행번호]", "dims": [{"name": "점", "label": "표본 점"}], "measures": [{"label": "보관요율", "real": "Avg([보관요율])", "preview": "Sum([보관요율])", "fmt": "#,##0", "series": null}, {"label": "보관장소_면적", "real": "Avg([보관장소_면적])", "preview": "Sum([보관장소_면적])", "fmt": "0.000", "series": null}], "header": ["점", "보관요율", "보관장소_면적"], "rows": [["1", "0", "9598.58"], ["2", "0", "8621.23"], ["3", "8153", "0"], ["4", "34000", "0"], ["5", "50000", "0"], ["6", "0", "0"], ["7", "0", "0"], ["8", "284", "0"], ["9", "0", "0"], ["10", "34680", "6103.5"], ["11", "5197", "0"], ["12", "0", "0"], ["13", "35000", "0"], ["14", "2117", "2688"], ["15", "50000", "0"], ["16", "9278", "0"], ["17", "35000", "0"], ["18", "25000", "0"], ["19", "1e+06", "0"], ["20", "624222", "0"], ["21", "3000", "0"], ["22", "6500", "0"], ["23", "200", "0"], ["24", "1610", "5087.99"], ["25", "1610", "10318.4"], ["26", "11000", "0"], ["27", "0", "5902.4"], ["28", "65", "4092.68"], ["29", "0", "13492.8"], ["30", "88", "0"], ["31", "30", "0"], ["32", "12121", "0"], ["33", "12121", "0"], ["34", "60", "0"], ["35", "10000", "0"], ["36", "50000", "0"], ["37", "0", "0"], ["38", "21000", "0"], ["39", "10000", "7519"], ["40", "225", "0"], ["41", "18", "0"]], "rjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "보관장소_면적 ↔ 보관요율", "subtitle": "ρ -0.30 · r -0.13", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[행번호]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([보관요율])", "qLabel": "보관요율", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Avg([보관장소_면적]) >= 0, RGB(240,68,82), If(Avg([보관장소_면적]) <= 0, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Avg([보관장소_면적])", "qLabel": "보관장소_면적", "qNumFormat": {"qType": "F", "qFmt": "0.000", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}, "pjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "보관장소_면적 ↔ 보관요율", "subtitle": "ρ -0.30 · r -0.13", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[점]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([보관요율])", "qLabel": "보관요율", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Sum([보관장소_면적]) >= 0, RGB(240,68,82), If(Sum([보관장소_면적]) <= 0, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Sum([보관장소_면적])", "qLabel": "보관장소_면적", "qNumFormat": {"qType": "F", "qFmt": "0.000", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}}, "suhyup_stock-1": {"model": {"type": "barchart", "title": "조합명별 평균 수량", "subtitle": "η² 0.16 · n 41,870", "message": null, "dataSource": "suhyup_stock_미리보기1 · 15행", "notes": [], "categories": ["진해수산업협동조합", "서천군수산업협동조합", "마산수산업협동조합", "영광군수산업협동조합", "근해통발수산업협동조합", "한림수산업협동조합", "거제수산업협동조합", "여수 수산업협동조합", "통영수산업협동조합", "모슬포수산업협동조합", "강릉시수산업협동조합", "포항수산업협동조합", "울산수산업협동조합", "부안수산업협동조합", "동해시수산업협동조합"], "series": [{"name": "평균 수량", "values": [7054.91047205643, 4501.854838709677, 3623.754365541327, 3186.2970430107525, 3160.0075075075074, 3127.675593734209, 1919.6450939457202, 1557.9193899782135, 1220.8463541666667, 865.7470288624788, 860.6781609195402, 732.5409836065573, 498.24326750448836, 287.199207696661, 195.29796264855688], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}], "stacked": false, "horizontal": true, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "조합명", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "조합명", "label": "조합명"}], "measures": [{"label": "평균 수량", "real": "Avg([수량])", "preview": "Sum([수량 합계]) / Sum([건수])", "fmt": "#,##0", "series": null}], "header": ["조합명", "수량 합계", "건수"], "rows": [["진해수산업협동조합", "1.30022e+07", "1843"], ["서천군수산업협동조합", "4.46584e+06", "992"], ["마산수산업협동조합", "6.22561e+06", "1718"], ["영광군수산업협동조합", "4.74121e+06", "1488"], ["근해통발수산업협동조합", "4.20913e+06", "1332"], ["한림수산업협동조합", "6.18967e+06", "1979"], ["거제수산업협동조합", "2.75853e+06", "1437"], ["여수 수산업협동조합", "4.29051e+06", "2754"], ["통영수산업협동조합", "1.87522e+06", "1536"], ["모슬포수산업협동조합", "1.01985e+06", "1178"], ["강릉시수산업협동조합", "2.24637e+06", "2610"], ["포항수산업협동조합", "1.16181e+06", "1586"], ["울산수산업협동조합", "555043", "1114"], ["부안수산업협동조합", "507481", "1767"], ["동해시수산업협동조합", "230061", "1178"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "조합명별 평균 수량", "subtitle": "η² 0.16 · n 41,870", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[조합명]"], "qFieldLabels": ["조합명"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([수량])", "qLabel": "평균 수량", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "조합명"}}, "dataPoint": {"showLabels": true}, "orientation": "horizontal"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "조합명별 평균 수량", "subtitle": "η² 0.16 · n 41,870", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[조합명]"], "qFieldLabels": ["조합명"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([수량 합계]) / Sum([건수])", "qLabel": "평균 수량", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "조합명"}}, "dataPoint": {"showLabels": true}, "orientation": "horizontal"}}, "post_center-3": {"model": {"type": "barchart", "title": "월별 평균 안양물류사업소", "subtitle": "η² 0.23 · n 42", "message": null, "dataSource": "post_center_미리보기3 · 12행", "notes": [], "categories": ["12월", "11월", "04월", "03월", "05월", "07월", "01월", "06월", "10월", "09월", "02월", "08월"], "series": [{"name": "평균 안양물류사업소", "values": [3165510, 3140216.6666666665, 3118350, 3112525, 3058425, 3041706.6666666665, 3008450, 2963950, 2959110, 2950293.3333333335, 2839125, 2631903.3333333335], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}], "stacked": false, "horizontal": true, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "월", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "월", "label": "월"}], "measures": [{"label": "평균 안양물류사업소", "real": "Avg([안양물류사업소])", "preview": "Sum([안양물류사업소 합계]) / Sum([건수])", "fmt": "#,##0", "series": null}], "header": ["월", "안양물류사업소 합계", "건수"], "rows": [["12월", "9.49653e+06", "3"], ["11월", "9.42065e+06", "3"], ["04월", "1.24734e+07", "4"], ["03월", "1.24501e+07", "4"], ["05월", "1.22337e+07", "4"], ["07월", "9.12512e+06", "3"], ["01월", "1.20338e+07", "4"], ["06월", "1.18558e+07", "4"], ["10월", "8.87733e+06", "3"], ["09월", "8.85088e+06", "3"], ["02월", "1.13565e+07", "4"], ["08월", "7.89571e+06", "3"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "월별 평균 안양물류사업소", "subtitle": "η² 0.23 · n 42", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[월]"], "qFieldLabels": ["월"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([안양물류사업소])", "qLabel": "평균 안양물류사업소", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "월"}}, "dataPoint": {"showLabels": true}, "orientation": "horizontal"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "월별 평균 안양물류사업소", "subtitle": "η² 0.23 · n 42", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[월]"], "qFieldLabels": ["월"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([안양물류사업소 합계]) / Sum([건수])", "qLabel": "평균 안양물류사업소", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "월"}}, "dataPoint": {"showLabels": true}, "orientation": "horizontal"}}, "agri_store-1": {"model": {"type": "barchart", "title": "기지명별 대지(제곱미터)", "subtitle": "n 14 · 1위 비중 35%", "message": null, "dataSource": "agri_store_미리보기1 · 14행", "notes": [], "categories": ["이천", "장성", "평택", "안심", "부산", "청원", "김포", "인천", "회덕", "광주", "노포", "학장", "청주", "전주"], "series": [{"name": "대지(제곱미터)", "values": [160027, 45567, 43749, 33126, 31586, 27660, 24534, 19199, 18811, 16678, 11218, 11207, 10488, 9836], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}], "stacked": false, "horizontal": true, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "기지명", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "기지명", "label": "기지명"}], "measures": [{"label": "대지(제곱미터)", "real": "Sum([대지(제곱미터)])", "preview": "Sum([대지(제곱미터)])", "fmt": "#,##0", "series": null}], "header": ["기지명", "대지(제곱미터)"], "rows": [["이천", "160027"], ["장성", "45567"], ["평택", "43749"], ["안심", "33126"], ["부산", "31586"], ["청원", "27660"], ["김포", "24534"], ["인천", "19199"], ["회덕", "18811"], ["광주", "16678"], ["노포", "11218"], ["학장", "11207"], ["청주", "10488"], ["전주", "9836"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "기지명별 대지(제곱미터)", "subtitle": "n 14 · 1위 비중 35%", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[기지명]"], "qFieldLabels": ["기지명"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([대지(제곱미터)])", "qLabel": "대지(제곱미터)", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "기지명"}}, "dataPoint": {"showLabels": true}, "orientation": "horizontal"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "기지명별 대지(제곱미터)", "subtitle": "n 14 · 1위 비중 35%", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[기지명]"], "qFieldLabels": ["기지명"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([대지(제곱미터)])", "qLabel": "대지(제곱미터)", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "기지명"}}, "dataPoint": {"showLabels": true}, "orientation": "horizontal"}}, "spill_stock-3": {"model": {"type": "barchart", "title": "장비명별 평균 광주전남제주", "subtitle": "η² 0.96 · n 2,778", "message": null, "dataSource": "spill_stock_미리보기3 · 15행", "notes": [], "categories": ["롤형유흡착재", "매트형유흡착재", "동력분무기", "대형 유회수기", "발전기", "드론", "기동방제차량 3.5t", "방제장비견인차량", "RIB보트", "고무보트(2인)", "고무보트(6인)", "기동방제선", "방제물품트레일러", "방제바지선", "FRP선"], "series": [{"name": "평균 광주전남제주", "values": [119.12087912087912, 113.35164835164835, 2.1648351648351647, 2, 1.1318681318681318, 1.120879120879121, 1, 1, 1, 0.989010989010989, 0.2857142857142857, 0, 0, 0, 0], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}], "stacked": false, "horizontal": true, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "장비명", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "장비명", "label": "장비명"}], "measures": [{"label": "평균 광주전남제주", "real": "Avg([광주전남제주])", "preview": "Sum([광주전남제주 합계]) / Sum([건수])", "fmt": "#,##0.0", "series": null}], "header": ["장비명", "광주전남제주 합계", "건수"], "rows": [["롤형유흡착재", "10840", "91"], ["매트형유흡착재", "10315", "91"], ["동력분무기", "197", "91"], ["대형 유회수기", "182", "91"], ["발전기", "103", "91"], ["드론", "102", "91"], ["기동방제차량 3.5t", "91", "91"], ["RIB보트", "91", "91"], ["방제장비견인차량", "91", "91"], ["고무보트(2인)", "90", "91"], ["고무보트(6인)", "26", "91"], ["기동방제선", "0", "91"], ["FRP선", "0", "91"], ["방제물품트레일러", "0", "91"], ["방제바지선", "0", "91"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "장비명별 평균 광주전남제주", "subtitle": "η² 0.96 · n 2,778", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[장비명]"], "qFieldLabels": ["장비명"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([광주전남제주])", "qLabel": "평균 광주전남제주", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "장비명"}}, "dataPoint": {"showLabels": true}, "orientation": "horizontal"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "장비명별 평균 광주전남제주", "subtitle": "η² 0.96 · n 2,778", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[장비명]"], "qFieldLabels": ["장비명"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([광주전남제주 합계]) / Sum([건수])", "qLabel": "평균 광주전남제주", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "장비명"}}, "dataPoint": {"showLabels": true}, "orientation": "horizontal"}}}</script></main></div>
+<script src="assets/text.js"></script><script src="assets/chart.js"></script><script src="assets/page.js"></script><script src="assets/opt.js"></script>
+</body></html>

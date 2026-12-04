@@ -1,0 +1,1232 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세금 징수 · 클릭센스 상관관계</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/opt.css"></head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span class="mark">Q</span><span>클릭센스 상관관계 시각화 · 옵션 편집판</span></a>
+<nav class="tabs"><a href="index.html" class="">요약</a><a href="supply.html" class="">공급 물류</a><a href="warehouse.html" class="">창고 물류</a><a href="water.html" class="">하천·수위</a><a href="cert.html" class="">증명서·문서 검증</a><a href="semi.html" class="">반도체</a><a href="tax.html" class="on">세금 징수</a><a href="catalog.html" class="dict ">📚 데이터 사전</a><a href="../클릭센스_머신러닝_보고서_20261205/index.html" class="dict">🤖 머신러닝 보고서</a></nav>
+<button class="theme" type="button" title="밝게/어둡게">◐</button></header>
+<div class="layout with-nav"><aside class="side"><p class="side-title">데이터셋</p><a href="#d-isora"><span>ISORA 국가별 세무행정 패널</span><i>1</i></a><a href="#d-ng_tax"><span>나이지리아 세수·세무행정 (합성)</span><i>2</i></a><a href="#d-irs"><span>미국 IRS 우편번호별 소득세 (2019, 5천 건 표본)</span><i>2</i></a><a href="#d-id_tax"><span>인도네시아 지역 세수 (합성)</span><i>1</i></a></aside><main><div class="hero small"><p class="eyebrow">세금징수</p><h1>세금 징수</h1><p>데이터셋 4개 · 차트 6개. 차트 아래의 접힌 칸에 클릭센스 표현식·시각화 JSON·미리보기 재현 스크립트가 있어요.</p></div><section class="dataset" id="d-isora">
+  <div class="ds-head">
+    <h2>ISORA 국가별 세무행정 패널</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>1,730</span><span class="chip"><b>열</b>28</span><span class="chip"><b>차트</b>1</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>ISORA 국가별 세무행정 패널(isora_tax_administration_panel) · 원본 1,730행 · 필드 80개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>GDP 대비 세수(%)(revenue_to_gdp_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,352</td><td class="num">22%</td><td><span class="sv">0.0307935838</span><span class="sv">0.0310095159</span><span class="sv">25.69747589</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>GDP 대비 조세(사회보험 제외,%)(tax_excl_ssc_to_gdp_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,352</td><td class="num">22%</td><td><span class="sv">0.0147741663</span><span class="sv">0.0145635085</span><span class="sv">14.58423931</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>정부수입 대비 세수(%)(revenue_to_government_revenue_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,055</td><td class="num">39%</td><td><span class="sv">107.2108711</span><span class="sv">126.9047006</span><span class="sv">119.1030958</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>GDP 대비 조세(사회보험 포함,%)(tax_incl_ssc_to_gdp_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,352</td><td class="num">22%</td><td><span class="sv">0.0204727733</span><span class="sv">0.0203764998</span><span class="sv">25.49155795</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>세계은행 권역(world_bank_region)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">7</td><td class="num">2%</td><td><span class="sv">중남미·카리브(Latin America &amp; Caribbean)</span><span class="sv">Middle East, North Africa, Afg</span><span class="sv">사하라 이남 아프리카(Sub-Saharan Africa)</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>법인세 비중(%)(cit_share_of_revenue_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,360</td><td class="num">12%</td><td><span class="sv">16.31254284</span><span class="sv">13.27551701</span><span class="sv">13.61914729</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>회계연도(fiscal_year)</td><td><span class="fk fk-n">숫자</span></td><td class="num">11</td><td class="num">0%</td><td><span class="sv">2016</span><span class="sv">2017</span><span class="sv">2020</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>세무공무원 1명당 노동인구(labor_force_per_fte)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,503</td><td class="num">13%</td><td><span class="sv">150.9064327</span><span class="sv">167.0273556</span><span class="sv">250.1689498</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>징수 비용률(%)(cost_of_collection_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,238</td><td class="num">28%</td><td><span class="sv">0.9134634641</span><span class="sv">1.836948434</span><span class="sv">1.707667804</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>ICT 운영비 비중(%)(ict_share_of_opex_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,158</td><td class="num">27%</td><td><span class="sv">40.79687351</span><span class="sv">13.38198738</span><span class="sv">14.56146389</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>인건비 비중(%)(salary_share_of_opex_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,289</td><td class="num">18%</td><td><span class="sv">11.48603565</span><span class="sv">65.65746702</span><span class="sv">61.17420983</span></td></tr><tr><td class="fn">국가 코드(jurisdiction_code)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">182</td><td class="num">0%</td><td><span class="sv">ABW</span><span class="sv">AFG</span><span class="sv">AGO</span></td></tr><tr><td class="fn">국가명(jurisdiction_name)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">182</td><td class="num">0%</td><td><span class="sv">Aruba</span><span class="sv">Afghanistan, Islamic Republic </span><span class="sv">Angola</span></td></tr><tr><td class="fn">조사 회차(survey_round)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">8</td><td class="num">0%</td><td><span class="sv">ISORA 2018</span><span class="sv">ISORA 2021</span><span class="sv">ISORA 2022</span></td></tr></tbody></table></div><p class="fmore">원본 필드 80개 중 주요 14개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>세금징수/isora_tax_administration_panel.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-isora-3" data-chart="isora-3">
+  <header><span class="kind kind-bar">막대</span><h3>세계은행 권역(world_bank_region)별 평균 법인세 비중(%)(cit_share_of_revenue_pct)</h3></header>
+  <p class="meaning"><span>💡</span>남아시아는 세수의 38%를 법인세에 의존하지만 유럽은 12%예요 — 개발도상국은 소수 대기업에 세수를 크게 기대요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.30</span><span class="chip"><b>건수</b>1,490</span><span class="chip"><b>범주 수</b>7</span></div>
+  <ul class="insight"><li>세계은행 권역(world_bank_region)에 따라 평균 법인세 비중(%)(cit_share_of_revenue_pct)이(가) 뚜렷하게 달라요 (η² = 0.30: 법인세 비중(%)(cit_share_of_revenue_pct) 차이의 30%를 세계은행 권역(world_bank_region)로 설명).</li><li>가장 높은 &#x27;남아시아(South Asia)&#x27;는 37.53, 가장 낮은 &#x27;유럽·중앙아시아(Europe &amp; Central Asia)&#x27;는 11.63로 3.2배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="isora-3" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 세계은행 권역(world_bank_region)
+[world_bank_region]
+// 측정값 1: 평균 법인세 비중(%)(cit_share_of_revenue_pct)  (원본 행 데이터 기준)
+Avg([cit_share_of_revenue_pct])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 법인세 비중(%)(cit_share_of_revenue_pct)
+Sum([cit_share_of_revenue_pct 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;세계은행 권역(world_bank_region)별 평균 법인세 비중(%)(cit_share_of_revenue_pct)&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.30 · n 1,490&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[world_bank_region]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;세계은행 권역(world_bank_region)&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([cit_share_of_revenue_pct])&quot;,
+          &quot;qLabel&quot;: &quot;평균 법인세 비중(%)(cit_share_of_revenue_pct)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;세계은행 권역(world_bank_region)&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[isora_미리보기3]:
+LOAD * INLINE [
+world_bank_region, cit_share_of_revenue_pct 합계, 건수
+남아시아(South Asia), 1763.72, 47
+동아시아·태평양(East Asia &amp; Pacific), 7364.66, 223
+중남미·카리브(Latin America &amp; Caribbean), 7373.01, 306
+사하라 이남 아프리카(Sub-Saharan Africa), 7867.95, 355
+중동·북아프리카(Middle East  North Africa  Afghanistan &amp; Pakistan), 1178.48, 55
+북미(North America), 290.823, 22
+유럽·중앙아시아(Europe &amp; Central Asia), 5606.94, 482
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 세금징수/isora_tax_administration_panel.csv
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[isora]:
+LOAD
+    [revenue_to_gdp_pct],
+    [tax_excl_ssc_to_gdp_pct],
+    [revenue_to_government_revenue_pct],
+    [tax_incl_ssc_to_gdp_pct],
+    [world_bank_region],
+    [cit_share_of_revenue_pct],
+    [fiscal_year],
+    [labor_force_per_fte],
+    [cost_of_collection_pct],
+    [ict_share_of_opex_pct],
+    [salary_share_of_opex_pct],
+    RowNo() AS [행번호]
+FROM [lib://공개데이터/세금징수/isora_tax_administration_panel.csv]
+(txt, codepage is 65001, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-ng_tax">
+  <div class="ds-head">
+    <h2>나이지리아 세수·세무행정 (합성)</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>10,000</span><span class="chip"><b>열</b>15</span><span class="chip"><b>차트</b>2</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>나이지리아 세수·세무행정 (합성)(nigeria_tax_revenue_admin_synth) · 원본 10,000행 · 필드 19개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>납세 순응률(compliance_rate)</td><td><span class="fk fk-n">숫자</span></td><td class="num">2,887</td><td class="num">0%</td><td><span class="sv">0.6546</span><span class="sv">0.562</span><span class="sv">0.4739</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>세금 격차(%)(tax_gap_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">3,602</td><td class="num">0%</td><td><span class="sv">0.294</span><span class="sv">0.4611</span><span class="sv">0.6244</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>전자신고율(digital_filing_rate)</td><td><span class="fk fk-n">숫자</span></td><td class="num">3,128</td><td class="num">0%</td><td><span class="sv">0.4326</span><span class="sv">0.6216</span><span class="sv">0.4325</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>인구 천 명당 납세자(taxpayer_density_per_1000)</td><td><span class="fk fk-n">숫자</span></td><td class="num">22</td><td class="num">0%</td><td><span class="sv">0.12</span><span class="sv">0.27</span><span class="sv">0.16</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>행정 효과성(admin_effectiveness)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">4</td><td class="num">0%</td><td><span class="sv">보통(moderate)</span><span class="sv">제한적(limited)</span><span class="sv">효과적(effective)</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>효율 점수(efficiency_score)</td><td><span class="fk fk-n">숫자</span></td><td class="num">2,498</td><td class="num">0%</td><td><span class="sv">0.6215</span><span class="sv">0.6113</span><span class="sv">0.4975</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>연도(year)</td><td><span class="fk fk-n">숫자</span></td><td class="num">8</td><td class="num">0%</td><td><span class="sv">2018</span><span class="sv">2024</span><span class="sv">2021</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>징수액(십억 나이라)(collection_ngn_billions)</td><td><span class="fk fk-n">숫자</span></td><td class="num">8,530</td><td class="num">0%</td><td><span class="sv">32.7</span><span class="sv">132.1</span><span class="sv">47.14</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>처리 일수(processing_days)</td><td><span class="fk fk-n">숫자</span></td><td class="num">38</td><td class="num">0%</td><td><span class="sv">39</span><span class="sv">47</span><span class="sv">24</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>세무조사 추징액(십억 나이라)(audit_assessment_ngn_billions)</td><td><span class="fk fk-n">숫자</span></td><td class="num">3,455</td><td class="num">0%</td><td><span class="sv">3.3</span><span class="sv">5.96</span><span class="sv">4.46</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>추징 수율(yield_rate)</td><td><span class="fk fk-n">숫자</span></td><td class="num">3,384</td><td class="num">0%</td><td><span class="sv">0.703</span><span class="sv">0.7179</span><span class="sv">0.6881</span></td></tr><tr><td class="fn">레코드 ID(record_id)</td><td><span class="fk fk-n">숫자</span></td><td class="num">10,000</td><td class="num">0%</td><td><span class="sv">1</span><span class="sv">2</span><span class="sv">3</span></td></tr><tr><td class="fn">주(state)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">36</td><td class="num">0%</td><td><span class="sv">Anambra</span><span class="sv">Cross_River</span><span class="sv">Benue</span></td></tr><tr><td class="fn">세목(tax_type)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">7</td><td class="num">0%</td><td><span class="sv">PPT</span><span class="sv">CIT</span><span class="sv">VAT</span></td></tr></tbody></table></div><p class="fmore">원본 필드 19개 중 주요 14개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>세금징수/nigeria_tax_revenue_admin_synth.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-ng_tax-1" data-chart="ng_tax-1">
+  <header><span class="kind kind-scatter">산점도</span><h3>세금 격차(%)(tax_gap_pct) ↔ 납세 순응률(compliance_rate)</h3></header>
+  <p class="meaning"><span>💡</span>납세 순응률이 높을수록 걷지 못한 세금(세금 격차)이 줄어요 — 단속보다 자발적 납부를 늘리는 게 세수 확보에 효과적이에요.</p>
+  <div class="chips"><span class="chip"><b>순위상관 ρ</b>-0.82</span><span class="chip"><b>선형상관 r</b>-0.84</span><span class="chip"><b>건수</b>10,000</span></div>
+  <ul class="insight"><li>세금 격차(%)(tax_gap_pct)와(과) 납세 순응률(compliance_rate)는 매우 강한 음(−)의 관계예요 (스피어만 ρ = -0.82, 피어슨 r = -0.84, n = 10,000).</li><li>납세 순응률(compliance_rate) 상위 25% 구간의 평균 세금 격차(%)(tax_gap_pct)는 0.373, 하위 25% 구간은 0.584예요.</li><li>점은 무작위 240개 표본이에요 (상관계수는 전체 10,000건으로 계산).</li><li>점 색: 빨강 = 세로축 값 상위 25%, 파랑 = 하위 25%, 보라 = 가운데.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="ng_tax-1" data-height="360" style="min-height:360px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 표본 점
+[행번호]
+// 측정값 1: 납세 순응률(compliance_rate)  (원본 행 데이터 기준)
+Avg([compliance_rate])
+// 측정값 2: 세금 격차(%)(tax_gap_pct)  (원본 행 데이터 기준)
+Avg([tax_gap_pct])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 납세 순응률(compliance_rate)
+Sum([compliance_rate])
+// 세금 격차(%)(tax_gap_pct)
+Sum([tax_gap_pct])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;scatterplot&quot;
+  },
+  &quot;visualization&quot;: &quot;scatterplot&quot;,
+  &quot;title&quot;: &quot;세금 격차(%)(tax_gap_pct) ↔ 납세 순응률(compliance_rate)&quot;,
+  &quot;subtitle&quot;: &quot;ρ -0.82 · r -0.84&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[행번호]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;표본 점&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([compliance_rate])&quot;,
+          &quot;qLabel&quot;: &quot;납세 순응률(compliance_rate)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;0.000&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qAttributeExpressions&quot;: [
+          {
+            &quot;qExpression&quot;: &quot;If(Avg([tax_gap_pct]) &gt;= 0.5275, RGB(240,68,82), If(Avg([tax_gap_pct]) &lt;= 0.3906, RGB(49,130,246), RGB(139,92,246)))&quot;,
+            &quot;id&quot;: &quot;colorByExpression&quot;,
+            &quot;label&quot;: &quot;값 구간 색&quot;
+          }
+        ]
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([tax_gap_pct])&quot;,
+          &quot;qLabel&quot;: &quot;세금 격차(%)(tax_gap_pct)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;0.000&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 3,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byExpression&quot;,
+    &quot;expressionIsColor&quot;: true,
+    &quot;useBaseColors&quot;: &quot;off&quot;
+  }
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[ng_tax_미리보기1]:
+LOAD * INLINE [
+점, compliance_rate, tax_gap_pct
+1, 0.4493, 0.5431
+2, 0.4611, 0.4698
+3, 0.3404, 0.5857
+4, 0.598, 0.4018
+5, 0.5521, 0.4572
+6, 0.5596, 0.4364
+7, 0.594, 0.4679
+8, 0.5824, 0.4586
+9, 0.6226, 0.402
+10, 0.4665, 0.5441
+11, 0.6007, 0.3955
+12, 0.463, 0.4376
+13, 0.6251, 0.369
+14, 0.6542, 0.4131
+15, 0.3362, 0.6346
+16, 0.5592, 0.5152
+17, 0.5988, 0.4209
+18, 0.5294, 0.4242
+19, 0.646, 0.298
+20, 0.449, 0.6362
+21, 0.6427, 0.3909
+22, 0.3377, 0.5627
+23, 0.6487, 0.3505
+24, 0.5749, 0.4151
+25, 0.5664, 0.426
+26, 0.5635, 0.4994
+27, 0.6219, 0.4458
+28, 0.5155, 0.4679
+29, 0.5251, 0.5275
+30, 0.6351, 0.4055
+31, 0.5059, 0.4803
+32, 0.4645, 0.5971
+33, 0.4609, 0.5141
+34, 0.5051, 0.5501
+35, 0.643, 0.3114
+36, 0.6371, 0.3331
+37, 0.4934, 0.4865
+38, 0.6559, 0.4111
+39, 0.4692, 0.5222
+40, 0.6239, 0.3879
+41, 0.3673, 0.6945
+42, 0.3972, 0.6428
+43, 0.5521, 0.3848
+44, 0.5034, 0.4619
+45, 0.6565, 0.3155
+46, 0.4781, 0.6221
+47, 0.65, 0.3873
+48, 0.5109, 0.4428
+49, 0.4517, 0.4524
+50, 0.564, 0.4609
+51, 0.5673, 0.3961
+52, 0.5838, 0.346
+53, 0.5021, 0.5847
+54, 0.6354, 0.2993
+55, 0.5263, 0.4641
+56, 0.4831, 0.4995
+57, 0.4778, 0.4829
+58, 0.5347, 0.5121
+59, 0.4542, 0.5151
+60, 0.582, 0.4604
+61, 0.6439, 0.4096
+62, 0.602, 0.3264
+63, 0.5782, 0.4622
+64, 0.4618, 0.4685
+65, 0.4807, 0.5787
+66, 0.6309, 0.3665
+67, 0.4877, 0.5917
+68, 0.351, 0.5939
+69, 0.4758, 0.5635
+70, 0.4903, 0.5775
+71, 0.6307, 0.3195
+72, 0.4969, 0.5163
+73, 0.5654, 0.37
+74, 0.4848, 0.4527
+75, 0.5916, 0.4396
+76, 0.4555, 0.5692
+77, 0.5959, 0.4171
+78, 0.47, 0.4826
+79, 0.4722, 0.5259
+80, 0.2843, 0.8
+81, 0.5935, 0.3733
+82, 0.6065, 0.464
+83, 0.5169, 0.4846
+84, 0.3696, 0.6623
+85, 0.4998, 0.5062
+86, 0.6373, 0.3998
+87, 0.5653, 0.5074
+88, 0.5618, 0.4056
+89, 0.64, 0.349
+90, 0.6225, 0.3173
+91, 0.5502, 0.5192
+92, 0.6354, 0.3851
+93, 0.4838, 0.6103
+94, 0.5592, 0.4972
+95, 0.5653, 0.3719
+96, 0.571, 0.4146
+97, 0.444, 0.615
+98, 0.5584, 0.4341
+99, 0.4431, 0.611
+100, 0.5397, 0.4456
+101, 0.6281, 0.3807
+102, 0.5992, 0.3305
+103, 0.5058, 0.5258
+104, 0.6417, 0.3279
+105, 0.6079, 0.4113
+106, 0.4538, 0.617
+107, 0.5294, 0.487
+108, 0.4605, 0.6318
+109, 0.6259, 0.3157
+110, 0.5375, 0.4966
+111, 0.4769, 0.5948
+112, 0.4911, 0.4912
+113, 0.6478, 0.3947
+114, 0.5795, 0.3666
+115, 0.6481, 0.4058
+116, 0.6298, 0.3286
+117, 0.5142, 0.4793
+118, 0.4681, 0.5425
+119, 0.5166, 0.5137
+120, 0.4913, 0.5608
+121, 0.6176, 0.357
+122, 0.5271, 0.3892
+123, 0.6066, 0.4688
+124, 0.48, 0.5702
+125, 0.4887, 0.4309
+126, 0.5375, 0.4092
+127, 0.6324, 0.3515
+128, 0.407, 0.5196
+129, 0.5172, 0.5686
+130, 0.4637, 0.5806
+131, 0.4993, 0.572
+132, 0.6446, 0.4259
+133, 0.5802, 0.3619
+134, 0.6117, 0.3821
+135, 0.5882, 0.3615
+136, 0.5175, 0.3893
+137, 0.4824, 0.5424
+138, 0.4874, 0.5378
+139, 0.4463, 0.444
+140, 0.5608, 0.5215
+141, 0.618, 0.4052
+142, 0.5938, 0.4735
+143, 0.6249, 0.3254
+144, 0.3327, 0.7877
+145, 0.5756, 0.357
+146, 0.3826, 0.5259
+147, 0.4578, 0.5676
+148, 0.6096, 0.4206
+149, 0.588, 0.3875
+150, 0.3927, 0.5712
+151, 0.3698, 0.621
+152, 0.5122, 0.426
+153, 0.5628, 0.4004
+154, 0.5439, 0.434
+155, 0.5365, 0.4595
+156, 0.518, 0.43
+157, 0.3078, 0.7841
+158, 0.4663, 0.5674
+159, 0.5879, 0.3374
+160, 0.4933, 0.4451
+161, 0.4586, 0.6408
+162, 0.5504, 0.4579
+163, 0.581, 0.432
+164, 0.6364, 0.4246
+165, 0.4424, 0.4899
+166, 0.4778, 0.5172
+167, 0.5083, 0.4975
+168, 0.4429, 0.5473
+169, 0.5894, 0.4808
+170, 0.6517, 0.4111
+171, 0.457, 0.4689
+172, 0.5084, 0.5815
+173, 0.598, 0.3474
+174, 0.5221, 0.4795
+175, 0.4961, 0.4908
+176, 0.5655, 0.4724
+177, 0.5838, 0.3608
+178, 0.557, 0.437
+179, 0.5478, 0.4563
+180, 0.4628, 0.4624
+181, 0.4452, 0.64
+182, 0.6369, 0.4202
+183, 0.6368, 0.3027
+184, 0.5907, 0.3945
+185, 0.4012, 0.5297
+186, 0.5671, 0.3689
+187, 0.5146, 0.5049
+188, 0.652, 0.3868
+189, 0.4574, 0.4901
+190, 0.322, 0.6332
+191, 0.5857, 0.3384
+192, 0.5408, 0.4998
+193, 0.5232, 0.3906
+194, 0.5751, 0.4709
+195, 0.4519, 0.6427
+196, 0.5948, 0.3503
+197, 0.6101, 0.4561
+198, 0.49, 0.5894
+199, 0.4815, 0.608
+200, 0.5692, 0.4878
+201, 0.3684, 0.5885
+202, 0.6303, 0.3312
+203, 0.5734, 0.3517
+204, 0.3534, 0.6632
+205, 0.6198, 0.3405
+206, 0.5624, 0.4252
+207, 0.6346, 0.3251
+208, 0.5495, 0.4038
+209, 0.5412, 0.4082
+210, 0.6142, 0.4498
+211, 0.4733, 0.4308
+212, 0.5157, 0.4518
+213, 0.6285, 0.4089
+214, 0.3697, 0.605
+215, 0.6087, 0.342
+216, 0.6361, 0.3232
+217, 0.5783, 0.3681
+218, 0.6423, 0.3641
+219, 0.5855, 0.3929
+220, 0.6001, 0.3851
+221, 0.6419, 0.3123
+222, 0.6237, 0.3067
+223, 0.5289, 0.5188
+224, 0.5254, 0.5652
+225, 0.3384, 0.5432
+226, 0.3206, 0.7946
+227, 0.6501, 0.3826
+228, 0.6539, 0.326
+229, 0.4958, 0.4997
+230, 0.4736, 0.5686
+231, 0.6523, 0.3777
+232, 0.5906, 0.3724
+233, 0.5118, 0.4899
+234, 0.5709, 0.4796
+235, 0.5195, 0.5092
+236, 0.595, 0.3409
+237, 0.4406, 0.6432
+238, 0.3356, 0.6361
+239, 0.3173, 0.6108
+240, 0.5901, 0.4831
+];</code></pre></details>
+  </div>
+</article><article class="card" id="c-ng_tax-3" data-chart="ng_tax-3">
+  <header><span class="kind kind-bar">막대</span><h3>행정 효과성(admin_effectiveness)별 평균 효율 점수(efficiency_score)</h3></header>
+  <p class="meaning"><span>💡</span>행정이 효과적인 곳은 효율 점수가 2배예요 — 세무서 운영 방식이 세수 성과를 크게 바꿔요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.61</span><span class="chip"><b>건수</b>10,000</span><span class="chip"><b>범주 수</b>4</span></div>
+  <ul class="insight"><li>행정 효과성(admin_effectiveness)에 따라 평균 효율 점수(efficiency_score)이(가) 뚜렷하게 달라요 (η² = 0.61: 효율 점수(efficiency_score) 차이의 61%를 행정 효과성(admin_effectiveness)로 설명).</li><li>가장 높은 &#x27;효과적(effective)&#x27;는 0.666, 가장 낮은 &#x27;비효과적(ineffective)&#x27;는 0.343로 1.9배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="ng_tax-3" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 행정 효과성(admin_effectiveness)
+[admin_effectiveness]
+// 측정값 1: 평균 효율 점수(efficiency_score)  (원본 행 데이터 기준)
+Avg([efficiency_score])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 효율 점수(efficiency_score)
+Sum([efficiency_score 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;행정 효과성(admin_effectiveness)별 평균 효율 점수(efficiency_score)&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.61 · n 10,000&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[admin_effectiveness]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;행정 효과성(admin_effectiveness)&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([efficiency_score])&quot;,
+          &quot;qLabel&quot;: &quot;평균 효율 점수(efficiency_score)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;0.000&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;행정 효과성(admin_effectiveness)&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[ng_tax_미리보기3]:
+LOAD * INLINE [
+admin_effectiveness, efficiency_score 합계, 건수
+효과적(effective), 243.816, 366
+보통(moderate), 4438.48, 7816
+제한적(limited), 843.43, 1816
+비효과적(ineffective), 0.6861, 2
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 세금징수/nigeria_tax_revenue_admin_synth.csv
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[ng_tax]:
+LOAD
+    [compliance_rate],
+    [tax_gap_pct],
+    [digital_filing_rate],
+    [taxpayer_density_per_1000],
+    [admin_effectiveness],
+    [efficiency_score],
+    [year],
+    [collection_ngn_billions],
+    [processing_days],
+    [audit_assessment_ngn_billions],
+    [yield_rate],
+    RowNo() AS [행번호]
+FROM [lib://공개데이터/세금징수/nigeria_tax_revenue_admin_synth.csv]
+(txt, codepage is 65001, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-irs">
+  <div class="ds-head">
+    <h2>미국 IRS 우편번호별 소득세 (2019, 5천 건 표본)</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>4,642</span><span class="chip"><b>열</b>10</span><span class="chip"><b>차트</b>2</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>미국 IRS 우편번호별 소득세 (2019, 5천 건 표본)(us_irs_income_tax_by_zip_2019_sample5000) · 원본 5,000행 · 필드 80개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>조정총소득 구간(Size of adjusted gross income)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">6</td><td class="num">0%</td><td><span class="sv">$200,000 or more</span><span class="sv">$1 under $25,000</span><span class="sv">$100,000 under $200,000</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>주(STATE)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">6</td><td class="num">0%</td><td><span class="sv">캘리포니아(CA)</span><span class="sv">콜로라도(CO)</span><span class="sv">앨라배마(AL)</span></td></tr><tr><td class="fn">주 코드(STATEFIPS)</td><td><span class="fk fk-n">숫자</span></td><td class="num">6</td><td class="num">0%</td><td><span class="sv">6</span><span class="sv">8</span><span class="sv">1</span></td></tr><tr><td class="fn">우편번호(zipcode)</td><td><span class="fk fk-n">숫자</span></td><td class="num">2,735</td><td class="num">0%</td><td><span class="sv">93267</span><span class="sv">95664</span><span class="sv">81641</span></td></tr><tr><td class="fn">신고 건수(No of returns)</td><td><span class="fk fk-n">숫자</span></td><td class="num">728</td><td class="num">0%</td><td><span class="sv">20</span><span class="sv">170</span><span class="sv">270</span></td></tr><tr><td class="fn">단독 신고 건수(No of single returns)</td><td><span class="fk fk-n">숫자</span></td><td class="num">520</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">130</span><span class="sv">50</span></td></tr><tr><td class="fn">공동 신고 건수(No of joint returns)</td><td><span class="fk fk-n">숫자</span></td><td class="num">359</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">30</span><span class="sv">230</span></td></tr><tr><td class="fn">세대주 신고 건수(No of head of household returns)</td><td><span class="fk fk-n">숫자</span></td><td class="num">242</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">30</span><span class="sv">110</span></td></tr><tr><td class="fn">전자 신고 건수(Number of electronically filed returns)</td><td><span class="fk fk-n">숫자</span></td><td class="num">673</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">150</span><span class="sv">260</span></td></tr><tr><td class="fn">컴퓨터 작성 서면 신고 건수(Number of computer prepared paper returns)</td><td><span class="fk fk-n">숫자</span></td><td class="num">104</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">50</span><span class="sv">110</span></td></tr><tr><td class="fn">세무대리인 서명 신고 건수(Number of returns with paid preparer&#x27;s signature)</td><td><span class="fk fk-n">숫자</span></td><td class="num">486</td><td class="num">0%</td><td><span class="sv">20</span><span class="sv">70</span><span class="sv">180</span></td></tr><tr><td class="fn">자동이체 환급 건수(Number of returns with direct deposit)</td><td><span class="fk fk-n">숫자</span></td><td class="num">530</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">90</span><span class="sv">150</span></td></tr><tr><td class="fn">신고 인원(Number of individuals)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,096</td><td class="num">0%</td><td><span class="sv">60</span><span class="sv">210</span><span class="sv">760</span></td></tr><tr><td class="fn">자원봉사 작성 신고 건수(Total number of volunteer prepared returns)</td><td><span class="fk fk-n">숫자</span></td><td class="num">53</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">40</span><span class="sv">100</span></td></tr></tbody></table></div><p class="fmore">원본 필드 80개 중 주요 14개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>세금징수/us_irs_income_tax_by_zip_2019_sample5000.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-irs-2" data-chart="irs-2">
+  <header><span class="kind kind-scatter">산점도</span><h3>자동이체 환급 비율(%) ↔ 신고당 AGI(천$)</h3></header>
+  <p class="meaning"><span>💡</span>소득이 낮은 동네일수록 환급을 자동이체로 받는 비율이 높아요 — 저소득층에게 빠른 환급이 생활비로 중요하다는 뜻이에요.</p>
+  <div class="chips"><span class="chip"><b>순위상관 ρ</b>-0.61</span><span class="chip"><b>선형상관 r</b>-0.62</span><span class="chip"><b>건수</b>4,642</span></div>
+  <ul class="insight"><li>자동이체 환급 비율(%)와(과) 신고당 AGI(천$)는 강한 음(−)의 관계예요 (스피어만 ρ = -0.61, 피어슨 r = -0.62, n = 4,642).</li><li>신고당 AGI(천$) 상위 25% 구간의 평균 자동이체 환급 비율(%)는 32.68, 하위 25% 구간은 64.94예요.</li><li>값이 한쪽으로 크게 치우쳐 있어 신고당 AGI(천$)은(는) 로그(log10) 축으로 그렸어요.</li><li>점은 무작위 240개 표본이에요 (상관계수는 전체 4,642건으로 계산).</li><li>점 색: 빨강 = 세로축 값 상위 25%, 파랑 = 하위 25%, 보라 = 가운데.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="irs-2" data-height="360" style="min-height:360px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 표본 점
+[행번호]
+// 측정값 1: log10(신고당 AGI(천$))  (원본 행 데이터 기준)
+Log10(Avg([신고당 AGI(천$)]))
+// 측정값 2: 자동이체 환급 비율(%)  (원본 행 데이터 기준)
+Avg([자동이체 환급 비율(%)])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// log10(신고당 AGI(천$))
+Sum([신고당 AGI(천$)])
+// 자동이체 환급 비율(%)
+Sum([자동이체 환급 비율(%)])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;scatterplot&quot;
+  },
+  &quot;visualization&quot;: &quot;scatterplot&quot;,
+  &quot;title&quot;: &quot;자동이체 환급 비율(%) ↔ 신고당 AGI(천$)&quot;,
+  &quot;subtitle&quot;: &quot;ρ -0.61 · r -0.62&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[행번호]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;표본 점&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Log10(Avg([신고당 AGI(천$)]))&quot;,
+          &quot;qLabel&quot;: &quot;log10(신고당 AGI(천$))&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qAttributeExpressions&quot;: [
+          {
+            &quot;qExpression&quot;: &quot;If(Avg([자동이체 환급 비율(%)]) &gt;= 67.6829, RGB(240,68,82), If(Avg([자동이체 환급 비율(%)]) &lt;= 49.3939, RGB(49,130,246), RGB(139,92,246)))&quot;,
+            &quot;id&quot;: &quot;colorByExpression&quot;,
+            &quot;label&quot;: &quot;값 구간 색&quot;
+          }
+        ]
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([자동이체 환급 비율(%)])&quot;,
+          &quot;qLabel&quot;: &quot;자동이체 환급 비율(%)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 3,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byExpression&quot;,
+    &quot;expressionIsColor&quot;: true,
+    &quot;useBaseColors&quot;: &quot;off&quot;
+  }
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[irs_미리보기2]:
+LOAD * INLINE [
+점, 신고당 AGI(천$), 자동이체 환급 비율(%)
+1, 1.78289, 58.3333
+2, 1.78497, 54.5455
+3, 2.13579, 44.7183
+4, 1.93763, 65.1316
+5, 1.941, 53.4483
+6, 1.55722, 76.2677
+7, 1.99607, 150
+8, 1.12381, 73.5772
+9, 2.13266, 58.3333
+10, 2.56259, 30.8917
+11, 2.5637, 28.4211
+12, 1.92273, 50
+13, 1.93719, 54.6012
+14, 2.16469, 28.5714
+15, 1.79324, 63.2479
+16, 2.16923, 52.6316
+17, 1.14465, 90.4762
+18, 2.15026, 33.3333
+19, 1.11761, 62.4691
+20, 1.05502, 50.7246
+21, 1.78973, 75
+22, 1.81856, 66.6667
+23, 1.79037, 65.5678
+24, 1.10021, 28.5714
+25, 1.56795, 64.6552
+26, 1.54634, 72.5806
+27, 2.48463, 0
+28, 1.79157, 70.8333
+29, 1.13951, 69.2661
+30, 1.56311, 70.4225
+31, 1.78926, 54.6
+32, 1.56249, 80
+33, 1.56551, 67.6829
+34, 1.58069, 70.8333
+35, 1.02119, 64.1975
+36, 1.79267, 81.25
+37, 2.10983, 47.9167
+38, 1.79092, 59.6026
+39, 1.113, 66.5354
+40, 1.11856, 63.3844
+41, 1.56663, 61.7582
+42, 1.84448, 100
+43, 2.67043, 0
+44, 1.0607, 75
+45, 1.56072, 80
+46, 2.1369, 57.1429
+47, 1.79054, 65.1961
+48, 1.93721, 68.0723
+49, 1.53959, 59.0909
+50, 2.42095, 30
+51, 1.56972, 75
+52, 1.78746, 63.2911
+53, 1.12621, 70.4756
+54, 2.6139, 22.2222
+55, 1.09765, 57.5758
+56, 1.78285, 65.625
+57, 1.52136, 75
+58, 1.1021, 66.7932
+59, 1.78838, 67.0213
+60, 1.55324, 71.4091
+61, 2.19368, 28.5714
+62, 1.93763, 61.1842
+63, 1.09594, 50
+64, 1.80841, 30
+65, 1.11872, 56.1728
+66, 1.93897, 66.6667
+67, 2.15417, 50
+68, 1.04318, 64.752
+69, 1.77607, 56.25
+70, 1.55485, 75.4527
+71, 1.61927, 66.6667
+72, 2.5921, 33.3333
+73, 2.12378, 43.75
+74, 1.93411, 52.9412
+75, 1.56341, 62.1951
+76, 1.11862, 65.0407
+77, 2.35526, 0
+78, 1.77366, 62.5
+79, 1.56703, 55.7447
+80, 1.57101, 44.0252
+81, 1.78543, 69.0265
+82, 1.79854, 61.5385
+83, 1.93669, 58.5366
+84, 1.57415, 67.2222
+85, 1.09702, 67.2167
+86, 1.79117, 56.5217
+87, 1.15184, 76.3006
+88, 2.32715, 0
+89, 1.77997, 57.1429
+90, 2.46964, 16.6667
+91, 1.11138, 64.4689
+92, 1.78797, 62.069
+93, 2.70172, 35.0318
+94, 1.07392, 62.5263
+95, 2.17026, 50
+96, 1.80101, 71.4286
+97, 2.48346, 33.3333
+98, 1.79667, 59.0361
+99, 1.77251, 62.5
+100, 1.94239, 74.0741
+101, 1.6896, 66.6667
+102, 2.49105, 40
+103, 1.55192, 76.0823
+104, 1.11521, 58.6207
+105, 1.56651, 64.0625
+106, 2.76575, 26.1745
+107, 2.82423, 0
+108, 1.78772, 64.433
+109, 1.7729, 65.5172
+110, 1.56003, 80
+111, 1.93798, 56.7568
+112, 1.12103, 65.5172
+113, 2.12341, 47.0588
+114, 1.78382, 61.1111
+115, 2.73845, 29.0323
+116, 2.47563, 27.6596
+117, 2.14722, 49.6278
+118, 1.55145, 52.6316
+119, 2.1516, 46.2891
+120, 1.78138, 63.961
+121, 2.11413, 52.3466
+122, 1.81023, 50
+123, 1.55398, 66.3043
+124, 1.78991, 64.2857
+125, 2.13577, 0
+126, 2.12613, 0
+127, 1.79284, 54.5455
+128, 1.11707, 67.3716
+129, 2.59184, 28.0967
+130, 1.78589, 63.0435
+131, 2.15416, 48.6339
+132, 1.08252, 68.5
+133, 2.12797, 48.3491
+134, 2.13818, 48.2558
+135, 2.0086, 0
+136, 2.13988, 53.1088
+137, 1.56423, 70.1031
+138, 1.79037, 61.5385
+139, 1.54742, 73.8806
+140, 1.93941, 66.6667
+141, 1.94007, 73.6842
+142, 1.56417, 67.7725
+143, 1.57452, 68.1275
+144, 1.11748, 64.395
+145, 1.549, 33.3333
+146, 1.8059, 58.3333
+147, 1.55253, 76.5101
+148, 1.95364, 100
+149, 1.56768, 66.6667
+150, 2.14171, 47.7368
+151, 1.79195, 65.6934
+152, 1.08151, 54.2373
+153, 2.00874, 0
+154, 1.14843, 64.4647
+155, 1.10334, 63.5294
+156, 1.78559, 68.8889
+157, 1.07846, 60
+158, 1.08206, 49.3939
+159, 1.12508, 63.4584
+160, 1.57319, 55.6701
+161, 1.79222, 65.2406
+162, 1.56272, 48.4375
+163, 2.25792, 50
+164, 2.71545, 0
+165, 1.94157, 60.1942
+166, 1.09233, 56.25
+167, 1.78787, 68.1159
+168, 1.94023, 57.1429
+169, 1.09785, 69.5652
+170, 1.91399, 66.6667
+171, 2.13168, 56
+172, 1.96223, 60
+173, 1.93294, 47.3684
+174, 1.93964, 64.7059
+175, 2.12292, 42.8571
+176, 1.55449, 100
+177, 1.79035, 70.6522
+178, 1.12294, 76.0095
+179, 1.76375, 85.7143
+180, 1.78815, 62.8571
+181, 1.13536, 71.4286
+182, 1.00393, 60
+183, 1.79031, 63.8796
+184, 1.9396, 60.6557
+185, 1.6007, 50
+186, 2.17143, 0
+187, 1.93698, 60.3015
+188, 2.70535, 0
+189, 1.78241, 59.375
+190, 1.91943, 100
+191, 2.1234, 54.1667
+192, 1.78427, 67.6692
+193, 1.11696, 70
+194, 2.81344, 24.3346
+195, 1.09142, 71.4286
+196, 1.56812, 56.6667
+197, 1.93775, 58.952
+198, 1.93969, 51.5152
+199, 1.03546, 44.0678
+200, 1.10736, 66.1111
+201, 1.55783, 74.1784
+202, 1.57054, 75
+203, 1.11772, 55.4167
+204, 1.93623, 58.7629
+205, 1.09018, 56.3319
+206, 1.1052, 70.7006
+207, 2.46941, 23.5294
+208, 1.94678, 100
+209, 1.13161, 62.1429
+210, 2.13478, 47.1471
+211, 2.52539, 27.5
+212, 1.93439, 44.4444
+213, 1.94022, 57.4074
+214, 2.46591, 36.7521
+215, 1.93737, 64.9306
+216, 1.93106, 66.6667
+217, 2.57295, 0
+218, 2.54543, 25.9259
+219, 2.46741, 34.4828
+220, 1.78051, 69.0265
+221, 1.56658, 75.8958
+222, 1.78819, 47.2222
+223, 2.14089, 47.1572
+224, 2.44886, 30.4348
+225, 1.77733, 66.6667
+226, 1.9353, 59.0909
+227, 1.78762, 66.6667
+228, 2.31961, 22.2222
+229, 2.29081, 0
+230, 1.94275, 150
+231, 1.56657, 69.1489
+232, 1.792, 71
+233, 1.13162, 80
+234, 1.7934, 56.2327
+235, 1.76609, 71.4286
+236, 1.12567, 56.4417
+237, 1.88309, 100
+238, 1.56182, 66.5914
+239, 1.11487, 68.5185
+240, 2.54935, 28.5714
+];</code></pre></details>
+  </div>
+</article><article class="card" id="c-irs-3" data-chart="irs-3">
+  <header><span class="kind kind-bar">막대</span><h3>조정총소득 구간(Size of adjusted gross income)별 평균 신고당 인원</h3></header>
+  <p class="meaning"><span>💡</span>고소득 구간일수록 한 신고서에 딸린 가족이 많아요 — 고소득 가구는 맞벌이·부양가족 공제를 함께 받는 경우가 많아요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.59</span><span class="chip"><b>건수</b>4,642</span><span class="chip"><b>범주 수</b>6</span></div>
+  <ul class="insight"><li>조정총소득 구간(Size of adjusted gross income)에 따라 평균 신고당 인원이(가) 뚜렷하게 달라요 (η² = 0.59: 신고당 인원 차이의 59%를 조정총소득 구간(Size of adjusted gross income)로 설명).</li><li>가장 높은 &#x27;$200,000 or more&#x27;는 2.63, 가장 낮은 &#x27;$1 under $25,000&#x27;는 1.38로 1.9배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="irs-3" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 조정총소득 구간(Size of adjusted gross income)
+[Size of adjusted gross income]
+// 측정값 1: 평균 신고당 인원  (원본 행 데이터 기준)
+Avg([신고당 인원])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 신고당 인원
+Sum([신고당 인원 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;조정총소득 구간(Size of adjusted gross income)별 평균 신고당 인원&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.59 · n 4,642&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[Size of adjusted gross income]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;조정총소득 구간(Size of adjusted gross income)&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([신고당 인원])&quot;,
+          &quot;qLabel&quot;: &quot;평균 신고당 인원&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;조정총소득 구간(Size of adjusted gross income)&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[irs_미리보기3]:
+LOAD * INLINE [
+Size of adjusted gross income, 신고당 인원 합계, 건수
+20만 달러 이상($200 000 or more), 1485.21, 565
+10만~20만 달러($100 000 under $200 000), 1936.27, 759
+7.5만~10만 달러($75 000 under $100 000), 1910.39, 814
+5만~7.5만 달러($50 000 under $75 000), 1745.88, 831
+2.5만~5만 달러($25 000 under $50 000), 1508.61, 817
+2.5만 달러 미만($1 under $25 000), 1179.98, 856
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 세금징수/us_irs_income_tax_by_zip_2019_sample5000.csv
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[irs]:
+LOAD
+    [No of joint returns] / [No of returns] * 100 AS [공동신고 비율(%)],
+    [Number of individuals] / [No of returns] AS [신고당 인원],
+    [Adjust gross income AGI] / [No of returns] AS [신고당 AGI(천$)],
+    [Number of returns with direct deposit] / [No of returns] * 100 AS [자동이체 환급 비율(%)],
+    [Size of adjusted gross income],
+    [STATE],
+    [Number of returns with paid preparer&#x27;s signature] / [No of returns] * 100 AS [세무대리인 서명 비율(%)],
+    RowNo() AS [행번호]
+FROM [lib://공개데이터/세금징수/us_irs_income_tax_by_zip_2019_sample5000.csv]
+(txt, codepage is 65001, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-id_tax">
+  <div class="ds-head">
+    <h2>인도네시아 지역 세수 (합성)</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>6,000</span><span class="chip"><b>열</b>12</span><span class="chip"><b>차트</b>1</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>인도네시아 지역 세수 (합성)(indonesia_regional_tax_revenue_synth) · 원본 6,000행 · 필드 21개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>지역 등급(tier_wilayah)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">3</td><td class="num">0%</td><td><span class="sv">1등급 대도시(Tier 1 - Metropolitan)</span><span class="sv">2등급 큰 시·군(Tier 2 - Kota/Kabupaten Besar)</span><span class="sv">3등급 군(Tier 3 - Kabupaten)</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>납세자 수(jumlah_wajib_pajak)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,656</td><td class="num">0%</td><td><span class="sv">2933</span><span class="sv">3652</span><span class="sv">1576</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>달성 상태(status_capaian)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">4</td><td class="num">0%</td><td><span class="sv">달성(Tercapai)</span><span class="sv">주의 필요(Perlu Perhatian)</span><span class="sv">거의 달성(Hampir Tercapai)</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>징수 효과성(%)(efektivitas_pemungutan_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">4,132</td><td class="num">0%</td><td><span class="sv">104.9</span><span class="sv">132.42</span><span class="sv">73.86</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>주(인도네시아)(provinsi)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">10</td><td class="num">0%</td><td><span class="sv">서자바(Jawa Barat)</span><span class="sv">자카르타(DKI Jakarta)</span><span class="sv">중부 자바(Jawa Tengah)</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>연도(tahun)</td><td><span class="fk fk-n">숫자</span></td><td class="num">7</td><td class="num">0%</td><td><span class="sv">2018</span><span class="sv">2019</span><span class="sv">2020</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>목표 달성률(%)(persentase_capaian)</td><td><span class="fk fk-n">숫자</span></td><td class="num">4,132</td><td class="num">0%</td><td><span class="sv">104.9</span><span class="sv">132.42</span><span class="sv">73.86</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>지방세수 기여도(%)(kontribusi_pad_pct)</td><td><span class="fk fk-n">숫자</span></td><td class="num">2,262</td><td class="num">0%</td><td><span class="sv">4.95</span><span class="sv">6.84</span><span class="sv">14.88</span></td></tr><tr><td class="fn">레코드 ID(record_id)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">6,000</td><td class="num">0%</td><td><span class="sv">RTP2018000001</span><span class="sv">RTP2018000003</span><span class="sv">RTP2018000004</span></td></tr><tr><td class="fn">시·군(kota_kabupaten)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">123</td><td class="num">0%</td><td><span class="sv">Kota Bandung</span><span class="sv">Kota Bogor</span><span class="sv">Kota Bekasi</span></td></tr><tr><td class="fn">세목(jenis_pajak)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">13</td><td class="num">0%</td><td><span class="sv">Pajak Hotel</span><span class="sv">Pajak Hiburan</span><span class="sv">Pajak Reklame</span></td></tr><tr><td class="fn">세금 분류(kategori_pajak)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">5</td><td class="num">0%</td><td><span class="sv">Pajak Konsumsi</span><span class="sv">Pajak Usaha</span><span class="sv">Pajak Sumber Daya</span></td></tr><tr><td class="fn">징수 목표액(루피아)(target_penerimaan_idr)</td><td><span class="fk fk-n">숫자</span></td><td class="num">6,000</td><td class="num">0%</td><td><span class="sv">54487290152</span><span class="sv">15288124099</span><span class="sv">14307855647</span></td></tr><tr><td class="fn">실제 징수액(루피아)(realisasi_penerimaan_idr)</td><td><span class="fk fk-n">숫자</span></td><td class="num">6,000</td><td class="num">0%</td><td><span class="sv">57156832989</span><span class="sv">20244901226</span><span class="sv">10568366537</span></td></tr></tbody></table></div><p class="fmore">원본 필드 21개 중 주요 14개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>세금징수/indonesia_regional_tax_revenue_synth.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-id_tax-1" data-chart="id_tax-1">
+  <header><span class="kind kind-bar">막대</span><h3>지역 등급(tier_wilayah)별 평균 납세자 수(jumlah_wajib_pajak)</h3></header>
+  <p class="meaning"><span>💡</span>대도시 지역의 납세자 수가 군 지역의 11배예요 — 지방 재정 격차가 납세자 규모에서부터 벌어져요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.69</span><span class="chip"><b>건수</b>6,000</span><span class="chip"><b>범주 수</b>3</span></div>
+  <ul class="insight"><li>지역 등급(tier_wilayah)에 따라 평균 납세자 수(jumlah_wajib_pajak)이(가) 뚜렷하게 달라요 (η² = 0.69: 납세자 수(jumlah_wajib_pajak) 차이의 69%를 지역 등급(tier_wilayah)로 설명).</li><li>가장 높은 &#x27;1등급 대도시(Tier 1 - Metropolitan)&#x27;는 2,852, 가장 낮은 &#x27;3등급 군(Tier 3 - Kabupaten)&#x27;는 265.1로 10.8배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="id_tax-1" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 지역 등급(tier_wilayah)
+[tier_wilayah]
+// 측정값 1: 평균 납세자 수(jumlah_wajib_pajak)  (원본 행 데이터 기준)
+Avg([jumlah_wajib_pajak])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 납세자 수(jumlah_wajib_pajak)
+Sum([jumlah_wajib_pajak 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;지역 등급(tier_wilayah)별 평균 납세자 수(jumlah_wajib_pajak)&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.69 · n 6,000&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[tier_wilayah]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;지역 등급(tier_wilayah)&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([jumlah_wajib_pajak])&quot;,
+          &quot;qLabel&quot;: &quot;평균 납세자 수(jumlah_wajib_pajak)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;지역 등급(tier_wilayah)&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[id_tax_미리보기1]:
+LOAD * INLINE [
+tier_wilayah, jumlah_wajib_pajak 합계, 건수
+1등급 대도시(Tier 1 - Metropolitan), 1.29774e+06, 455
+2등급 큰 시·군(Tier 2 - Kota/Kabupaten Besar), 1.84113e+06, 2290
+3등급 군(Tier 3 - Kabupaten), 862851, 3255
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 세금징수/indonesia_regional_tax_revenue_synth.csv
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[id_tax]:
+LOAD
+    [tier_wilayah],
+    [jumlah_wajib_pajak],
+    [status_capaian],
+    [efektivitas_pemungutan_pct],
+    [provinsi],
+    [tahun],
+    [persentase_capaian],
+    [kontribusi_pad_pct]
+FROM [lib://공개데이터/세금징수/indonesia_regional_tax_revenue_synth.csv]
+(txt, codepage is 65001, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><script type="application/json" id="models">{"isora-3": {"model": {"type": "barchart", "title": "세계은행 권역(world_bank_region)별 평균 법인세 비중(%)(cit_share_of_revenue_pct)", "subtitle": "η² 0.30 · n 1,490", "message": null, "dataSource": "isora_미리보기3 · 7행", "notes": [], "categories": ["남아시아(South Asia)", "동아시아·태평양(East Asia & Pacific)", "중남미·카리브(Latin America & Caribbean)", "사하라 이남 아프리카(Sub-Saharan Africa)", "중동·북아프리카(Middle East  North Africa  Afghanistan & Pakistan)", "북미(North America)", "유럽·중앙아시아(Europe & Central Asia)"], "series": [{"name": "평균 법인세 비중(%)(cit_share_of_revenue_pct)", "values": [37.52595744680851, 33.025381165919285, 24.094803921568626, 22.16323943661972, 21.426909090909092, 13.219227272727272, 11.63265560165975], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "세계은행 권역(world_bank_region)", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "world_bank_region", "label": "세계은행 권역(world_bank_region)"}], "measures": [{"label": "평균 법인세 비중(%)(cit_share_of_revenue_pct)", "real": "Avg([cit_share_of_revenue_pct])", "preview": "Sum([cit_share_of_revenue_pct 합계]) / Sum([건수])", "fmt": "#,##0.0", "series": null}], "header": ["world_bank_region", "cit_share_of_revenue_pct 합계", "건수"], "rows": [["남아시아(South Asia)", "1763.72", "47"], ["동아시아·태평양(East Asia & Pacific)", "7364.66", "223"], ["중남미·카리브(Latin America & Caribbean)", "7373.01", "306"], ["사하라 이남 아프리카(Sub-Saharan Africa)", "7867.95", "355"], ["중동·북아프리카(Middle East  North Africa  Afghanistan & Pakistan)", "1178.48", "55"], ["북미(North America)", "290.823", "22"], ["유럽·중앙아시아(Europe & Central Asia)", "5606.94", "482"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "세계은행 권역(world_bank_region)별 평균 법인세 비중(%)(cit_share_of_revenue_pct)", "subtitle": "η² 0.30 · n 1,490", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[world_bank_region]"], "qFieldLabels": ["세계은행 권역(world_bank_region)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([cit_share_of_revenue_pct])", "qLabel": "평균 법인세 비중(%)(cit_share_of_revenue_pct)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "세계은행 권역(world_bank_region)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "세계은행 권역(world_bank_region)별 평균 법인세 비중(%)(cit_share_of_revenue_pct)", "subtitle": "η² 0.30 · n 1,490", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[world_bank_region]"], "qFieldLabels": ["세계은행 권역(world_bank_region)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([cit_share_of_revenue_pct 합계]) / Sum([건수])", "qLabel": "평균 법인세 비중(%)(cit_share_of_revenue_pct)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "세계은행 권역(world_bank_region)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}}, "ng_tax-1": {"model": {"type": "scatterplot", "title": "세금 격차(%)(tax_gap_pct) ↔ 납세 순응률(compliance_rate)", "subtitle": "ρ -0.82 · r -0.84", "message": null, "dataSource": "ng_tax_미리보기1 · 240행", "notes": [], "categories": [], "series": [{"name": "납세 순응률(compliance_rate)", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "0.000"}, {"name": "세금 격차(%)(tax_gap_pct)", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "0.000"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": false, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "표본 점", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [{"label": "1", "x": 0.4493, "y": 0.5431, "size": null, "color": "#F04452"}, {"label": "2", "x": 0.4611, "y": 0.4698, "size": null, "color": "#8B5CF6"}, {"label": "3", "x": 0.3404, "y": 0.5857, "size": null, "color": "#F04452"}, {"label": "4", "x": 0.598, "y": 0.4018, "size": null, "color": "#8B5CF6"}, {"label": "5", "x": 0.5521, "y": 0.4572, "size": null, "color": "#8B5CF6"}, {"label": "6", "x": 0.5596, "y": 0.4364, "size": null, "color": "#8B5CF6"}, {"label": "7", "x": 0.594, "y": 0.4679, "size": null, "color": "#8B5CF6"}, {"label": "8", "x": 0.5824, "y": 0.4586, "size": null, "color": "#8B5CF6"}, {"label": "9", "x": 0.6226, "y": 0.402, "size": null, "color": "#8B5CF6"}, {"label": "10", "x": 0.4665, "y": 0.5441, "size": null, "color": "#F04452"}, {"label": "11", "x": 0.6007, "y": 0.3955, "size": null, "color": "#8B5CF6"}, {"label": "12", "x": 0.463, "y": 0.4376, "size": null, "color": "#8B5CF6"}, {"label": "13", "x": 0.6251, "y": 0.369, "size": null, "color": "#3182F6"}, {"label": "14", "x": 0.6542, "y": 0.4131, "size": null, "color": "#8B5CF6"}, {"label": "15", "x": 0.3362, "y": 0.6346, "size": null, "color": "#F04452"}, {"label": "16", "x": 0.5592, "y": 0.5152, "size": null, "color": "#8B5CF6"}, {"label": "17", "x": 0.5988, "y": 0.4209, "size": null, "color": "#8B5CF6"}, {"label": "18", "x": 0.5294, "y": 0.4242, "size": null, "color": "#8B5CF6"}, {"label": "19", "x": 0.646, "y": 0.298, "size": null, "color": "#3182F6"}, {"label": "20", "x": 0.449, "y": 0.6362, "size": null, "color": "#F04452"}, {"label": "21", "x": 0.6427, "y": 0.3909, "size": null, "color": "#8B5CF6"}, {"label": "22", "x": 0.3377, "y": 0.5627, "size": null, "color": "#F04452"}, {"label": "23", "x": 0.6487, "y": 0.3505, "size": null, "color": "#3182F6"}, {"label": "24", "x": 0.5749, "y": 0.4151, "size": null, "color": "#8B5CF6"}, {"label": "25", "x": 0.5664, "y": 0.426, "size": null, "color": "#8B5CF6"}, {"label": "26", "x": 0.5635, "y": 0.4994, "size": null, "color": "#8B5CF6"}, {"label": "27", "x": 0.6219, "y": 0.4458, "size": null, "color": "#8B5CF6"}, {"label": "28", "x": 0.5155, "y": 0.4679, "size": null, "color": "#8B5CF6"}, {"label": "29", "x": 0.5251, "y": 0.5275, "size": null, "color": "#F04452"}, {"label": "30", "x": 0.6351, "y": 0.4055, "size": null, "color": "#8B5CF6"}, {"label": "31", "x": 0.5059, "y": 0.4803, "size": null, "color": "#8B5CF6"}, {"label": "32", "x": 0.4645, "y": 0.5971, "size": null, "color": "#F04452"}, {"label": "33", "x": 0.4609, "y": 0.5141, "size": null, "color": "#8B5CF6"}, {"label": "34", "x": 0.5051, "y": 0.5501, "size": null, "color": "#F04452"}, {"label": "35", "x": 0.643, "y": 0.3114, "size": null, "color": "#3182F6"}, {"label": "36", "x": 0.6371, "y": 0.3331, "size": null, "color": "#3182F6"}, {"label": "37", "x": 0.4934, "y": 0.4865, "size": null, "color": "#8B5CF6"}, {"label": "38", "x": 0.6559, "y": 0.4111, "size": null, "color": "#8B5CF6"}, {"label": "39", "x": 0.4692, "y": 0.5222, "size": null, "color": "#8B5CF6"}, {"label": "40", "x": 0.6239, "y": 0.3879, "size": null, "color": "#3182F6"}, {"label": "41", "x": 0.3673, "y": 0.6945, "size": null, "color": "#F04452"}, {"label": "42", "x": 0.3972, "y": 0.6428, "size": null, "color": "#F04452"}, {"label": "43", "x": 0.5521, "y": 0.3848, "size": null, "color": "#3182F6"}, {"label": "44", "x": 0.5034, "y": 0.4619, "size": null, "color": "#8B5CF6"}, {"label": "45", "x": 0.6565, "y": 0.3155, "size": null, "color": "#3182F6"}, {"label": "46", "x": 0.4781, "y": 0.6221, "size": null, "color": "#F04452"}, {"label": "47", "x": 0.65, "y": 0.3873, "size": null, "color": "#3182F6"}, {"label": "48", "x": 0.5109, "y": 0.4428, "size": null, "color": "#8B5CF6"}, {"label": "49", "x": 0.4517, "y": 0.4524, "size": null, "color": "#8B5CF6"}, {"label": "50", "x": 0.564, "y": 0.4609, "size": null, "color": "#8B5CF6"}, {"label": "51", "x": 0.5673, "y": 0.3961, "size": null, "color": "#8B5CF6"}, {"label": "52", "x": 0.5838, "y": 0.346, "size": null, "color": "#3182F6"}, {"label": "53", "x": 0.5021, "y": 0.5847, "size": null, "color": "#F04452"}, {"label": "54", "x": 0.6354, "y": 0.2993, "size": null, "color": "#3182F6"}, {"label": "55", "x": 0.5263, "y": 0.4641, "size": null, "color": "#8B5CF6"}, {"label": "56", "x": 0.4831, "y": 0.4995, "size": null, "color": "#8B5CF6"}, {"label": "57", "x": 0.4778, "y": 0.4829, "size": null, "color": "#8B5CF6"}, {"label": "58", "x": 0.5347, "y": 0.5121, "size": null, "color": "#8B5CF6"}, {"label": "59", "x": 0.4542, "y": 0.5151, "size": null, "color": "#8B5CF6"}, {"label": "60", "x": 0.582, "y": 0.4604, "size": null, "color": "#8B5CF6"}, {"label": "61", "x": 0.6439, "y": 0.4096, "size": null, "color": "#8B5CF6"}, {"label": "62", "x": 0.602, "y": 0.3264, "size": null, "color": "#3182F6"}, {"label": "63", "x": 0.5782, "y": 0.4622, "size": null, "color": "#8B5CF6"}, {"label": "64", "x": 0.4618, "y": 0.4685, "size": null, "color": "#8B5CF6"}, {"label": "65", "x": 0.4807, "y": 0.5787, "size": null, "color": "#F04452"}, {"label": "66", "x": 0.6309, "y": 0.3665, "size": null, "color": "#3182F6"}, {"label": "67", "x": 0.4877, "y": 0.5917, "size": null, "color": "#F04452"}, {"label": "68", "x": 0.351, "y": 0.5939, "size": null, "color": "#F04452"}, {"label": "69", "x": 0.4758, "y": 0.5635, "size": null, "color": "#F04452"}, {"label": "70", "x": 0.4903, "y": 0.5775, "size": null, "color": "#F04452"}, {"label": "71", "x": 0.6307, "y": 0.3195, "size": null, "color": "#3182F6"}, {"label": "72", "x": 0.4969, "y": 0.5163, "size": null, "color": "#8B5CF6"}, {"label": "73", "x": 0.5654, "y": 0.37, "size": null, "color": "#3182F6"}, {"label": "74", "x": 0.4848, "y": 0.4527, "size": null, "color": "#8B5CF6"}, {"label": "75", "x": 0.5916, "y": 0.4396, "size": null, "color": "#8B5CF6"}, {"label": "76", "x": 0.4555, "y": 0.5692, "size": null, "color": "#F04452"}, {"label": "77", "x": 0.5959, "y": 0.4171, "size": null, "color": "#8B5CF6"}, {"label": "78", "x": 0.47, "y": 0.4826, "size": null, "color": "#8B5CF6"}, {"label": "79", "x": 0.4722, "y": 0.5259, "size": null, "color": "#8B5CF6"}, {"label": "80", "x": 0.2843, "y": 0.8, "size": null, "color": "#F04452"}, {"label": "81", "x": 0.5935, "y": 0.3733, "size": null, "color": "#3182F6"}, {"label": "82", "x": 0.6065, "y": 0.464, "size": null, "color": "#8B5CF6"}, {"label": "83", "x": 0.5169, "y": 0.4846, "size": null, "color": "#8B5CF6"}, {"label": "84", "x": 0.3696, "y": 0.6623, "size": null, "color": "#F04452"}, {"label": "85", "x": 0.4998, "y": 0.5062, "size": null, "color": "#8B5CF6"}, {"label": "86", "x": 0.6373, "y": 0.3998, "size": null, "color": "#8B5CF6"}, {"label": "87", "x": 0.5653, "y": 0.5074, "size": null, "color": "#8B5CF6"}, {"label": "88", "x": 0.5618, "y": 0.4056, "size": null, "color": "#8B5CF6"}, {"label": "89", "x": 0.64, "y": 0.349, "size": null, "color": "#3182F6"}, {"label": "90", "x": 0.6225, "y": 0.3173, "size": null, "color": "#3182F6"}, {"label": "91", "x": 0.5502, "y": 0.5192, "size": null, "color": "#8B5CF6"}, {"label": "92", "x": 0.6354, "y": 0.3851, "size": null, "color": "#3182F6"}, {"label": "93", "x": 0.4838, "y": 0.6103, "size": null, "color": "#F04452"}, {"label": "94", "x": 0.5592, "y": 0.4972, "size": null, "color": "#8B5CF6"}, {"label": "95", "x": 0.5653, "y": 0.3719, "size": null, "color": "#3182F6"}, {"label": "96", "x": 0.571, "y": 0.4146, "size": null, "color": "#8B5CF6"}, {"label": "97", "x": 0.444, "y": 0.615, "size": null, "color": "#F04452"}, {"label": "98", "x": 0.5584, "y": 0.4341, "size": null, "color": "#8B5CF6"}, {"label": "99", "x": 0.4431, "y": 0.611, "size": null, "color": "#F04452"}, {"label": "100", "x": 0.5397, "y": 0.4456, "size": null, "color": "#8B5CF6"}, {"label": "101", "x": 0.6281, "y": 0.3807, "size": null, "color": "#3182F6"}, {"label": "102", "x": 0.5992, "y": 0.3305, "size": null, "color": "#3182F6"}, {"label": "103", "x": 0.5058, "y": 0.5258, "size": null, "color": "#8B5CF6"}, {"label": "104", "x": 0.6417, "y": 0.3279, "size": null, "color": "#3182F6"}, {"label": "105", "x": 0.6079, "y": 0.4113, "size": null, "color": "#8B5CF6"}, {"label": "106", "x": 0.4538, "y": 0.617, "size": null, "color": "#F04452"}, {"label": "107", "x": 0.5294, "y": 0.487, "size": null, "color": "#8B5CF6"}, {"label": "108", "x": 0.4605, "y": 0.6318, "size": null, "color": "#F04452"}, {"label": "109", "x": 0.6259, "y": 0.3157, "size": null, "color": "#3182F6"}, {"label": "110", "x": 0.5375, "y": 0.4966, "size": null, "color": "#8B5CF6"}, {"label": "111", "x": 0.4769, "y": 0.5948, "size": null, "color": "#F04452"}, {"label": "112", "x": 0.4911, "y": 0.4912, "size": null, "color": "#8B5CF6"}, {"label": "113", "x": 0.6478, "y": 0.3947, "size": null, "color": "#8B5CF6"}, {"label": "114", "x": 0.5795, "y": 0.3666, "size": null, "color": "#3182F6"}, {"label": "115", "x": 0.6481, "y": 0.4058, "size": null, "color": "#8B5CF6"}, {"label": "116", "x": 0.6298, "y": 0.3286, "size": null, "color": "#3182F6"}, {"label": "117", "x": 0.5142, "y": 0.4793, "size": null, "color": "#8B5CF6"}, {"label": "118", "x": 0.4681, "y": 0.5425, "size": null, "color": "#F04452"}, {"label": "119", "x": 0.5166, "y": 0.5137, "size": null, "color": "#8B5CF6"}, {"label": "120", "x": 0.4913, "y": 0.5608, "size": null, "color": "#F04452"}, {"label": "121", "x": 0.6176, "y": 0.357, "size": null, "color": "#3182F6"}, {"label": "122", "x": 0.5271, "y": 0.3892, "size": null, "color": "#3182F6"}, {"label": "123", "x": 0.6066, "y": 0.4688, "size": null, "color": "#8B5CF6"}, {"label": "124", "x": 0.48, "y": 0.5702, "size": null, "color": "#F04452"}, {"label": "125", "x": 0.4887, "y": 0.4309, "size": null, "color": "#8B5CF6"}, {"label": "126", "x": 0.5375, "y": 0.4092, "size": null, "color": "#8B5CF6"}, {"label": "127", "x": 0.6324, "y": 0.3515, "size": null, "color": "#3182F6"}, {"label": "128", "x": 0.407, "y": 0.5196, "size": null, "color": "#8B5CF6"}, {"label": "129", "x": 0.5172, "y": 0.5686, "size": null, "color": "#F04452"}, {"label": "130", "x": 0.4637, "y": 0.5806, "size": null, "color": "#F04452"}, {"label": "131", "x": 0.4993, "y": 0.572, "size": null, "color": "#F04452"}, {"label": "132", "x": 0.6446, "y": 0.4259, "size": null, "color": "#8B5CF6"}, {"label": "133", "x": 0.5802, "y": 0.3619, "size": null, "color": "#3182F6"}, {"label": "134", "x": 0.6117, "y": 0.3821, "size": null, "color": "#3182F6"}, {"label": "135", "x": 0.5882, "y": 0.3615, "size": null, "color": "#3182F6"}, {"label": "136", "x": 0.5175, "y": 0.3893, "size": null, "color": "#3182F6"}, {"label": "137", "x": 0.4824, "y": 0.5424, "size": null, "color": "#F04452"}, {"label": "138", "x": 0.4874, "y": 0.5378, "size": null, "color": "#F04452"}, {"label": "139", "x": 0.4463, "y": 0.444, "size": null, "color": "#8B5CF6"}, {"label": "140", "x": 0.5608, "y": 0.5215, "size": null, "color": "#8B5CF6"}, {"label": "141", "x": 0.618, "y": 0.4052, "size": null, "color": "#8B5CF6"}, {"label": "142", "x": 0.5938, "y": 0.4735, "size": null, "color": "#8B5CF6"}, {"label": "143", "x": 0.6249, "y": 0.3254, "size": null, "color": "#3182F6"}, {"label": "144", "x": 0.3327, "y": 0.7877, "size": null, "color": "#F04452"}, {"label": "145", "x": 0.5756, "y": 0.357, "size": null, "color": "#3182F6"}, {"label": "146", "x": 0.3826, "y": 0.5259, "size": null, "color": "#8B5CF6"}, {"label": "147", "x": 0.4578, "y": 0.5676, "size": null, "color": "#F04452"}, {"label": "148", "x": 0.6096, "y": 0.4206, "size": null, "color": "#8B5CF6"}, {"label": "149", "x": 0.588, "y": 0.3875, "size": null, "color": "#3182F6"}, {"label": "150", "x": 0.3927, "y": 0.5712, "size": null, "color": "#F04452"}, {"label": "151", "x": 0.3698, "y": 0.621, "size": null, "color": "#F04452"}, {"label": "152", "x": 0.5122, "y": 0.426, "size": null, "color": "#8B5CF6"}, {"label": "153", "x": 0.5628, "y": 0.4004, "size": null, "color": "#8B5CF6"}, {"label": "154", "x": 0.5439, "y": 0.434, "size": null, "color": "#8B5CF6"}, {"label": "155", "x": 0.5365, "y": 0.4595, "size": null, "color": "#8B5CF6"}, {"label": "156", "x": 0.518, "y": 0.43, "size": null, "color": "#8B5CF6"}, {"label": "157", "x": 0.3078, "y": 0.7841, "size": null, "color": "#F04452"}, {"label": "158", "x": 0.4663, "y": 0.5674, "size": null, "color": "#F04452"}, {"label": "159", "x": 0.5879, "y": 0.3374, "size": null, "color": "#3182F6"}, {"label": "160", "x": 0.4933, "y": 0.4451, "size": null, "color": "#8B5CF6"}, {"label": "161", "x": 0.4586, "y": 0.6408, "size": null, "color": "#F04452"}, {"label": "162", "x": 0.5504, "y": 0.4579, "size": null, "color": "#8B5CF6"}, {"label": "163", "x": 0.581, "y": 0.432, "size": null, "color": "#8B5CF6"}, {"label": "164", "x": 0.6364, "y": 0.4246, "size": null, "color": "#8B5CF6"}, {"label": "165", "x": 0.4424, "y": 0.4899, "size": null, "color": "#8B5CF6"}, {"label": "166", "x": 0.4778, "y": 0.5172, "size": null, "color": "#8B5CF6"}, {"label": "167", "x": 0.5083, "y": 0.4975, "size": null, "color": "#8B5CF6"}, {"label": "168", "x": 0.4429, "y": 0.5473, "size": null, "color": "#F04452"}, {"label": "169", "x": 0.5894, "y": 0.4808, "size": null, "color": "#8B5CF6"}, {"label": "170", "x": 0.6517, "y": 0.4111, "size": null, "color": "#8B5CF6"}, {"label": "171", "x": 0.457, "y": 0.4689, "size": null, "color": "#8B5CF6"}, {"label": "172", "x": 0.5084, "y": 0.5815, "size": null, "color": "#F04452"}, {"label": "173", "x": 0.598, "y": 0.3474, "size": null, "color": "#3182F6"}, {"label": "174", "x": 0.5221, "y": 0.4795, "size": null, "color": "#8B5CF6"}, {"label": "175", "x": 0.4961, "y": 0.4908, "size": null, "color": "#8B5CF6"}, {"label": "176", "x": 0.5655, "y": 0.4724, "size": null, "color": "#8B5CF6"}, {"label": "177", "x": 0.5838, "y": 0.3608, "size": null, "color": "#3182F6"}, {"label": "178", "x": 0.557, "y": 0.437, "size": null, "color": "#8B5CF6"}, {"label": "179", "x": 0.5478, "y": 0.4563, "size": null, "color": "#8B5CF6"}, {"label": "180", "x": 0.4628, "y": 0.4624, "size": null, "color": "#8B5CF6"}, {"label": "181", "x": 0.4452, "y": 0.64, "size": null, "color": "#F04452"}, {"label": "182", "x": 0.6369, "y": 0.4202, "size": null, "color": "#8B5CF6"}, {"label": "183", "x": 0.6368, "y": 0.3027, "size": null, "color": "#3182F6"}, {"label": "184", "x": 0.5907, "y": 0.3945, "size": null, "color": "#8B5CF6"}, {"label": "185", "x": 0.4012, "y": 0.5297, "size": null, "color": "#F04452"}, {"label": "186", "x": 0.5671, "y": 0.3689, "size": null, "color": "#3182F6"}, {"label": "187", "x": 0.5146, "y": 0.5049, "size": null, "color": "#8B5CF6"}, {"label": "188", "x": 0.652, "y": 0.3868, "size": null, "color": "#3182F6"}, {"label": "189", "x": 0.4574, "y": 0.4901, "size": null, "color": "#8B5CF6"}, {"label": "190", "x": 0.322, "y": 0.6332, "size": null, "color": "#F04452"}, {"label": "191", "x": 0.5857, "y": 0.3384, "size": null, "color": "#3182F6"}, {"label": "192", "x": 0.5408, "y": 0.4998, "size": null, "color": "#8B5CF6"}, {"label": "193", "x": 0.5232, "y": 0.3906, "size": null, "color": "#3182F6"}, {"label": "194", "x": 0.5751, "y": 0.4709, "size": null, "color": "#8B5CF6"}, {"label": "195", "x": 0.4519, "y": 0.6427, "size": null, "color": "#F04452"}, {"label": "196", "x": 0.5948, "y": 0.3503, "size": null, "color": "#3182F6"}, {"label": "197", "x": 0.6101, "y": 0.4561, "size": null, "color": "#8B5CF6"}, {"label": "198", "x": 0.49, "y": 0.5894, "size": null, "color": "#F04452"}, {"label": "199", "x": 0.4815, "y": 0.608, "size": null, "color": "#F04452"}, {"label": "200", "x": 0.5692, "y": 0.4878, "size": null, "color": "#8B5CF6"}, {"label": "201", "x": 0.3684, "y": 0.5885, "size": null, "color": "#F04452"}, {"label": "202", "x": 0.6303, "y": 0.3312, "size": null, "color": "#3182F6"}, {"label": "203", "x": 0.5734, "y": 0.3517, "size": null, "color": "#3182F6"}, {"label": "204", "x": 0.3534, "y": 0.6632, "size": null, "color": "#F04452"}, {"label": "205", "x": 0.6198, "y": 0.3405, "size": null, "color": "#3182F6"}, {"label": "206", "x": 0.5624, "y": 0.4252, "size": null, "color": "#8B5CF6"}, {"label": "207", "x": 0.6346, "y": 0.3251, "size": null, "color": "#3182F6"}, {"label": "208", "x": 0.5495, "y": 0.4038, "size": null, "color": "#8B5CF6"}, {"label": "209", "x": 0.5412, "y": 0.4082, "size": null, "color": "#8B5CF6"}, {"label": "210", "x": 0.6142, "y": 0.4498, "size": null, "color": "#8B5CF6"}, {"label": "211", "x": 0.4733, "y": 0.4308, "size": null, "color": "#8B5CF6"}, {"label": "212", "x": 0.5157, "y": 0.4518, "size": null, "color": "#8B5CF6"}, {"label": "213", "x": 0.6285, "y": 0.4089, "size": null, "color": "#8B5CF6"}, {"label": "214", "x": 0.3697, "y": 0.605, "size": null, "color": "#F04452"}, {"label": "215", "x": 0.6087, "y": 0.342, "size": null, "color": "#3182F6"}, {"label": "216", "x": 0.6361, "y": 0.3232, "size": null, "color": "#3182F6"}, {"label": "217", "x": 0.5783, "y": 0.3681, "size": null, "color": "#3182F6"}, {"label": "218", "x": 0.6423, "y": 0.3641, "size": null, "color": "#3182F6"}, {"label": "219", "x": 0.5855, "y": 0.3929, "size": null, "color": "#8B5CF6"}, {"label": "220", "x": 0.6001, "y": 0.3851, "size": null, "color": "#3182F6"}, {"label": "221", "x": 0.6419, "y": 0.3123, "size": null, "color": "#3182F6"}, {"label": "222", "x": 0.6237, "y": 0.3067, "size": null, "color": "#3182F6"}, {"label": "223", "x": 0.5289, "y": 0.5188, "size": null, "color": "#8B5CF6"}, {"label": "224", "x": 0.5254, "y": 0.5652, "size": null, "color": "#F04452"}, {"label": "225", "x": 0.3384, "y": 0.5432, "size": null, "color": "#F04452"}, {"label": "226", "x": 0.3206, "y": 0.7946, "size": null, "color": "#F04452"}, {"label": "227", "x": 0.6501, "y": 0.3826, "size": null, "color": "#3182F6"}, {"label": "228", "x": 0.6539, "y": 0.326, "size": null, "color": "#3182F6"}, {"label": "229", "x": 0.4958, "y": 0.4997, "size": null, "color": "#8B5CF6"}, {"label": "230", "x": 0.4736, "y": 0.5686, "size": null, "color": "#F04452"}, {"label": "231", "x": 0.6523, "y": 0.3777, "size": null, "color": "#3182F6"}, {"label": "232", "x": 0.5906, "y": 0.3724, "size": null, "color": "#3182F6"}, {"label": "233", "x": 0.5118, "y": 0.4899, "size": null, "color": "#8B5CF6"}, {"label": "234", "x": 0.5709, "y": 0.4796, "size": null, "color": "#8B5CF6"}, {"label": "235", "x": 0.5195, "y": 0.5092, "size": null, "color": "#8B5CF6"}, {"label": "236", "x": 0.595, "y": 0.3409, "size": null, "color": "#3182F6"}, {"label": "237", "x": 0.4406, "y": 0.6432, "size": null, "color": "#F04452"}, {"label": "238", "x": 0.3356, "y": 0.6361, "size": null, "color": "#F04452"}, {"label": "239", "x": 0.3173, "y": 0.6108, "size": null, "color": "#F04452"}, {"label": "240", "x": 0.5901, "y": 0.4831, "size": null, "color": "#8B5CF6"}], "xLabel": "납세 순응률(compliance_rate)", "yLabel": "세금 격차(%)(tax_gap_pct)", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byExpression", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "kind": "scatter", "sort": null, "realDim": "[행번호]", "dims": [{"name": "점", "label": "표본 점"}], "measures": [{"label": "납세 순응률(compliance_rate)", "real": "Avg([compliance_rate])", "preview": "Sum([compliance_rate])", "fmt": "0.000", "series": null}, {"label": "세금 격차(%)(tax_gap_pct)", "real": "Avg([tax_gap_pct])", "preview": "Sum([tax_gap_pct])", "fmt": "0.000", "series": null}], "header": ["점", "compliance_rate", "tax_gap_pct"], "rows": [["1", "0.4493", "0.5431"], ["2", "0.4611", "0.4698"], ["3", "0.3404", "0.5857"], ["4", "0.598", "0.4018"], ["5", "0.5521", "0.4572"], ["6", "0.5596", "0.4364"], ["7", "0.594", "0.4679"], ["8", "0.5824", "0.4586"], ["9", "0.6226", "0.402"], ["10", "0.4665", "0.5441"], ["11", "0.6007", "0.3955"], ["12", "0.463", "0.4376"], ["13", "0.6251", "0.369"], ["14", "0.6542", "0.4131"], ["15", "0.3362", "0.6346"], ["16", "0.5592", "0.5152"], ["17", "0.5988", "0.4209"], ["18", "0.5294", "0.4242"], ["19", "0.646", "0.298"], ["20", "0.449", "0.6362"], ["21", "0.6427", "0.3909"], ["22", "0.3377", "0.5627"], ["23", "0.6487", "0.3505"], ["24", "0.5749", "0.4151"], ["25", "0.5664", "0.426"], ["26", "0.5635", "0.4994"], ["27", "0.6219", "0.4458"], ["28", "0.5155", "0.4679"], ["29", "0.5251", "0.5275"], ["30", "0.6351", "0.4055"], ["31", "0.5059", "0.4803"], ["32", "0.4645", "0.5971"], ["33", "0.4609", "0.5141"], ["34", "0.5051", "0.5501"], ["35", "0.643", "0.3114"], ["36", "0.6371", "0.3331"], ["37", "0.4934", "0.4865"], ["38", "0.6559", "0.4111"], ["39", "0.4692", "0.5222"], ["40", "0.6239", "0.3879"], ["41", "0.3673", "0.6945"], ["42", "0.3972", "0.6428"], ["43", "0.5521", "0.3848"], ["44", "0.5034", "0.4619"], ["45", "0.6565", "0.3155"], ["46", "0.4781", "0.6221"], ["47", "0.65", "0.3873"], ["48", "0.5109", "0.4428"], ["49", "0.4517", "0.4524"], ["50", "0.564", "0.4609"], ["51", "0.5673", "0.3961"], ["52", "0.5838", "0.346"], ["53", "0.5021", "0.5847"], ["54", "0.6354", "0.2993"], ["55", "0.5263", "0.4641"], ["56", "0.4831", "0.4995"], ["57", "0.4778", "0.4829"], ["58", "0.5347", "0.5121"], ["59", "0.4542", "0.5151"], ["60", "0.582", "0.4604"], ["61", "0.6439", "0.4096"], ["62", "0.602", "0.3264"], ["63", "0.5782", "0.4622"], ["64", "0.4618", "0.4685"], ["65", "0.4807", "0.5787"], ["66", "0.6309", "0.3665"], ["67", "0.4877", "0.5917"], ["68", "0.351", "0.5939"], ["69", "0.4758", "0.5635"], ["70", "0.4903", "0.5775"], ["71", "0.6307", "0.3195"], ["72", "0.4969", "0.5163"], ["73", "0.5654", "0.37"], ["74", "0.4848", "0.4527"], ["75", "0.5916", "0.4396"], ["76", "0.4555", "0.5692"], ["77", "0.5959", "0.4171"], ["78", "0.47", "0.4826"], ["79", "0.4722", "0.5259"], ["80", "0.2843", "0.8"], ["81", "0.5935", "0.3733"], ["82", "0.6065", "0.464"], ["83", "0.5169", "0.4846"], ["84", "0.3696", "0.6623"], ["85", "0.4998", "0.5062"], ["86", "0.6373", "0.3998"], ["87", "0.5653", "0.5074"], ["88", "0.5618", "0.4056"], ["89", "0.64", "0.349"], ["90", "0.6225", "0.3173"], ["91", "0.5502", "0.5192"], ["92", "0.6354", "0.3851"], ["93", "0.4838", "0.6103"], ["94", "0.5592", "0.4972"], ["95", "0.5653", "0.3719"], ["96", "0.571", "0.4146"], ["97", "0.444", "0.615"], ["98", "0.5584", "0.4341"], ["99", "0.4431", "0.611"], ["100", "0.5397", "0.4456"], ["101", "0.6281", "0.3807"], ["102", "0.5992", "0.3305"], ["103", "0.5058", "0.5258"], ["104", "0.6417", "0.3279"], ["105", "0.6079", "0.4113"], ["106", "0.4538", "0.617"], ["107", "0.5294", "0.487"], ["108", "0.4605", "0.6318"], ["109", "0.6259", "0.3157"], ["110", "0.5375", "0.4966"], ["111", "0.4769", "0.5948"], ["112", "0.4911", "0.4912"], ["113", "0.6478", "0.3947"], ["114", "0.5795", "0.3666"], ["115", "0.6481", "0.4058"], ["116", "0.6298", "0.3286"], ["117", "0.5142", "0.4793"], ["118", "0.4681", "0.5425"], ["119", "0.5166", "0.5137"], ["120", "0.4913", "0.5608"], ["121", "0.6176", "0.357"], ["122", "0.5271", "0.3892"], ["123", "0.6066", "0.4688"], ["124", "0.48", "0.5702"], ["125", "0.4887", "0.4309"], ["126", "0.5375", "0.4092"], ["127", "0.6324", "0.3515"], ["128", "0.407", "0.5196"], ["129", "0.5172", "0.5686"], ["130", "0.4637", "0.5806"], ["131", "0.4993", "0.572"], ["132", "0.6446", "0.4259"], ["133", "0.5802", "0.3619"], ["134", "0.6117", "0.3821"], ["135", "0.5882", "0.3615"], ["136", "0.5175", "0.3893"], ["137", "0.4824", "0.5424"], ["138", "0.4874", "0.5378"], ["139", "0.4463", "0.444"], ["140", "0.5608", "0.5215"], ["141", "0.618", "0.4052"], ["142", "0.5938", "0.4735"], ["143", "0.6249", "0.3254"], ["144", "0.3327", "0.7877"], ["145", "0.5756", "0.357"], ["146", "0.3826", "0.5259"], ["147", "0.4578", "0.5676"], ["148", "0.6096", "0.4206"], ["149", "0.588", "0.3875"], ["150", "0.3927", "0.5712"], ["151", "0.3698", "0.621"], ["152", "0.5122", "0.426"], ["153", "0.5628", "0.4004"], ["154", "0.5439", "0.434"], ["155", "0.5365", "0.4595"], ["156", "0.518", "0.43"], ["157", "0.3078", "0.7841"], ["158", "0.4663", "0.5674"], ["159", "0.5879", "0.3374"], ["160", "0.4933", "0.4451"], ["161", "0.4586", "0.6408"], ["162", "0.5504", "0.4579"], ["163", "0.581", "0.432"], ["164", "0.6364", "0.4246"], ["165", "0.4424", "0.4899"], ["166", "0.4778", "0.5172"], ["167", "0.5083", "0.4975"], ["168", "0.4429", "0.5473"], ["169", "0.5894", "0.4808"], ["170", "0.6517", "0.4111"], ["171", "0.457", "0.4689"], ["172", "0.5084", "0.5815"], ["173", "0.598", "0.3474"], ["174", "0.5221", "0.4795"], ["175", "0.4961", "0.4908"], ["176", "0.5655", "0.4724"], ["177", "0.5838", "0.3608"], ["178", "0.557", "0.437"], ["179", "0.5478", "0.4563"], ["180", "0.4628", "0.4624"], ["181", "0.4452", "0.64"], ["182", "0.6369", "0.4202"], ["183", "0.6368", "0.3027"], ["184", "0.5907", "0.3945"], ["185", "0.4012", "0.5297"], ["186", "0.5671", "0.3689"], ["187", "0.5146", "0.5049"], ["188", "0.652", "0.3868"], ["189", "0.4574", "0.4901"], ["190", "0.322", "0.6332"], ["191", "0.5857", "0.3384"], ["192", "0.5408", "0.4998"], ["193", "0.5232", "0.3906"], ["194", "0.5751", "0.4709"], ["195", "0.4519", "0.6427"], ["196", "0.5948", "0.3503"], ["197", "0.6101", "0.4561"], ["198", "0.49", "0.5894"], ["199", "0.4815", "0.608"], ["200", "0.5692", "0.4878"], ["201", "0.3684", "0.5885"], ["202", "0.6303", "0.3312"], ["203", "0.5734", "0.3517"], ["204", "0.3534", "0.6632"], ["205", "0.6198", "0.3405"], ["206", "0.5624", "0.4252"], ["207", "0.6346", "0.3251"], ["208", "0.5495", "0.4038"], ["209", "0.5412", "0.4082"], ["210", "0.6142", "0.4498"], ["211", "0.4733", "0.4308"], ["212", "0.5157", "0.4518"], ["213", "0.6285", "0.4089"], ["214", "0.3697", "0.605"], ["215", "0.6087", "0.342"], ["216", "0.6361", "0.3232"], ["217", "0.5783", "0.3681"], ["218", "0.6423", "0.3641"], ["219", "0.5855", "0.3929"], ["220", "0.6001", "0.3851"], ["221", "0.6419", "0.3123"], ["222", "0.6237", "0.3067"], ["223", "0.5289", "0.5188"], ["224", "0.5254", "0.5652"], ["225", "0.3384", "0.5432"], ["226", "0.3206", "0.7946"], ["227", "0.6501", "0.3826"], ["228", "0.6539", "0.326"], ["229", "0.4958", "0.4997"], ["230", "0.4736", "0.5686"], ["231", "0.6523", "0.3777"], ["232", "0.5906", "0.3724"], ["233", "0.5118", "0.4899"], ["234", "0.5709", "0.4796"], ["235", "0.5195", "0.5092"], ["236", "0.595", "0.3409"], ["237", "0.4406", "0.6432"], ["238", "0.3356", "0.6361"], ["239", "0.3173", "0.6108"], ["240", "0.5901", "0.4831"]], "rjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "세금 격차(%)(tax_gap_pct) ↔ 납세 순응률(compliance_rate)", "subtitle": "ρ -0.82 · r -0.84", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[행번호]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([compliance_rate])", "qLabel": "납세 순응률(compliance_rate)", "qNumFormat": {"qType": "F", "qFmt": "0.000", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Avg([tax_gap_pct]) >= 0.5275, RGB(240,68,82), If(Avg([tax_gap_pct]) <= 0.3906, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Avg([tax_gap_pct])", "qLabel": "세금 격차(%)(tax_gap_pct)", "qNumFormat": {"qType": "F", "qFmt": "0.000", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}, "pjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "세금 격차(%)(tax_gap_pct) ↔ 납세 순응률(compliance_rate)", "subtitle": "ρ -0.82 · r -0.84", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[점]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([compliance_rate])", "qLabel": "납세 순응률(compliance_rate)", "qNumFormat": {"qType": "F", "qFmt": "0.000", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Sum([tax_gap_pct]) >= 0.5275, RGB(240,68,82), If(Sum([tax_gap_pct]) <= 0.3906, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Sum([tax_gap_pct])", "qLabel": "세금 격차(%)(tax_gap_pct)", "qNumFormat": {"qType": "F", "qFmt": "0.000", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}}, "ng_tax-3": {"model": {"type": "barchart", "title": "행정 효과성(admin_effectiveness)별 평균 효율 점수(efficiency_score)", "subtitle": "η² 0.61 · n 10,000", "message": null, "dataSource": "ng_tax_미리보기3 · 4행", "notes": [], "categories": ["효과적(effective)", "보통(moderate)", "제한적(limited)", "비효과적(ineffective)"], "series": [{"name": "평균 효율 점수(efficiency_score)", "values": [0.6661639344262296, 0.5678710337768679, 0.4644438325991189, 0.34305], "kind": "bar", "axis": 0, "pointColors": null, "format": "0.000"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "행정 효과성(admin_effectiveness)", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "admin_effectiveness", "label": "행정 효과성(admin_effectiveness)"}], "measures": [{"label": "평균 효율 점수(efficiency_score)", "real": "Avg([efficiency_score])", "preview": "Sum([efficiency_score 합계]) / Sum([건수])", "fmt": "0.000", "series": null}], "header": ["admin_effectiveness", "efficiency_score 합계", "건수"], "rows": [["효과적(effective)", "243.816", "366"], ["보통(moderate)", "4438.48", "7816"], ["제한적(limited)", "843.43", "1816"], ["비효과적(ineffective)", "0.6861", "2"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "행정 효과성(admin_effectiveness)별 평균 효율 점수(efficiency_score)", "subtitle": "η² 0.61 · n 10,000", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[admin_effectiveness]"], "qFieldLabels": ["행정 효과성(admin_effectiveness)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([efficiency_score])", "qLabel": "평균 효율 점수(efficiency_score)", "qNumFormat": {"qType": "F", "qFmt": "0.000", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "행정 효과성(admin_effectiveness)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "행정 효과성(admin_effectiveness)별 평균 효율 점수(efficiency_score)", "subtitle": "η² 0.61 · n 10,000", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[admin_effectiveness]"], "qFieldLabels": ["행정 효과성(admin_effectiveness)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([efficiency_score 합계]) / Sum([건수])", "qLabel": "평균 효율 점수(efficiency_score)", "qNumFormat": {"qType": "F", "qFmt": "0.000", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "행정 효과성(admin_effectiveness)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}}, "irs-2": {"model": {"type": "scatterplot", "title": "자동이체 환급 비율(%) ↔ 신고당 AGI(천$)", "subtitle": "ρ -0.61 · r -0.62", "message": null, "dataSource": "irs_미리보기2 · 240행", "notes": [], "categories": [], "series": [{"name": "log10(신고당 AGI(천$))", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}, {"name": "자동이체 환급 비율(%)", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": false, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "표본 점", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [{"label": "1", "x": 1.78289, "y": 58.3333, "size": null, "color": "#8B5CF6"}, {"label": "2", "x": 1.78497, "y": 54.5455, "size": null, "color": "#8B5CF6"}, {"label": "3", "x": 2.13579, "y": 44.7183, "size": null, "color": "#3182F6"}, {"label": "4", "x": 1.93763, "y": 65.1316, "size": null, "color": "#8B5CF6"}, {"label": "5", "x": 1.941, "y": 53.4483, "size": null, "color": "#8B5CF6"}, {"label": "6", "x": 1.55722, "y": 76.2677, "size": null, "color": "#F04452"}, {"label": "7", "x": 1.99607, "y": 150, "size": null, "color": "#F04452"}, {"label": "8", "x": 1.12381, "y": 73.5772, "size": null, "color": "#F04452"}, {"label": "9", "x": 2.13266, "y": 58.3333, "size": null, "color": "#8B5CF6"}, {"label": "10", "x": 2.56259, "y": 30.8917, "size": null, "color": "#3182F6"}, {"label": "11", "x": 2.5637, "y": 28.4211, "size": null, "color": "#3182F6"}, {"label": "12", "x": 1.92273, "y": 50, "size": null, "color": "#8B5CF6"}, {"label": "13", "x": 1.93719, "y": 54.6012, "size": null, "color": "#8B5CF6"}, {"label": "14", "x": 2.16469, "y": 28.5714, "size": null, "color": "#3182F6"}, {"label": "15", "x": 1.79324, "y": 63.2479, "size": null, "color": "#8B5CF6"}, {"label": "16", "x": 2.16923, "y": 52.6316, "size": null, "color": "#8B5CF6"}, {"label": "17", "x": 1.14465, "y": 90.4762, "size": null, "color": "#F04452"}, {"label": "18", "x": 2.15026, "y": 33.3333, "size": null, "color": "#3182F6"}, {"label": "19", "x": 1.11761, "y": 62.4691, "size": null, "color": "#8B5CF6"}, {"label": "20", "x": 1.05502, "y": 50.7246, "size": null, "color": "#8B5CF6"}, {"label": "21", "x": 1.78973, "y": 75, "size": null, "color": "#F04452"}, {"label": "22", "x": 1.81856, "y": 66.6667, "size": null, "color": "#8B5CF6"}, {"label": "23", "x": 1.79037, "y": 65.5678, "size": null, "color": "#8B5CF6"}, {"label": "24", "x": 1.10021, "y": 28.5714, "size": null, "color": "#3182F6"}, {"label": "25", "x": 1.56795, "y": 64.6552, "size": null, "color": "#8B5CF6"}, {"label": "26", "x": 1.54634, "y": 72.5806, "size": null, "color": "#F04452"}, {"label": "27", "x": 2.48463, "y": 0, "size": null, "color": "#3182F6"}, {"label": "28", "x": 1.79157, "y": 70.8333, "size": null, "color": "#F04452"}, {"label": "29", "x": 1.13951, "y": 69.2661, "size": null, "color": "#F04452"}, {"label": "30", "x": 1.56311, "y": 70.4225, "size": null, "color": "#F04452"}, {"label": "31", "x": 1.78926, "y": 54.6, "size": null, "color": "#8B5CF6"}, {"label": "32", "x": 1.56249, "y": 80, "size": null, "color": "#F04452"}, {"label": "33", "x": 1.56551, "y": 67.6829, "size": null, "color": "#F04452"}, {"label": "34", "x": 1.58069, "y": 70.8333, "size": null, "color": "#F04452"}, {"label": "35", "x": 1.02119, "y": 64.1975, "size": null, "color": "#8B5CF6"}, {"label": "36", "x": 1.79267, "y": 81.25, "size": null, "color": "#F04452"}, {"label": "37", "x": 2.10983, "y": 47.9167, "size": null, "color": "#3182F6"}, {"label": "38", "x": 1.79092, "y": 59.6026, "size": null, "color": "#8B5CF6"}, {"label": "39", "x": 1.113, "y": 66.5354, "size": null, "color": "#8B5CF6"}, {"label": "40", "x": 1.11856, "y": 63.3844, "size": null, "color": "#8B5CF6"}, {"label": "41", "x": 1.56663, "y": 61.7582, "size": null, "color": "#8B5CF6"}, {"label": "42", "x": 1.84448, "y": 100, "size": null, "color": "#F04452"}, {"label": "43", "x": 2.67043, "y": 0, "size": null, "color": "#3182F6"}, {"label": "44", "x": 1.0607, "y": 75, "size": null, "color": "#F04452"}, {"label": "45", "x": 1.56072, "y": 80, "size": null, "color": "#F04452"}, {"label": "46", "x": 2.1369, "y": 57.1429, "size": null, "color": "#8B5CF6"}, {"label": "47", "x": 1.79054, "y": 65.1961, "size": null, "color": "#8B5CF6"}, {"label": "48", "x": 1.93721, "y": 68.0723, "size": null, "color": "#F04452"}, {"label": "49", "x": 1.53959, "y": 59.0909, "size": null, "color": "#8B5CF6"}, {"label": "50", "x": 2.42095, "y": 30, "size": null, "color": "#3182F6"}, {"label": "51", "x": 1.56972, "y": 75, "size": null, "color": "#F04452"}, {"label": "52", "x": 1.78746, "y": 63.2911, "size": null, "color": "#8B5CF6"}, {"label": "53", "x": 1.12621, "y": 70.4756, "size": null, "color": "#F04452"}, {"label": "54", "x": 2.6139, "y": 22.2222, "size": null, "color": "#3182F6"}, {"label": "55", "x": 1.09765, "y": 57.5758, "size": null, "color": "#8B5CF6"}, {"label": "56", "x": 1.78285, "y": 65.625, "size": null, "color": "#8B5CF6"}, {"label": "57", "x": 1.52136, "y": 75, "size": null, "color": "#F04452"}, {"label": "58", "x": 1.1021, "y": 66.7932, "size": null, "color": "#8B5CF6"}, {"label": "59", "x": 1.78838, "y": 67.0213, "size": null, "color": "#8B5CF6"}, {"label": "60", "x": 1.55324, "y": 71.4091, "size": null, "color": "#F04452"}, {"label": "61", "x": 2.19368, "y": 28.5714, "size": null, "color": "#3182F6"}, {"label": "62", "x": 1.93763, "y": 61.1842, "size": null, "color": "#8B5CF6"}, {"label": "63", "x": 1.09594, "y": 50, "size": null, "color": "#8B5CF6"}, {"label": "64", "x": 1.80841, "y": 30, "size": null, "color": "#3182F6"}, {"label": "65", "x": 1.11872, "y": 56.1728, "size": null, "color": "#8B5CF6"}, {"label": "66", "x": 1.93897, "y": 66.6667, "size": null, "color": "#8B5CF6"}, {"label": "67", "x": 2.15417, "y": 50, "size": null, "color": "#8B5CF6"}, {"label": "68", "x": 1.04318, "y": 64.752, "size": null, "color": "#8B5CF6"}, {"label": "69", "x": 1.77607, "y": 56.25, "size": null, "color": "#8B5CF6"}, {"label": "70", "x": 1.55485, "y": 75.4527, "size": null, "color": "#F04452"}, {"label": "71", "x": 1.61927, "y": 66.6667, "size": null, "color": "#8B5CF6"}, {"label": "72", "x": 2.5921, "y": 33.3333, "size": null, "color": "#3182F6"}, {"label": "73", "x": 2.12378, "y": 43.75, "size": null, "color": "#3182F6"}, {"label": "74", "x": 1.93411, "y": 52.9412, "size": null, "color": "#8B5CF6"}, {"label": "75", "x": 1.56341, "y": 62.1951, "size": null, "color": "#8B5CF6"}, {"label": "76", "x": 1.11862, "y": 65.0407, "size": null, "color": "#8B5CF6"}, {"label": "77", "x": 2.35526, "y": 0, "size": null, "color": "#3182F6"}, {"label": "78", "x": 1.77366, "y": 62.5, "size": null, "color": "#8B5CF6"}, {"label": "79", "x": 1.56703, "y": 55.7447, "size": null, "color": "#8B5CF6"}, {"label": "80", "x": 1.57101, "y": 44.0252, "size": null, "color": "#3182F6"}, {"label": "81", "x": 1.78543, "y": 69.0265, "size": null, "color": "#F04452"}, {"label": "82", "x": 1.79854, "y": 61.5385, "size": null, "color": "#8B5CF6"}, {"label": "83", "x": 1.93669, "y": 58.5366, "size": null, "color": "#8B5CF6"}, {"label": "84", "x": 1.57415, "y": 67.2222, "size": null, "color": "#8B5CF6"}, {"label": "85", "x": 1.09702, "y": 67.2167, "size": null, "color": "#8B5CF6"}, {"label": "86", "x": 1.79117, "y": 56.5217, "size": null, "color": "#8B5CF6"}, {"label": "87", "x": 1.15184, "y": 76.3006, "size": null, "color": "#F04452"}, {"label": "88", "x": 2.32715, "y": 0, "size": null, "color": "#3182F6"}, {"label": "89", "x": 1.77997, "y": 57.1429, "size": null, "color": "#8B5CF6"}, {"label": "90", "x": 2.46964, "y": 16.6667, "size": null, "color": "#3182F6"}, {"label": "91", "x": 1.11138, "y": 64.4689, "size": null, "color": "#8B5CF6"}, {"label": "92", "x": 1.78797, "y": 62.069, "size": null, "color": "#8B5CF6"}, {"label": "93", "x": 2.70172, "y": 35.0318, "size": null, "color": "#3182F6"}, {"label": "94", "x": 1.07392, "y": 62.5263, "size": null, "color": "#8B5CF6"}, {"label": "95", "x": 2.17026, "y": 50, "size": null, "color": "#8B5CF6"}, {"label": "96", "x": 1.80101, "y": 71.4286, "size": null, "color": "#F04452"}, {"label": "97", "x": 2.48346, "y": 33.3333, "size": null, "color": "#3182F6"}, {"label": "98", "x": 1.79667, "y": 59.0361, "size": null, "color": "#8B5CF6"}, {"label": "99", "x": 1.77251, "y": 62.5, "size": null, "color": "#8B5CF6"}, {"label": "100", "x": 1.94239, "y": 74.0741, "size": null, "color": "#F04452"}, {"label": "101", "x": 1.6896, "y": 66.6667, "size": null, "color": "#8B5CF6"}, {"label": "102", "x": 2.49105, "y": 40, "size": null, "color": "#3182F6"}, {"label": "103", "x": 1.55192, "y": 76.0823, "size": null, "color": "#F04452"}, {"label": "104", "x": 1.11521, "y": 58.6207, "size": null, "color": "#8B5CF6"}, {"label": "105", "x": 1.56651, "y": 64.0625, "size": null, "color": "#8B5CF6"}, {"label": "106", "x": 2.76575, "y": 26.1745, "size": null, "color": "#3182F6"}, {"label": "107", "x": 2.82423, "y": 0, "size": null, "color": "#3182F6"}, {"label": "108", "x": 1.78772, "y": 64.433, "size": null, "color": "#8B5CF6"}, {"label": "109", "x": 1.7729, "y": 65.5172, "size": null, "color": "#8B5CF6"}, {"label": "110", "x": 1.56003, "y": 80, "size": null, "color": "#F04452"}, {"label": "111", "x": 1.93798, "y": 56.7568, "size": null, "color": "#8B5CF6"}, {"label": "112", "x": 1.12103, "y": 65.5172, "size": null, "color": "#8B5CF6"}, {"label": "113", "x": 2.12341, "y": 47.0588, "size": null, "color": "#3182F6"}, {"label": "114", "x": 1.78382, "y": 61.1111, "size": null, "color": "#8B5CF6"}, {"label": "115", "x": 2.73845, "y": 29.0323, "size": null, "color": "#3182F6"}, {"label": "116", "x": 2.47563, "y": 27.6596, "size": null, "color": "#3182F6"}, {"label": "117", "x": 2.14722, "y": 49.6278, "size": null, "color": "#8B5CF6"}, {"label": "118", "x": 1.55145, "y": 52.6316, "size": null, "color": "#8B5CF6"}, {"label": "119", "x": 2.1516, "y": 46.2891, "size": null, "color": "#3182F6"}, {"label": "120", "x": 1.78138, "y": 63.961, "size": null, "color": "#8B5CF6"}, {"label": "121", "x": 2.11413, "y": 52.3466, "size": null, "color": "#8B5CF6"}, {"label": "122", "x": 1.81023, "y": 50, "size": null, "color": "#8B5CF6"}, {"label": "123", "x": 1.55398, "y": 66.3043, "size": null, "color": "#8B5CF6"}, {"label": "124", "x": 1.78991, "y": 64.2857, "size": null, "color": "#8B5CF6"}, {"label": "125", "x": 2.13577, "y": 0, "size": null, "color": "#3182F6"}, {"label": "126", "x": 2.12613, "y": 0, "size": null, "color": "#3182F6"}, {"label": "127", "x": 1.79284, "y": 54.5455, "size": null, "color": "#8B5CF6"}, {"label": "128", "x": 1.11707, "y": 67.3716, "size": null, "color": "#8B5CF6"}, {"label": "129", "x": 2.59184, "y": 28.0967, "size": null, "color": "#3182F6"}, {"label": "130", "x": 1.78589, "y": 63.0435, "size": null, "color": "#8B5CF6"}, {"label": "131", "x": 2.15416, "y": 48.6339, "size": null, "color": "#3182F6"}, {"label": "132", "x": 1.08252, "y": 68.5, "size": null, "color": "#F04452"}, {"label": "133", "x": 2.12797, "y": 48.3491, "size": null, "color": "#3182F6"}, {"label": "134", "x": 2.13818, "y": 48.2558, "size": null, "color": "#3182F6"}, {"label": "135", "x": 2.0086, "y": 0, "size": null, "color": "#3182F6"}, {"label": "136", "x": 2.13988, "y": 53.1088, "size": null, "color": "#8B5CF6"}, {"label": "137", "x": 1.56423, "y": 70.1031, "size": null, "color": "#F04452"}, {"label": "138", "x": 1.79037, "y": 61.5385, "size": null, "color": "#8B5CF6"}, {"label": "139", "x": 1.54742, "y": 73.8806, "size": null, "color": "#F04452"}, {"label": "140", "x": 1.93941, "y": 66.6667, "size": null, "color": "#8B5CF6"}, {"label": "141", "x": 1.94007, "y": 73.6842, "size": null, "color": "#F04452"}, {"label": "142", "x": 1.56417, "y": 67.7725, "size": null, "color": "#F04452"}, {"label": "143", "x": 1.57452, "y": 68.1275, "size": null, "color": "#F04452"}, {"label": "144", "x": 1.11748, "y": 64.395, "size": null, "color": "#8B5CF6"}, {"label": "145", "x": 1.549, "y": 33.3333, "size": null, "color": "#3182F6"}, {"label": "146", "x": 1.8059, "y": 58.3333, "size": null, "color": "#8B5CF6"}, {"label": "147", "x": 1.55253, "y": 76.5101, "size": null, "color": "#F04452"}, {"label": "148", "x": 1.95364, "y": 100, "size": null, "color": "#F04452"}, {"label": "149", "x": 1.56768, "y": 66.6667, "size": null, "color": "#8B5CF6"}, {"label": "150", "x": 2.14171, "y": 47.7368, "size": null, "color": "#3182F6"}, {"label": "151", "x": 1.79195, "y": 65.6934, "size": null, "color": "#8B5CF6"}, {"label": "152", "x": 1.08151, "y": 54.2373, "size": null, "color": "#8B5CF6"}, {"label": "153", "x": 2.00874, "y": 0, "size": null, "color": "#3182F6"}, {"label": "154", "x": 1.14843, "y": 64.4647, "size": null, "color": "#8B5CF6"}, {"label": "155", "x": 1.10334, "y": 63.5294, "size": null, "color": "#8B5CF6"}, {"label": "156", "x": 1.78559, "y": 68.8889, "size": null, "color": "#F04452"}, {"label": "157", "x": 1.07846, "y": 60, "size": null, "color": "#8B5CF6"}, {"label": "158", "x": 1.08206, "y": 49.3939, "size": null, "color": "#3182F6"}, {"label": "159", "x": 1.12508, "y": 63.4584, "size": null, "color": "#8B5CF6"}, {"label": "160", "x": 1.57319, "y": 55.6701, "size": null, "color": "#8B5CF6"}, {"label": "161", "x": 1.79222, "y": 65.2406, "size": null, "color": "#8B5CF6"}, {"label": "162", "x": 1.56272, "y": 48.4375, "size": null, "color": "#3182F6"}, {"label": "163", "x": 2.25792, "y": 50, "size": null, "color": "#8B5CF6"}, {"label": "164", "x": 2.71545, "y": 0, "size": null, "color": "#3182F6"}, {"label": "165", "x": 1.94157, "y": 60.1942, "size": null, "color": "#8B5CF6"}, {"label": "166", "x": 1.09233, "y": 56.25, "size": null, "color": "#8B5CF6"}, {"label": "167", "x": 1.78787, "y": 68.1159, "size": null, "color": "#F04452"}, {"label": "168", "x": 1.94023, "y": 57.1429, "size": null, "color": "#8B5CF6"}, {"label": "169", "x": 1.09785, "y": 69.5652, "size": null, "color": "#F04452"}, {"label": "170", "x": 1.91399, "y": 66.6667, "size": null, "color": "#8B5CF6"}, {"label": "171", "x": 2.13168, "y": 56, "size": null, "color": "#8B5CF6"}, {"label": "172", "x": 1.96223, "y": 60, "size": null, "color": "#8B5CF6"}, {"label": "173", "x": 1.93294, "y": 47.3684, "size": null, "color": "#3182F6"}, {"label": "174", "x": 1.93964, "y": 64.7059, "size": null, "color": "#8B5CF6"}, {"label": "175", "x": 2.12292, "y": 42.8571, "size": null, "color": "#3182F6"}, {"label": "176", "x": 1.55449, "y": 100, "size": null, "color": "#F04452"}, {"label": "177", "x": 1.79035, "y": 70.6522, "size": null, "color": "#F04452"}, {"label": "178", "x": 1.12294, "y": 76.0095, "size": null, "color": "#F04452"}, {"label": "179", "x": 1.76375, "y": 85.7143, "size": null, "color": "#F04452"}, {"label": "180", "x": 1.78815, "y": 62.8571, "size": null, "color": "#8B5CF6"}, {"label": "181", "x": 1.13536, "y": 71.4286, "size": null, "color": "#F04452"}, {"label": "182", "x": 1.00393, "y": 60, "size": null, "color": "#8B5CF6"}, {"label": "183", "x": 1.79031, "y": 63.8796, "size": null, "color": "#8B5CF6"}, {"label": "184", "x": 1.9396, "y": 60.6557, "size": null, "color": "#8B5CF6"}, {"label": "185", "x": 1.6007, "y": 50, "size": null, "color": "#8B5CF6"}, {"label": "186", "x": 2.17143, "y": 0, "size": null, "color": "#3182F6"}, {"label": "187", "x": 1.93698, "y": 60.3015, "size": null, "color": "#8B5CF6"}, {"label": "188", "x": 2.70535, "y": 0, "size": null, "color": "#3182F6"}, {"label": "189", "x": 1.78241, "y": 59.375, "size": null, "color": "#8B5CF6"}, {"label": "190", "x": 1.91943, "y": 100, "size": null, "color": "#F04452"}, {"label": "191", "x": 2.1234, "y": 54.1667, "size": null, "color": "#8B5CF6"}, {"label": "192", "x": 1.78427, "y": 67.6692, "size": null, "color": "#8B5CF6"}, {"label": "193", "x": 1.11696, "y": 70, "size": null, "color": "#F04452"}, {"label": "194", "x": 2.81344, "y": 24.3346, "size": null, "color": "#3182F6"}, {"label": "195", "x": 1.09142, "y": 71.4286, "size": null, "color": "#F04452"}, {"label": "196", "x": 1.56812, "y": 56.6667, "size": null, "color": "#8B5CF6"}, {"label": "197", "x": 1.93775, "y": 58.952, "size": null, "color": "#8B5CF6"}, {"label": "198", "x": 1.93969, "y": 51.5152, "size": null, "color": "#8B5CF6"}, {"label": "199", "x": 1.03546, "y": 44.0678, "size": null, "color": "#3182F6"}, {"label": "200", "x": 1.10736, "y": 66.1111, "size": null, "color": "#8B5CF6"}, {"label": "201", "x": 1.55783, "y": 74.1784, "size": null, "color": "#F04452"}, {"label": "202", "x": 1.57054, "y": 75, "size": null, "color": "#F04452"}, {"label": "203", "x": 1.11772, "y": 55.4167, "size": null, "color": "#8B5CF6"}, {"label": "204", "x": 1.93623, "y": 58.7629, "size": null, "color": "#8B5CF6"}, {"label": "205", "x": 1.09018, "y": 56.3319, "size": null, "color": "#8B5CF6"}, {"label": "206", "x": 1.1052, "y": 70.7006, "size": null, "color": "#F04452"}, {"label": "207", "x": 2.46941, "y": 23.5294, "size": null, "color": "#3182F6"}, {"label": "208", "x": 1.94678, "y": 100, "size": null, "color": "#F04452"}, {"label": "209", "x": 1.13161, "y": 62.1429, "size": null, "color": "#8B5CF6"}, {"label": "210", "x": 2.13478, "y": 47.1471, "size": null, "color": "#3182F6"}, {"label": "211", "x": 2.52539, "y": 27.5, "size": null, "color": "#3182F6"}, {"label": "212", "x": 1.93439, "y": 44.4444, "size": null, "color": "#3182F6"}, {"label": "213", "x": 1.94022, "y": 57.4074, "size": null, "color": "#8B5CF6"}, {"label": "214", "x": 2.46591, "y": 36.7521, "size": null, "color": "#3182F6"}, {"label": "215", "x": 1.93737, "y": 64.9306, "size": null, "color": "#8B5CF6"}, {"label": "216", "x": 1.93106, "y": 66.6667, "size": null, "color": "#8B5CF6"}, {"label": "217", "x": 2.57295, "y": 0, "size": null, "color": "#3182F6"}, {"label": "218", "x": 2.54543, "y": 25.9259, "size": null, "color": "#3182F6"}, {"label": "219", "x": 2.46741, "y": 34.4828, "size": null, "color": "#3182F6"}, {"label": "220", "x": 1.78051, "y": 69.0265, "size": null, "color": "#F04452"}, {"label": "221", "x": 1.56658, "y": 75.8958, "size": null, "color": "#F04452"}, {"label": "222", "x": 1.78819, "y": 47.2222, "size": null, "color": "#3182F6"}, {"label": "223", "x": 2.14089, "y": 47.1572, "size": null, "color": "#3182F6"}, {"label": "224", "x": 2.44886, "y": 30.4348, "size": null, "color": "#3182F6"}, {"label": "225", "x": 1.77733, "y": 66.6667, "size": null, "color": "#8B5CF6"}, {"label": "226", "x": 1.9353, "y": 59.0909, "size": null, "color": "#8B5CF6"}, {"label": "227", "x": 1.78762, "y": 66.6667, "size": null, "color": "#8B5CF6"}, {"label": "228", "x": 2.31961, "y": 22.2222, "size": null, "color": "#3182F6"}, {"label": "229", "x": 2.29081, "y": 0, "size": null, "color": "#3182F6"}, {"label": "230", "x": 1.94275, "y": 150, "size": null, "color": "#F04452"}, {"label": "231", "x": 1.56657, "y": 69.1489, "size": null, "color": "#F04452"}, {"label": "232", "x": 1.792, "y": 71, "size": null, "color": "#F04452"}, {"label": "233", "x": 1.13162, "y": 80, "size": null, "color": "#F04452"}, {"label": "234", "x": 1.7934, "y": 56.2327, "size": null, "color": "#8B5CF6"}, {"label": "235", "x": 1.76609, "y": 71.4286, "size": null, "color": "#F04452"}, {"label": "236", "x": 1.12567, "y": 56.4417, "size": null, "color": "#8B5CF6"}, {"label": "237", "x": 1.88309, "y": 100, "size": null, "color": "#F04452"}, {"label": "238", "x": 1.56182, "y": 66.5914, "size": null, "color": "#8B5CF6"}, {"label": "239", "x": 1.11487, "y": 68.5185, "size": null, "color": "#F04452"}, {"label": "240", "x": 2.54935, "y": 28.5714, "size": null, "color": "#3182F6"}], "xLabel": "log10(신고당 AGI(천$))", "yLabel": "자동이체 환급 비율(%)", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byExpression", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "kind": "scatter", "sort": null, "realDim": "[행번호]", "dims": [{"name": "점", "label": "표본 점"}], "measures": [{"label": "log10(신고당 AGI(천$))", "real": "Log10(Avg([신고당 AGI(천$)]))", "preview": "Sum([신고당 AGI(천$)])", "fmt": "#,##0.0", "series": null}, {"label": "자동이체 환급 비율(%)", "real": "Avg([자동이체 환급 비율(%)])", "preview": "Sum([자동이체 환급 비율(%)])", "fmt": "#,##0.0", "series": null}], "header": ["점", "신고당 AGI(천$)", "자동이체 환급 비율(%)"], "rows": [["1", "1.78289", "58.3333"], ["2", "1.78497", "54.5455"], ["3", "2.13579", "44.7183"], ["4", "1.93763", "65.1316"], ["5", "1.941", "53.4483"], ["6", "1.55722", "76.2677"], ["7", "1.99607", "150"], ["8", "1.12381", "73.5772"], ["9", "2.13266", "58.3333"], ["10", "2.56259", "30.8917"], ["11", "2.5637", "28.4211"], ["12", "1.92273", "50"], ["13", "1.93719", "54.6012"], ["14", "2.16469", "28.5714"], ["15", "1.79324", "63.2479"], ["16", "2.16923", "52.6316"], ["17", "1.14465", "90.4762"], ["18", "2.15026", "33.3333"], ["19", "1.11761", "62.4691"], ["20", "1.05502", "50.7246"], ["21", "1.78973", "75"], ["22", "1.81856", "66.6667"], ["23", "1.79037", "65.5678"], ["24", "1.10021", "28.5714"], ["25", "1.56795", "64.6552"], ["26", "1.54634", "72.5806"], ["27", "2.48463", "0"], ["28", "1.79157", "70.8333"], ["29", "1.13951", "69.2661"], ["30", "1.56311", "70.4225"], ["31", "1.78926", "54.6"], ["32", "1.56249", "80"], ["33", "1.56551", "67.6829"], ["34", "1.58069", "70.8333"], ["35", "1.02119", "64.1975"], ["36", "1.79267", "81.25"], ["37", "2.10983", "47.9167"], ["38", "1.79092", "59.6026"], ["39", "1.113", "66.5354"], ["40", "1.11856", "63.3844"], ["41", "1.56663", "61.7582"], ["42", "1.84448", "100"], ["43", "2.67043", "0"], ["44", "1.0607", "75"], ["45", "1.56072", "80"], ["46", "2.1369", "57.1429"], ["47", "1.79054", "65.1961"], ["48", "1.93721", "68.0723"], ["49", "1.53959", "59.0909"], ["50", "2.42095", "30"], ["51", "1.56972", "75"], ["52", "1.78746", "63.2911"], ["53", "1.12621", "70.4756"], ["54", "2.6139", "22.2222"], ["55", "1.09765", "57.5758"], ["56", "1.78285", "65.625"], ["57", "1.52136", "75"], ["58", "1.1021", "66.7932"], ["59", "1.78838", "67.0213"], ["60", "1.55324", "71.4091"], ["61", "2.19368", "28.5714"], ["62", "1.93763", "61.1842"], ["63", "1.09594", "50"], ["64", "1.80841", "30"], ["65", "1.11872", "56.1728"], ["66", "1.93897", "66.6667"], ["67", "2.15417", "50"], ["68", "1.04318", "64.752"], ["69", "1.77607", "56.25"], ["70", "1.55485", "75.4527"], ["71", "1.61927", "66.6667"], ["72", "2.5921", "33.3333"], ["73", "2.12378", "43.75"], ["74", "1.93411", "52.9412"], ["75", "1.56341", "62.1951"], ["76", "1.11862", "65.0407"], ["77", "2.35526", "0"], ["78", "1.77366", "62.5"], ["79", "1.56703", "55.7447"], ["80", "1.57101", "44.0252"], ["81", "1.78543", "69.0265"], ["82", "1.79854", "61.5385"], ["83", "1.93669", "58.5366"], ["84", "1.57415", "67.2222"], ["85", "1.09702", "67.2167"], ["86", "1.79117", "56.5217"], ["87", "1.15184", "76.3006"], ["88", "2.32715", "0"], ["89", "1.77997", "57.1429"], ["90", "2.46964", "16.6667"], ["91", "1.11138", "64.4689"], ["92", "1.78797", "62.069"], ["93", "2.70172", "35.0318"], ["94", "1.07392", "62.5263"], ["95", "2.17026", "50"], ["96", "1.80101", "71.4286"], ["97", "2.48346", "33.3333"], ["98", "1.79667", "59.0361"], ["99", "1.77251", "62.5"], ["100", "1.94239", "74.0741"], ["101", "1.6896", "66.6667"], ["102", "2.49105", "40"], ["103", "1.55192", "76.0823"], ["104", "1.11521", "58.6207"], ["105", "1.56651", "64.0625"], ["106", "2.76575", "26.1745"], ["107", "2.82423", "0"], ["108", "1.78772", "64.433"], ["109", "1.7729", "65.5172"], ["110", "1.56003", "80"], ["111", "1.93798", "56.7568"], ["112", "1.12103", "65.5172"], ["113", "2.12341", "47.0588"], ["114", "1.78382", "61.1111"], ["115", "2.73845", "29.0323"], ["116", "2.47563", "27.6596"], ["117", "2.14722", "49.6278"], ["118", "1.55145", "52.6316"], ["119", "2.1516", "46.2891"], ["120", "1.78138", "63.961"], ["121", "2.11413", "52.3466"], ["122", "1.81023", "50"], ["123", "1.55398", "66.3043"], ["124", "1.78991", "64.2857"], ["125", "2.13577", "0"], ["126", "2.12613", "0"], ["127", "1.79284", "54.5455"], ["128", "1.11707", "67.3716"], ["129", "2.59184", "28.0967"], ["130", "1.78589", "63.0435"], ["131", "2.15416", "48.6339"], ["132", "1.08252", "68.5"], ["133", "2.12797", "48.3491"], ["134", "2.13818", "48.2558"], ["135", "2.0086", "0"], ["136", "2.13988", "53.1088"], ["137", "1.56423", "70.1031"], ["138", "1.79037", "61.5385"], ["139", "1.54742", "73.8806"], ["140", "1.93941", "66.6667"], ["141", "1.94007", "73.6842"], ["142", "1.56417", "67.7725"], ["143", "1.57452", "68.1275"], ["144", "1.11748", "64.395"], ["145", "1.549", "33.3333"], ["146", "1.8059", "58.3333"], ["147", "1.55253", "76.5101"], ["148", "1.95364", "100"], ["149", "1.56768", "66.6667"], ["150", "2.14171", "47.7368"], ["151", "1.79195", "65.6934"], ["152", "1.08151", "54.2373"], ["153", "2.00874", "0"], ["154", "1.14843", "64.4647"], ["155", "1.10334", "63.5294"], ["156", "1.78559", "68.8889"], ["157", "1.07846", "60"], ["158", "1.08206", "49.3939"], ["159", "1.12508", "63.4584"], ["160", "1.57319", "55.6701"], ["161", "1.79222", "65.2406"], ["162", "1.56272", "48.4375"], ["163", "2.25792", "50"], ["164", "2.71545", "0"], ["165", "1.94157", "60.1942"], ["166", "1.09233", "56.25"], ["167", "1.78787", "68.1159"], ["168", "1.94023", "57.1429"], ["169", "1.09785", "69.5652"], ["170", "1.91399", "66.6667"], ["171", "2.13168", "56"], ["172", "1.96223", "60"], ["173", "1.93294", "47.3684"], ["174", "1.93964", "64.7059"], ["175", "2.12292", "42.8571"], ["176", "1.55449", "100"], ["177", "1.79035", "70.6522"], ["178", "1.12294", "76.0095"], ["179", "1.76375", "85.7143"], ["180", "1.78815", "62.8571"], ["181", "1.13536", "71.4286"], ["182", "1.00393", "60"], ["183", "1.79031", "63.8796"], ["184", "1.9396", "60.6557"], ["185", "1.6007", "50"], ["186", "2.17143", "0"], ["187", "1.93698", "60.3015"], ["188", "2.70535", "0"], ["189", "1.78241", "59.375"], ["190", "1.91943", "100"], ["191", "2.1234", "54.1667"], ["192", "1.78427", "67.6692"], ["193", "1.11696", "70"], ["194", "2.81344", "24.3346"], ["195", "1.09142", "71.4286"], ["196", "1.56812", "56.6667"], ["197", "1.93775", "58.952"], ["198", "1.93969", "51.5152"], ["199", "1.03546", "44.0678"], ["200", "1.10736", "66.1111"], ["201", "1.55783", "74.1784"], ["202", "1.57054", "75"], ["203", "1.11772", "55.4167"], ["204", "1.93623", "58.7629"], ["205", "1.09018", "56.3319"], ["206", "1.1052", "70.7006"], ["207", "2.46941", "23.5294"], ["208", "1.94678", "100"], ["209", "1.13161", "62.1429"], ["210", "2.13478", "47.1471"], ["211", "2.52539", "27.5"], ["212", "1.93439", "44.4444"], ["213", "1.94022", "57.4074"], ["214", "2.46591", "36.7521"], ["215", "1.93737", "64.9306"], ["216", "1.93106", "66.6667"], ["217", "2.57295", "0"], ["218", "2.54543", "25.9259"], ["219", "2.46741", "34.4828"], ["220", "1.78051", "69.0265"], ["221", "1.56658", "75.8958"], ["222", "1.78819", "47.2222"], ["223", "2.14089", "47.1572"], ["224", "2.44886", "30.4348"], ["225", "1.77733", "66.6667"], ["226", "1.9353", "59.0909"], ["227", "1.78762", "66.6667"], ["228", "2.31961", "22.2222"], ["229", "2.29081", "0"], ["230", "1.94275", "150"], ["231", "1.56657", "69.1489"], ["232", "1.792", "71"], ["233", "1.13162", "80"], ["234", "1.7934", "56.2327"], ["235", "1.76609", "71.4286"], ["236", "1.12567", "56.4417"], ["237", "1.88309", "100"], ["238", "1.56182", "66.5914"], ["239", "1.11487", "68.5185"], ["240", "2.54935", "28.5714"]], "rjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "자동이체 환급 비율(%) ↔ 신고당 AGI(천$)", "subtitle": "ρ -0.61 · r -0.62", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[행번호]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Log10(Avg([신고당 AGI(천$)]))", "qLabel": "log10(신고당 AGI(천$))", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Avg([자동이체 환급 비율(%)]) >= 67.6829, RGB(240,68,82), If(Avg([자동이체 환급 비율(%)]) <= 49.3939, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Avg([자동이체 환급 비율(%)])", "qLabel": "자동이체 환급 비율(%)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}, "pjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "자동이체 환급 비율(%) ↔ 신고당 AGI(천$)", "subtitle": "ρ -0.61 · r -0.62", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[점]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([신고당 AGI(천$)])", "qLabel": "log10(신고당 AGI(천$))", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Sum([자동이체 환급 비율(%)]) >= 67.6829, RGB(240,68,82), If(Sum([자동이체 환급 비율(%)]) <= 49.3939, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Sum([자동이체 환급 비율(%)])", "qLabel": "자동이체 환급 비율(%)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}}, "irs-3": {"model": {"type": "barchart", "title": "조정총소득 구간(Size of adjusted gross income)별 평균 신고당 인원", "subtitle": "η² 0.59 · n 4,642", "message": null, "dataSource": "irs_미리보기3 · 6행", "notes": [], "categories": ["20만 달러 이상($200 000 or more)", "10만~20만 달러($100 000 under $200 000)", "7.5만~10만 달러($75 000 under $100 000)", "5만~7.5만 달러($50 000 under $75 000)", "2.5만~5만 달러($25 000 under $50 000)", "2.5만 달러 미만($1 under $25 000)"], "series": [{"name": "평균 신고당 인원", "values": [2.6286902654867257, 2.551080368906456, 2.346916461916462, 2.1009386281588447, 1.8465238678090574, 1.378481308411215], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "조정총소득 구간(Size of adjusted gross income)", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "Size of adjusted gross income", "label": "조정총소득 구간(Size of adjusted gross income)"}], "measures": [{"label": "평균 신고당 인원", "real": "Avg([신고당 인원])", "preview": "Sum([신고당 인원 합계]) / Sum([건수])", "fmt": "#,##0.0", "series": null}], "header": ["Size of adjusted gross income", "신고당 인원 합계", "건수"], "rows": [["20만 달러 이상($200 000 or more)", "1485.21", "565"], ["10만~20만 달러($100 000 under $200 000)", "1936.27", "759"], ["7.5만~10만 달러($75 000 under $100 000)", "1910.39", "814"], ["5만~7.5만 달러($50 000 under $75 000)", "1745.88", "831"], ["2.5만~5만 달러($25 000 under $50 000)", "1508.61", "817"], ["2.5만 달러 미만($1 under $25 000)", "1179.98", "856"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "조정총소득 구간(Size of adjusted gross income)별 평균 신고당 인원", "subtitle": "η² 0.59 · n 4,642", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[Size of adjusted gross income]"], "qFieldLabels": ["조정총소득 구간(Size of adjusted gross income)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([신고당 인원])", "qLabel": "평균 신고당 인원", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "조정총소득 구간(Size of adjusted gross income)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "조정총소득 구간(Size of adjusted gross income)별 평균 신고당 인원", "subtitle": "η² 0.59 · n 4,642", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[Size of adjusted gross income]"], "qFieldLabels": ["조정총소득 구간(Size of adjusted gross income)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([신고당 인원 합계]) / Sum([건수])", "qLabel": "평균 신고당 인원", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "조정총소득 구간(Size of adjusted gross income)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}}, "id_tax-1": {"model": {"type": "barchart", "title": "지역 등급(tier_wilayah)별 평균 납세자 수(jumlah_wajib_pajak)", "subtitle": "η² 0.69 · n 6,000", "message": null, "dataSource": "id_tax_미리보기1 · 3행", "notes": [], "categories": ["1등급 대도시(Tier 1 - Metropolitan)", "2등급 큰 시·군(Tier 2 - Kota/Kabupaten Besar)", "3등급 군(Tier 3 - Kabupaten)"], "series": [{"name": "평균 납세자 수(jumlah_wajib_pajak)", "values": [2852.1758241758243, 803.9868995633187, 265.08479262672813], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "지역 등급(tier_wilayah)", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "tier_wilayah", "label": "지역 등급(tier_wilayah)"}], "measures": [{"label": "평균 납세자 수(jumlah_wajib_pajak)", "real": "Avg([jumlah_wajib_pajak])", "preview": "Sum([jumlah_wajib_pajak 합계]) / Sum([건수])", "fmt": "#,##0", "series": null}], "header": ["tier_wilayah", "jumlah_wajib_pajak 합계", "건수"], "rows": [["1등급 대도시(Tier 1 - Metropolitan)", "1.29774e+06", "455"], ["2등급 큰 시·군(Tier 2 - Kota/Kabupaten Besar)", "1.84113e+06", "2290"], ["3등급 군(Tier 3 - Kabupaten)", "862851", "3255"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "지역 등급(tier_wilayah)별 평균 납세자 수(jumlah_wajib_pajak)", "subtitle": "η² 0.69 · n 6,000", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[tier_wilayah]"], "qFieldLabels": ["지역 등급(tier_wilayah)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([jumlah_wajib_pajak])", "qLabel": "평균 납세자 수(jumlah_wajib_pajak)", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "지역 등급(tier_wilayah)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "지역 등급(tier_wilayah)별 평균 납세자 수(jumlah_wajib_pajak)", "subtitle": "η² 0.69 · n 6,000", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[tier_wilayah]"], "qFieldLabels": ["지역 등급(tier_wilayah)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([jumlah_wajib_pajak 합계]) / Sum([건수])", "qLabel": "평균 납세자 수(jumlah_wajib_pajak)", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "지역 등급(tier_wilayah)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}}}</script></main></div>
+<script src="assets/text.js"></script><script src="assets/chart.js"></script><script src="assets/page.js"></script><script src="assets/opt.js"></script>
+</body></html>

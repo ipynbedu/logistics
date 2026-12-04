@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반도체 · 클릭센스 상관관계</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/opt.css"></head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span class="mark">Q</span><span>클릭센스 상관관계 시각화 · 옵션 편집판</span></a>
+<nav class="tabs"><a href="index.html" class="">요약</a><a href="supply.html" class="">공급 물류</a><a href="warehouse.html" class="">창고 물류</a><a href="water.html" class="">하천·수위</a><a href="cert.html" class="">증명서·문서 검증</a><a href="semi.html" class="on">반도체</a><a href="tax.html" class="">세금 징수</a><a href="catalog.html" class="dict ">📚 데이터 사전</a><a href="../클릭센스_머신러닝_보고서_20261205/index.html" class="dict">🤖 머신러닝 보고서</a></nav>
+<button class="theme" type="button" title="밝게/어둡게">◐</button></header>
+<div class="layout with-nav"><aside class="side"><p class="side-title">데이터셋</p><a href="#d-wm811k"><span>WM-811K 웨이퍼 맵 특징</span><i>1</i></a><a href="#d-oes"><span>플라즈마 식각 OES 발광 분광 (249회 공정)</span><i>2</i></a><a href="#d-semi_defect"><span>반도체 결함 준위 (DFT 계산)</span><i>2</i></a></aside><main><div class="hero small"><p class="eyebrow">반도체</p><h1>반도체</h1><p>데이터셋 3개 · 차트 5개. 차트 아래의 접힌 칸에 클릭센스 표현식·시각화 JSON·미리보기 재현 스크립트가 있어요.</p></div><section class="dataset" id="d-wm811k">
+  <div class="ds-head">
+    <h2>WM-811K 웨이퍼 맵 특징</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>5,919</span><span class="chip"><b>열</b>87</span><span class="chip"><b>차트</b>1</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>WM-811K 웨이퍼 맵 특징(wm811k_wafer_features) · 원본 5,919행 · 필드 80개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>중심 대비 가장자리 불량(rad_center_to_edge)</td><td><span class="fk fk-n">숫자</span></td><td class="num">4,807</td><td class="num">0%</td><td><span class="sv">0.63385</span><span class="sv">1.372658</span><span class="sv">0.611858</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>불량 반경 표준편차(rad_std_r)</td><td><span class="fk fk-n">숫자</span></td><td class="num">5,785</td><td class="num">0%</td><td><span class="sv">0.242238</span><span class="sv">0.280213</span><span class="sv">0.264515</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>각도 최대 불량(ang_max)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,458</td><td class="num">0%</td><td><span class="sv">0.086022</span><span class="sv">0.4</span><span class="sv">0.310345</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>중간 반경 불량(rad_middle)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,903</td><td class="num">0%</td><td><span class="sv">0.038835</span><span class="sv">0.153846</span><span class="sv">0.108974</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>불량 평균 반경(rad_mean_r)</td><td><span class="fk fk-n">숫자</span></td><td class="num">5,836</td><td class="num">0%</td><td><span class="sv">0.742451</span><span class="sv">0.687713</span><span class="sv">0.781483</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>불량 최다 반경 구간(rad_argmax)</td><td><span class="fk fk-n">숫자</span></td><td class="num">5</td><td class="num">0%</td><td><span class="sv">4.0</span><span class="sv">0.0</span><span class="sv">1.0</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>반경 방향 불량 기울기(rad_gradient)</td><td><span class="fk fk-n">숫자</span></td><td class="num">5,706</td><td class="num">0%</td><td><span class="sv">0.010914</span><span class="sv">-0.019473</span><span class="sv">0.036142</span></td></tr><tr><td class="fn">웨이퍼 번호(wafer_index)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">5,919</td><td class="num">0%</td><td><span class="sv">WM000000</span><span class="sv">WM002048</span><span class="sv">WM004096</span></td></tr><tr><td class="fn">맵 높이(map_h)</td><td><span class="fk fk-n">숫자</span></td><td class="num">61</td><td class="num">0%</td><td><span class="sv">45.0</span><span class="sv">26.0</span><span class="sv">29.0</span></td></tr><tr><td class="fn">맵 너비(map_w)</td><td><span class="fk fk-n">숫자</span></td><td class="num">64</td><td class="num">0%</td><td><span class="sv">48.0</span><span class="sv">26.0</span><span class="sv">30.0</span></td></tr><tr><td class="fn">유효 다이 수(n_valid)</td><td><span class="fk fk-n">숫자</span></td><td class="num">208</td><td class="num">0%</td><td><span class="sv">1683.0</span><span class="sv">533.0</span><span class="sv">674.0</span></td></tr><tr><td class="fn">불량 다이 수(n_fail)</td><td><span class="fk fk-n">숫자</span></td><td class="num">621</td><td class="num">0%</td><td><span class="sv">88.0</span><span class="sv">127.0</span><span class="sv">113.0</span></td></tr><tr><td class="fn">불량률(defect_rate)</td><td><span class="fk fk-n">숫자</span></td><td class="num">3,233</td><td class="num">0%</td><td><span class="sv">0.052288</span><span class="sv">0.238274</span><span class="sv">0.165103</span></td></tr><tr><td class="fn">전체 수율(overall_yield)</td><td><span class="fk fk-n">숫자</span></td><td class="num">3,233</td><td class="num">0%</td><td><span class="sv">0.947712</span><span class="sv">0.761726</span><span class="sv">0.834897</span></td></tr></tbody></table></div><p class="fmore">원본 필드 80개 중 주요 14개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>반도체/wm811k_wafer_features.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-wm811k-3" data-chart="wm811k-3">
+  <header><span class="kind kind-bar">막대</span><h3>불량 유형(failure_type)별 평균 불량 평균 반경(rad_mean_r)</h3></header>
+  <p class="meaning"><span>💡</span>가장자리 고리형 불량은 중심에서 가장 멀고 도넛형은 중간에 있어요 — 불량 위치만 봐도 원인 공정을 좁힐 수 있어요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.59</span><span class="chip"><b>건수</b>5,919</span><span class="chip"><b>범주 수</b>9</span></div>
+  <ul class="insight"><li>불량 유형(failure_type)에 따라 평균 불량 평균 반경(rad_mean_r)이(가) 뚜렷하게 달라요 (η² = 0.59: 불량 평균 반경(rad_mean_r) 차이의 59%를 불량 유형(failure_type)로 설명).</li><li>가장 높은 &#x27;가장자리 고리형(Edge Ring)&#x27;는 0.87, 가장 낮은 &#x27;도넛형(Donut)&#x27;는 0.582로 1.5배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="wm811k-3" data-height="300" style="min-height:300px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 불량 유형(failure_type)
+[failure_type]
+// 측정값 1: 평균 불량 평균 반경(rad_mean_r)  (원본 행 데이터 기준)
+Avg([rad_mean_r])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 불량 평균 반경(rad_mean_r)
+Sum([rad_mean_r 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;불량 유형(failure_type)별 평균 불량 평균 반경(rad_mean_r)&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.59 · n 5,919&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[failure_type]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;불량 유형(failure_type)&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([rad_mean_r])&quot;,
+          &quot;qLabel&quot;: &quot;평균 불량 평균 반경(rad_mean_r)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;0.000&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;불량 유형(failure_type)&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;horizontal&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[wm811k_미리보기3]:
+LOAD * INLINE [
+failure_type, rad_mean_r 합계, 건수
+가장자리 고리형(Edge Ring), 521.759, 600
+가장자리 국소형(Edge-Loc), 470.846, 600
+패턴 없음(no_pattern), 2242.66, 3000
+긁힘형(Scratch), 197.65, 266
+국소형(Loc), 423.471, 600
+거의 전면형(Near Full), 17.5137, 26
+무작위형(Random), 78.6536, 117
+중심형(Center), 381.293, 600
+도넛형(Donut), 64.058, 110
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 반도체/wm811k_wafer_features.csv
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[wm811k]:
+LOAD
+    [rad_center_to_edge],
+    [rad_std_r],
+    [ang_max],
+    [rad_middle],
+    [failure_type],
+    [rad_mean_r],
+    [rad_argmax],
+    [rad_gradient],
+    RowNo() AS [행번호]
+FROM [lib://공개데이터/반도체/wm811k_wafer_features.csv]
+(txt, codepage is 65001, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-oes">
+  <div class="ds-head">
+    <h2>플라즈마 식각 OES 발광 분광 (249회 공정)</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>249</span><span class="chip"><b>열</b>7</span><span class="chip"><b>차트</b>2</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>플라즈마 식각 OES 발광 분광 (249회 공정)(OES정리) · 원본 907행 · 필드 80개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn">측정 시각(Parameter)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">907</td><td class="num">0%</td><td><span class="sv">2021-03-09 14:45:35.140</span><span class="sv">2021-03-09 14:45:35.156</span><span class="sv">2021-03-09 14:45:35.172</span></td></tr><tr><td class="fn">공정 경과(초)(RunTime(sec))</td><td><span class="fk fk-n">숫자</span></td><td class="num">907</td><td class="num">0%</td><td><span class="sv">0.05</span><span class="sv">0.06</span><span class="sv">0.08</span></td></tr><tr><td class="fn">188.85</td><td><span class="fk fk-n">숫자</span></td><td class="num">80</td><td class="num">0%</td><td><span class="sv">1107.07336425781</span><span class="sv">1041.53845214844</span><span class="sv">1071.96533203125</span></td></tr><tr><td class="fn">189.24</td><td><span class="fk fk-n">숫자</span></td><td class="num">80</td><td class="num">0%</td><td><span class="sv">1107.07336425781</span><span class="sv">1041.53845214844</span><span class="sv">1071.96533203125</span></td></tr><tr><td class="fn">189.63</td><td><span class="fk fk-n">숫자</span></td><td class="num">80</td><td class="num">0%</td><td><span class="sv">1107.07336425781</span><span class="sv">1041.53845214844</span><span class="sv">1071.96533203125</span></td></tr><tr><td class="fn">190.02</td><td><span class="fk fk-n">숫자</span></td><td class="num">77</td><td class="num">0%</td><td><span class="sv">1043.87890625</span><span class="sv">1069.62487792969</span><span class="sv">1001.74926757813</span></td></tr><tr><td class="fn">190.41</td><td><span class="fk fk-n">숫자</span></td><td class="num">75</td><td class="num">0%</td><td><span class="sv">1036.85729980469</span><span class="sv">1086.00854492188</span><span class="sv">1046.21948242188</span></td></tr><tr><td class="fn">190.79</td><td><span class="fk fk-n">숫자</span></td><td class="num">79</td><td class="num">0%</td><td><span class="sv">1039.19787597656</span><span class="sv">1018.13305664063</span><span class="sv">1090.68969726563</span></td></tr><tr><td class="fn">191.18</td><td><span class="fk fk-n">숫자</span></td><td class="num">80</td><td class="num">0%</td><td><span class="sv">1001.74926757813</span><span class="sv">1032.17626953125</span><span class="sv">1018.13305664063</span></td></tr><tr><td class="fn">191.57</td><td><span class="fk fk-n">숫자</span></td><td class="num">77</td><td class="num">0%</td><td><span class="sv">1025.15466308594</span><span class="sv">1034.51684570313</span><span class="sv">1086.00854492188</span></td></tr><tr><td class="fn">191.96</td><td><span class="fk fk-n">숫자</span></td><td class="num">81</td><td class="num">0%</td><td><span class="sv">1053.24108886719</span><span class="sv">1078.98693847656</span><span class="sv">1039.19787597656</span></td></tr><tr><td class="fn">192.35</td><td><span class="fk fk-n">숫자</span></td><td class="num">78</td><td class="num">0%</td><td><span class="sv">1043.87890625</span><span class="sv">1074.30590820313</span><span class="sv">1100.0517578125</span></td></tr><tr><td class="fn">192.74</td><td><span class="fk fk-n">숫자</span></td><td class="num">80</td><td class="num">0%</td><td><span class="sv">1100.0517578125</span><span class="sv">1025.15466308594</span><span class="sv">1046.21948242188</span></td></tr><tr><td class="fn">193.13</td><td><span class="fk fk-n">숫자</span></td><td class="num">81</td><td class="num">0%</td><td><span class="sv">1111.75451660156</span><span class="sv">1074.30590820313</span><span class="sv">1020.47357177734</span></td></tr></tbody></table></div><p class="fmore">원본 필드 80개 중 주요 14개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>반도체/차세대 반도체 플라즈마 식각 공정 예측 및 박막 두께 예측/OES정리.zip</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-oes-3" data-chart="oes-3">
+  <header><span class="kind kind-line">선</span><h3>1회차 공정 중 F·O 발광 세기 변화</h3></header>
+  <p class="meaning"><span>💡</span>공정 중 발광 세기가 바뀌는 순간이 식각 종료점이에요 — 이 신호로 막을 과식각하지 않고 정확히 멈출 수 있어요.</p>
+  <div class="chips"><span class="chip"><b>측정</b>907</span><span class="chip"><b>선형상관 r</b>0.97</span></div>
+  <ul class="insight"><li>첫 번째 공정(1.csv)의 시간에 따른 F(704nm)·O(777nm) 발광 세기예요. 두 선의 상관 r = 0.97.</li><li>식각 종료점(end point)에서는 반응 부산물 발광이 바뀌어 두 선의 기울기가 달라져요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="oes-3" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 공정 시간(초)
+[공정 시간(초)]
+// 측정값 1: 불소 704nm(F 704nm)  (원본 행 데이터 기준)
+Avg([F 704nm])
+// 측정값 2: 산소 777nm(O 777nm)  (원본 행 데이터 기준)
+Avg([O 777nm])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 불소 704nm(F 704nm)
+Sum([F 704nm])
+// 산소 777nm(O 777nm)
+Sum([O 777nm])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;linechart&quot;
+  },
+  &quot;visualization&quot;: &quot;linechart&quot;,
+  &quot;title&quot;: &quot;1회차 공정 중 F·O 발광 세기 변화&quot;,
+  &quot;subtitle&quot;: &quot;측정 907 · r 0.97&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[공정 시간(초)]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;공정 시간(초)&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByNumeric&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([F 704nm])&quot;,
+          &quot;qLabel&quot;: &quot;불소 704nm(F 704nm)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([O 777nm])&quot;,
+          &quot;qLabel&quot;: &quot;산소 777nm(O 777nm)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 3,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: true
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: true
+  },
+  &quot;dataPoint&quot;: {
+    &quot;show&quot;: false,
+    &quot;showLabels&quot;: false
+  }
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[oes_미리보기3]:
+LOAD * INLINE [
+공정 시간(초), F 704nm, O 777nm
+0.0933333, 1406.27, 1385.99
+0.215, 1426.56, 1380.92
+0.333333, 1392.23, 1403.54
+0.453333, 1364.53, 1364.92
+0.575, 1393.01, 1385.21
+0.695, 1378.97, 1413.29
+0.813333, 1402.37, 1406.27
+0.933333, 1409.39, 1382.09
+1.055, 1379.75, 1395.35
+1.17333, 1372.72, 1383.65
+1.295, 1418.75, 1354.78
+1.415, 1406.66, 1394.18
+1.53333, 1386.38, 1400.03
+1.65333, 1383.65, 1374.28
+1.775, 1392.23, 1405.88
+1.89333, 1414.85, 1362.97
+2.01333, 1377.41, 1388.33
+2.135, 1388.33, 1402.37
+2.255, 1374.28, 1395.35
+2.37333, 1386.38, 1389.89
+2.49333, 1381.7, 1401.59
+2.615, 1397.69, 1411.34
+2.73333, 1405.1, 1387.16
+2.855, 1389.11, 1398.47
+2.975, 1393.79, 1411.73
+3.09333, 1384.43, 1374.28
+3.21333, 1382.87, 1421.1
+3.335, 1389.11, 1392.62
+3.45333, 1398.47, 1392.62
+3.57333, 1352.05, 1391.84
+3.695, 1376.63, 1372.72
+3.815, 1379.75, 1394.18
+3.93333, 1398.86, 1423.05
+4.05333, 1384.04, 1378.97
+4.175, 1377.02, 1401.59
+4.29333, 1395.74, 1419.92
+4.415, 1378.97, 1372.72
+4.535, 1393.01, 1363.36
+4.65333, 1389.11, 1401.98
+4.77333, 1408.22, 1399.25
+4.895, 1387.55, 1396.13
+5.01333, 1421.1, 1381.31
+5.13333, 1415.24, 1400.81
+5.255, 1398.08, 1370.77
+5.375, 1366.09, 1400.03
+5.49333, 1405.49, 1404.71
+5.61333, 1549.43, 3070
+5.74167, 1726.54, 3780.36
+5.85333, 1724.97, 3801.03
+5.975, 1755.01, 3883.34
+6.095, 1816.65, 4022.99
+6.21333, 1859.95, 4268.36
+6.33333, 1932.89, 4628.8
+6.455, 2006.62, 4941.65
+6.57333, 2079.57, 5262.69
+6.69333, 2168.12, 5707.01
+6.815, 2268.37, 6092.41
+6.935, 2387.74, 6497.33
+7.05333, 2507.49, 7048.91
+7.17333, 2601.51, 7613.37
+7.295, 2807.08, 8393.16
+7.41333, 3035.67, 9210.01
+7.535, 3294.3, 9977.31
+7.655, 3467.89, 10615.9
+7.77333, 3719.89, 11112.9
+7.89333, 3868.13, 11598.5
+8.015, 3943.02, 11957.8
+8.13333, 4081.5, 12235.2
+8.25333, 4186.44, 12264.4
+8.375, 4238.71, 12363.9
+8.495, 4332.33, 12463.4
+8.61333, 4378.36, 12514.1
+8.73333, 4438.44, 12652.5
+8.855, 4412.69, 12713
+8.97333, 4531.67, 12809.8
+9.095, 4535.96, 12779.3
+9.215, 4563.65, 12810.1
+9.33333, 4575.75, 12771.1
+9.45333, 4594.08, 12728.6
+9.575, 4636.6, 12672.1
+9.695, 4632.31, 12704.4
+9.81333, 4648.3, 12756.7
+9.935, 4665.08, 12770.7
+10.055, 4691.99, 12746.2
+10.1733, 4722.81, 12761.4
+10.2933, 4758.31, 12681.4
+10.415, 4808.24, 12647.9
+10.5333, 4796.15, 12708.3
+10.655, 4837.5, 12646.3
+10.775, 4864.41, 12773.1
+10.8933, 4953.35, 12807.4
+11.0133, 5023.57, 12911.6
+11.135, 5134.75, 12969.7
+11.2533, 5173.75, 13184.6
+11.3733, 5279.08, 13355.9
+11.495, 5364.51, 13564.6
+11.615, 5491.68, 13808.4
+11.7333, 5618.85, 13987.4
+11.8533, 5747.58, 14115
+11.975, 5837.69, 14280
+12.0933, 5899.32, 14443.4
+12.215, 5990.99, 14449.7
+12.335, 6122.06, 14516.8
+12.4533, 6171.21, 14652.9
+12.5733, 6143.91, 14619.8
+12.695, 6235.97, 14926.8
+12.8133, 6335.05, 14805.4
+12.9333, 6396.29, 14919.7
+13.055, 6372.11, 14960.7
+13.175, 6464.95, 14928.7
+13.2917, 6516.44, 14922.9
+13.4133, 6531.66, 15016.5
+13.535, 6439.59, 15062.5
+13.6533, 6396.29, 14910.8
+13.775, 6532.44, 14928.3
+13.895, 6417.36, 14901.8
+14.0117, 6383.03, 14835.5
+14.1333, 6357.29, 14858.9
+14.255, 6340.51, 14579.2
+14.3733, 6310.86, 14636.2
+14.4933, 6283.56, 14699
+14.615, 6289.02, 14542.9
+14.735, 6232.46, 14587.8
+14.8517, 6331.93, 14503.1
+14.9733, 6264.83, 14445
+15.095, 6309.69, 14406.8
+15.2133, 6296.82, 14447
+15.335, 6361.58, 14553.8
+15.455, 6399.8, 14496.1
+15.5717, 6330.76, 14424.3
+15.7, 6368.6, 14383.4
+15.8167, 6351.82, 14424.3
+15.9333, 6322.57, 14279.6
+16.0533, 6406.05, 14377.5
+16.175, 6384.98, 14510.2
+16.295, 6356.5, 14404.8
+16.4117, 6503.57, 14445.8
+16.5333, 6583.15, 14598.3
+16.655, 6573.78, 14585.4
+16.7733, 6617.08, 14766.4
+16.895, 6644.78, 14882.7
+17.015, 6704.85, 14944.7
+17.1317, 6739.96, 15066
+17.2533, 6880.78, 14917
+17.375, 6823.83, 15075
+17.4933, 6827.73, 15093.3
+17.615, 6903.02, 15143.3
+17.735, 6889.37, 15122.6
+17.855, 6957.24, 15223.6
+17.9717, 6907.31, 15142.9
+18.0933, 6945.93, 15266.9
+18.16, 7040.33, 15323.5
+];</code></pre></details>
+  </div>
+</article><article class="card" id="c-oes-2" data-chart="oes-2">
+  <header><span class="kind kind-scatter">산점도</span><h3>규소 288nm(Si 288nm) ↔ 산소 777nm(O 777nm)</h3></header>
+  <p class="meaning"><span>💡</span>규소와 산소 발광이 함께 움직여요 — 산화막이 식각될수록 두 신호가 같이 변해 식각 진행을 실시간으로 볼 수 있어요.</p>
+  <div class="chips"><span class="chip"><b>순위상관 ρ</b>0.89</span><span class="chip"><b>선형상관 r</b>0.56</span><span class="chip"><b>건수</b>249</span></div>
+  <ul class="insight"><li>규소 288nm(Si 288nm)와(과) 산소 777nm(O 777nm)는 매우 강한 양(+)의 관계예요 (스피어만 ρ = 0.89, 피어슨 r = 0.56, n = 249).</li><li>산소 777nm(O 777nm) 상위 25% 구간의 평균 규소 288nm(Si 288nm)는 1,846, 하위 25% 구간은 1,351예요.</li><li>값이 한쪽으로 크게 치우쳐 있어 산소 777nm(O 777nm)은(는) 로그(log10) 축으로 그렸어요.</li><li>점은 무작위 240개 표본이에요 (상관계수는 전체 249건으로 계산).</li><li>점 색: 빨강 = 세로축 값 상위 25%, 파랑 = 하위 25%, 보라 = 가운데.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="oes-2" data-height="360" style="min-height:360px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 표본 점
+[행번호]
+// 측정값 1: log10(산소 777nm(O 777nm))  (원본 행 데이터 기준)
+Log10(Avg([O 777nm]))
+// 측정값 2: 규소 288nm(Si 288nm)  (원본 행 데이터 기준)
+Avg([Si 288nm])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// log10(산소 777nm(O 777nm))
+Sum([O 777nm])
+// 규소 288nm(Si 288nm)
+Sum([Si 288nm])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;scatterplot&quot;
+  },
+  &quot;visualization&quot;: &quot;scatterplot&quot;,
+  &quot;title&quot;: &quot;규소 288nm(Si 288nm) ↔ 산소 777nm(O 777nm)&quot;,
+  &quot;subtitle&quot;: &quot;ρ 0.89 · r 0.56&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[행번호]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;표본 점&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Log10(Avg([O 777nm]))&quot;,
+          &quot;qLabel&quot;: &quot;log10(산소 777nm(O 777nm))&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qAttributeExpressions&quot;: [
+          {
+            &quot;qExpression&quot;: &quot;If(Avg([Si 288nm]) &gt;= 1754, RGB(240,68,82), If(Avg([Si 288nm]) &lt;= 1406.3, RGB(49,130,246), RGB(139,92,246)))&quot;,
+            &quot;id&quot;: &quot;colorByExpression&quot;,
+            &quot;label&quot;: &quot;값 구간 색&quot;
+          }
+        ]
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([Si 288nm])&quot;,
+          &quot;qLabel&quot;: &quot;규소 288nm(Si 288nm)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 3,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byExpression&quot;,
+    &quot;expressionIsColor&quot;: true,
+    &quot;useBaseColors&quot;: &quot;off&quot;
+  }
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[oes_미리보기2]:
+LOAD * INLINE [
+점, O 777nm, Si 288nm
+1, 3.20069, 1522.6
+2, 3.5631, 2139.8
+3, 3.31175, 1772.5
+4, 3.34333, 1678.9
+5, 3.24993, 1650.9
+6, 3.19659, 1320.2
+7, 3.23444, 1354.1
+8, 3.15863, 1385.3
+9, 3.37471, 1994.6
+10, 3.26152, 1703.4
+11, 3.21, 1350.6
+12, 3.1602, 1305.9
+13, 3.17722, 1343.5
+14, 3.20661, 1502.8
+15, 3.4264, 1908.8
+16, 3.14095, 1308.7
+17, 3.22006, 1341.4
+18, 3.32412, 2010
+19, 3.20572, 1408.5
+20, 3.39477, 1742.2
+21, 3.23591, 1522.8
+22, 3.30645, 1960.8
+23, 3.24376, 1610.4
+24, 3.41275, 1889.4
+25, 3.19943, 1332.7
+26, 3.50491, 1875
+27, 3.38934, 1667.3
+28, 3.35712, 1976.6
+29, 3.51176, 1818.7
+30, 3.23611, 1616.6
+31, 3.16634, 1352.3
+32, 3.58487, 1724.1
+33, 3.21627, 1514.6
+34, 3.19058, 1447.4
+35, 3.58081, 1870.9
+36, 3.23363, 1641.4
+37, 3.33774, 1977.1
+38, 3.20282, 1343.9
+39, 3.15951, 1320.7
+40, 3.19857, 1540.8
+41, 3.6737, 1854.2
+42, 3.29942, 1781.5
+43, 3.25484, 1671.2
+44, 3.18139, 1398
+45, 3.20917, 1404.3
+46, 3.30636, 1989.6
+47, 3.1951, 1330.6
+48, 3.54711, 1879.8
+49, 3.19338, 1343.8
+50, 3.57006, 2090.8
+51, 3.22324, 1496.5
+52, 3.24534, 1616
+53, 3.16017, 1320
+54, 3.22727, 1639.4
+55, 3.21706, 1532
+56, 3.54786, 2040.1
+57, 3.15317, 1301.7
+58, 3.2479, 1631
+59, 3.16191, 1345.6
+60, 3.25375, 1662.3
+61, 3.21008, 1489.6
+62, 3.232, 1612.1
+63, 3.75646, 1936.2
+64, 3.51052, 1704.7
+65, 3.21487, 1547.9
+66, 3.25907, 1745.8
+67, 3.19866, 1503
+68, 3.26342, 1673.2
+69, 3.1896, 1320.6
+70, 3.23616, 1487.8
+71, 3.52447, 1786.5
+72, 3.13082, 1299.1
+73, 3.24719, 1609.3
+74, 3.45735, 1751.8
+75, 3.23325, 1495
+76, 3.5828, 1729
+77, 3.56006, 1837.6
+78, 3.22606, 1541.5
+79, 3.58519, 1810.3
+80, 3.38135, 1643.7
+81, 3.39494, 2092.4
+82, 3.44454, 1733.6
+83, 3.16483, 1394
+84, 3.23965, 1648.7
+85, 3.13085, 1312.4
+86, 3.48694, 2000.4
+87, 3.17056, 1338.2
+88, 3.23626, 1568
+89, 3.15269, 1314.7
+90, 3.24895, 1672.8
+91, 3.48664, 1789.9
+92, 3.34301, 1965.5
+93, 3.5039, 1693.7
+94, 3.34363, 1724.1
+95, 3.57476, 1991.8
+96, 3.19457, 1478.7
+97, 3.38791, 1919.2
+98, 3.27047, 1589.2
+99, 3.18187, 1346.6
+100, 3.30149, 1745.6
+101, 3.39317, 1804.9
+102, 3.36508, 1607.1
+103, 3.22425, 1505.7
+104, 3.18758, 1348.7
+105, 3.43074, 1746.3
+106, 3.60244, 2011.5
+107, 3.26036, 1642.9
+108, 3.21139, 1519.7
+109, 3.39349, 1721.3
+110, 3.24917, 1682.4
+111, 3.59159, 1855.6
+112, 3.23302, 1508.2
+113, 3.16161, 1329.4
+114, 3.21961, 1503.2
+115, 3.22961, 1521.4
+116, 3.96283, 1503.3
+117, 3.63852, 1716.9
+118, 3.6917, 1817.6
+119, 3.47238, 1844.9
+120, 3.28881, 1744
+121, 3.22909, 1558.4
+122, 3.16444, 1305.7
+123, 3.19117, 1335.5
+124, 3.3751, 1642.1
+125, 3.26288, 1609.2
+126, 3.29979, 1600.8
+127, 3.17316, 1362.6
+128, 3.31954, 1754
+129, 3.48004, 1696.7
+130, 3.47731, 1711.5
+131, 3.17432, 1366
+132, 3.21977, 1504
+133, 3.33076, 1964.7
+134, 3.23284, 1523.7
+135, 3.39747, 1779.5
+136, 3.23992, 1633.8
+137, 3.89731, 1642.1
+138, 3.22812, 1592.1
+139, 3.423, 1733.7
+140, 3.27674, 1828.1
+141, 3.16708, 1327.9
+142, 3.21179, 1526.2
+143, 3.3983, 1687.7
+144, 3.21785, 1517.4
+145, 3.2193, 1547.2
+146, 3.13564, 1300.1
+147, 3.22214, 1520.4
+148, 3.57616, 1898.5
+149, 3.15833, 1298.4
+150, 3.43228, 1797.8
+151, 3.48413, 1893.9
+152, 3.15818, 1316.1
+153, 3.49191, 1948.7
+154, 3.23882, 1579.3
+155, 3.24888, 1629
+156, 3.33756, 1888.3
+157, 3.26231, 1622.7
+158, 3.27635, 1771.4
+159, 3.49758, 1675.5
+160, 3.40783, 1955.5
+161, 3.14937, 1322.3
+162, 3.42768, 1808.6
+163, 3.27096, 1584.4
+164, 3.1986, 1337.8
+165, 3.17508, 1406.3
+166, 3.5193, 1921.8
+167, 3.27231, 1718.8
+168, 3.19285, 1338.6
+169, 3.42935, 1726
+170, 3.26979, 1696.2
+171, 3.49857, 1723.2
+172, 3.24388, 1519.9
+173, 3.13181, 1291.3
+174, 3.20328, 1349.8
+175, 3.20306, 1501
+176, 3.44827, 1923
+177, 3.22253, 1403
+178, 3.52139, 1763.2
+179, 3.54459, 1714
+180, 3.18727, 1335.7
+181, 3.64621, 2279.5
+182, 3.18913, 1335.7
+183, 3.27655, 1663.5
+184, 3.25188, 1595
+185, 3.54343, 1713.5
+186, 3.16298, 1301.5
+187, 3.16116, 1306.7
+188, 3.33098, 1609.7
+189, 3.63799, 2364.7
+190, 3.41407, 2095
+191, 3.39361, 1719.2
+192, 3.26171, 1504.9
+193, 3.18848, 1437.6
+194, 3.32717, 1983.3
+195, 3.16596, 1358.1
+196, 3.60547, 1899.9
+197, 3.17266, 1310.6
+198, 3.20672, 1517.1
+199, 3.14983, 1310.7
+200, 3.23847, 1656.9
+201, 3.4347, 1778.9
+202, 3.4759, 1713.6
+203, 3.28296, 1684.1
+204, 3.36981, 1856.1
+205, 3.15256, 1344.1
+206, 3.16331, 1315
+207, 3.15097, 1315.6
+208, 3.20243, 1432.6
+209, 3.2319, 1520.7
+210, 3.15628, 1329.2
+211, 3.15259, 1308.2
+212, 3.2558, 1364.7
+213, 3.38915, 1681.5
+214, 3.4288, 1811.1
+215, 3.25921, 1594.9
+216, 3.31269, 1968.5
+217, 3.4595, 1707.3
+218, 3.17592, 1329.3
+219, 3.18187, 1415.1
+220, 3.2052, 1512.7
+221, 3.26574, 1547
+222, 3.215, 1368.4
+223, 3.22128, 1549.1
+224, 3.63574, 2259.2
+225, 3.24812, 1616.2
+226, 3.22809, 1480.4
+227, 3.87297, 1596
+228, 3.36747, 1797.1
+229, 3.23535, 1653.5
+230, 3.24795, 1565.4
+231, 3.24544, 1641.8
+232, 3.26442, 1715
+233, 3.2739, 1745.1
+234, 3.26129, 1612.8
+235, 3.24326, 1581
+236, 3.19346, 1353.5
+237, 3.49923, 1773
+238, 3.14582, 1303.4
+239, 3.14251, 1314.2
+240, 3.24733, 1605.4
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 분석용 CSV(data 폴더)를 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본: 반도체/차세대 반도체 플라즈마 식각 공정 예측 및 박막 두께 예측/OES정리.zip
+// 원본은 압축·JSON·이미지처럼 Qlik이 바로 읽기 어려운 형식이거나 파생 열이 필요해 분석용 CSV(data 폴더)로 정리했어요.
+// &#x27;lib://시각화자료&#x27; 연결은 이 시각화 폴더를 가리키게 만든다.
+[oes]:
+LOAD
+    [Ar 750nm],
+    [CO 483nm],
+    [O 777nm],
+    [Si 288nm],
+    RowNo() AS [행번호]
+FROM [lib://시각화자료/data/oes.csv]
+(txt, utf8, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-semi_defect">
+  <div class="ds-head">
+    <h2>반도체 결함 준위 (DFT 계산)</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>2,910</span><span class="chip"><b>열</b>16</span><span class="chip"><b>차트</b>2</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>반도체 결함 준위 (DFT 계산)(semiconductor_defect_levels) · 원본 2,910행 · 필드 37개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>끝 전하(charge_to)</td><td><span class="fk fk-n">숫자</span></td><td class="num">10</td><td class="num">0%</td><td><span class="sv">1</span><span class="sv">0</span><span class="sv">-1</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>결함 준위(PBE)(mba_pbe)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,259</td><td class="num">0%</td><td><span class="sv">0.3645</span><span class="sv">-0.1827</span><span class="sv">-0.1143</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>시작 전하(charge_from)</td><td><span class="fk fk-n">숫자</span></td><td class="num">10</td><td class="num">0%</td><td><span class="sv">2</span><span class="sv">1</span><span class="sv">0</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>결함 준위 위치(밴드갭 비율)(mba_pbe_gapfrac)</td><td><span class="fk fk-n">숫자</span></td><td class="num">1,259</td><td class="num">0%</td><td><span class="sv">0.177804878</span><span class="sv">-0.089121951</span><span class="sv">-0.055756098</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>모재 원소 B(host_element_b)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">8</td><td class="num">0%</td><td><span class="sv">S</span><span class="sv">셀레늄(Se)</span><span class="sv">셀레늄·황(SeS)</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>밴드 정렬 이동(ba_shift)</td><td><span class="fk fk-n">숫자</span></td><td class="num">14</td><td class="num">0%</td><td><span class="sv">0.6515</span><span class="sv">0.5954</span><span class="sv">0.608</span></td></tr><tr><td class="fn">모재(host_material)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">14</td><td class="num">0%</td><td><span class="sv">CdS</span><span class="sv">CdSe</span><span class="sv">CdSeS</span></td></tr><tr><td class="fn">모재 원소 A(host_element_a)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">4</td><td class="num">0%</td><td><span class="sv">Cd</span><span class="sv">Ga</span><span class="sv">In</span></td></tr><tr><td class="fn">불순물(impurity)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">63</td><td class="num">0%</td><td><span class="sv">V</span><span class="sv">In</span><span class="sv">Li</span></td></tr><tr><td class="fn">빠진 원소(removed_element)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">11</td><td class="num">0%</td><td><span class="sv">Cd</span><span class="sv">0</span><span class="sv">S</span></td></tr><tr><td class="fn">결함 자리 유형(site_type)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">5</td><td class="num">0%</td><td><span class="sv">3</span><span class="sv">int_neut</span><span class="sv">5</span></td></tr><tr><td class="fn">결함 자리(site)</td><td><span class="fk fk-t">텍스트</span></td><td class="num">15</td><td class="num">0%</td><td><span class="sv">M_Cd</span><span class="sv">M_i_neut_site</span><span class="sv">M_S</span></td></tr><tr><td class="fn">A 격자 자리 여부(is_a_latt)</td><td><span class="fk fk-n">숫자</span></td><td class="num">2</td><td class="num">0%</td><td><span class="sv">1</span><span class="sv">0</span></td></tr><tr><td class="fn">틈새 자리 여부(is_interstitial)</td><td><span class="fk fk-n">숫자</span></td><td class="num">2</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">1</span></td></tr></tbody></table></div><p class="fmore">원본 필드 37개 중 주요 14개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>반도체/semiconductor_defect_levels.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-semi_defect-1" data-chart="semi_defect-1">
+  <header><span class="kind kind-bar">막대</span><h3>끝 전하(charge_to)에 따른 평균 결함 준위(PBE)(mba_pbe)</h3></header>
+  <p class="meaning"><span>💡</span>결함이 받아들이는 전하가 클수록 결함 준위가 낮아져요 — 반도체 도핑 설계에서 전하 상태를 먼저 따져야 하는 이유예요.</p>
+  <div class="chips"><span class="chip"><b>순위상관 ρ</b>-0.89</span><span class="chip"><b>건수</b>2,910</span></div>
+  <ul class="insight"><li>결함 준위(PBE)(mba_pbe)와(과) 끝 전하(charge_to)는 매우 강한 음(−)의 관계예요 (스피어만 ρ = -0.89, 피어슨 r = -0.88, n = 2,910).</li><li>끝 전하(charge_to) 상위 25% 구간의 평균 결함 준위(PBE)(mba_pbe)는 0.0369, 하위 25% 구간은 2.77예요.</li><li>색이 진할수록 값이 커요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="semi_defect-1" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 끝 전하(charge_to)
+[charge_to]
+// 측정값 1: 평균 결함 준위(PBE)(mba_pbe)  (원본 행 데이터 기준)
+Avg([mba_pbe])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 결함 준위(PBE)(mba_pbe)
+Sum([mba_pbe 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;끝 전하(charge_to)에 따른 평균 결함 준위(PBE)(mba_pbe)&quot;,
+  &quot;subtitle&quot;: &quot;ρ -0.89 · n 2,910&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[charge_to]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;끝 전하(charge_to)&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByNumeric&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([mba_pbe])&quot;,
+          &quot;qLabel&quot;: &quot;평균 결함 준위(PBE)(mba_pbe)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byMeasure&quot;,
+    &quot;measureScheme&quot;: &quot;sg&quot;,
+    &quot;byMeasureDef&quot;: {
+      &quot;type&quot;: &quot;expression&quot;,
+      &quot;key&quot;: &quot;Avg([mba_pbe])&quot;,
+      &quot;label&quot;: &quot;평균 결함 준위(PBE)(mba_pbe)&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[semi_defect_미리보기1]:
+LOAD * INLINE [
+charge_to, mba_pbe 합계, 건수
+-5, 110.119, 36
+-4, 96.9876, 36
+-3, 1401.31, 461
+-2, 1148.27, 461
+-1, 878.793, 461
+0, 562.633, 461
+1, 215.04, 461
+2, -103.168, 461
+3, -30.4058, 36
+4, -44.8128, 36
+];</code></pre></details>
+  </div>
+</article><article class="card" id="c-semi_defect-4" data-chart="semi_defect-4">
+  <header><span class="kind kind-bar">막대</span><h3>모재 원소 B(host_element_b)별 평균 밴드 정렬 이동(ba_shift)</h3></header>
+  <p class="meaning"><span>💡</span>모재의 음이온 원소에 따라 밴드 정렬이 달라져요 — 태양전지·LED 소재를 고를 때 원소 조합이 성능을 좌우해요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.87</span><span class="chip"><b>건수</b>2,910</span><span class="chip"><b>범주 수</b>8</span></div>
+  <ul class="insight"><li>모재 원소 B(host_element_b)에 따라 평균 밴드 정렬 이동(ba_shift)이(가) 뚜렷하게 달라요 (η² = 0.87: 밴드 정렬 이동(ba_shift) 차이의 87%를 모재 원소 B(host_element_b)로 설명).</li><li>가장 높은 &#x27;S&#x27;는 0.651, 가장 낮은 &#x27;Sb&#x27;는 0.447로 1.5배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="semi_defect-4" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 모재 원소 B(host_element_b)
+[host_element_b]
+// 측정값 1: 평균 밴드 정렬 이동(ba_shift)  (원본 행 데이터 기준)
+Avg([ba_shift])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 밴드 정렬 이동(ba_shift)
+Sum([ba_shift 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;모재 원소 B(host_element_b)별 평균 밴드 정렬 이동(ba_shift)&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.87 · n 2,910&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[host_element_b]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;모재 원소 B(host_element_b)&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([ba_shift])&quot;,
+          &quot;qLabel&quot;: &quot;평균 밴드 정렬 이동(ba_shift)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;0.000&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;모재 원소 B(host_element_b)&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[semi_defect_미리보기4]:
+LOAD * INLINE [
+host_element_b, ba_shift 합계, 건수
+S, 128.997, 198
+P, 74.4617, 120
+셀레늄·황(SeS), 80.256, 132
+셀레늄(Se), 117.889, 198
+비소(As), 70.9646, 120
+텔루륨·셀레늄(TeSe), 69.96, 132
+텔루륨(Te), 960.12, 1890
+안티몬(Sb), 53.6389, 120
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 분석용 CSV(data 폴더)를 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본: 반도체/semiconductor_defect_levels.csv
+// 원본은 파생 열이 필요해 분석용 CSV(data 폴더)로 정리했어요.
+// &#x27;lib://시각화자료&#x27; 연결은 이 시각화 폴더를 가리키게 만든다.
+[semi_defect]:
+LOAD
+    [charge_to],
+    [mba_pbe],
+    [charge_from],
+    [mba_pbe_gapfrac],
+    [전하 변화],
+    [host_element_b],
+    [ba_shift]
+FROM [lib://시각화자료/data/semi_defect.csv]
+(txt, utf8, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><script type="application/json" id="models">{"wm811k-3": {"model": {"type": "barchart", "title": "불량 유형(failure_type)별 평균 불량 평균 반경(rad_mean_r)", "subtitle": "η² 0.59 · n 5,919", "message": null, "dataSource": "wm811k_미리보기3 · 9행", "notes": [], "categories": ["가장자리 고리형(Edge Ring)", "가장자리 국소형(Edge-Loc)", "패턴 없음(no_pattern)", "긁힘형(Scratch)", "국소형(Loc)", "거의 전면형(Near Full)", "무작위형(Random)", "중심형(Center)", "도넛형(Donut)"], "series": [{"name": "평균 불량 평균 반경(rad_mean_r)", "values": [0.8695983333333334, 0.7847433333333333, 0.7475533333333333, 0.743045112781955, 0.705785, 0.6736038461538462, 0.6722529914529914, 0.6354883333333333, 0.5823454545454546], "kind": "bar", "axis": 0, "pointColors": null, "format": "0.000"}], "stacked": false, "horizontal": true, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "불량 유형(failure_type)", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "failure_type", "label": "불량 유형(failure_type)"}], "measures": [{"label": "평균 불량 평균 반경(rad_mean_r)", "real": "Avg([rad_mean_r])", "preview": "Sum([rad_mean_r 합계]) / Sum([건수])", "fmt": "0.000", "series": null}], "header": ["failure_type", "rad_mean_r 합계", "건수"], "rows": [["가장자리 고리형(Edge Ring)", "521.759", "600"], ["가장자리 국소형(Edge-Loc)", "470.846", "600"], ["패턴 없음(no_pattern)", "2242.66", "3000"], ["긁힘형(Scratch)", "197.65", "266"], ["국소형(Loc)", "423.471", "600"], ["거의 전면형(Near Full)", "17.5137", "26"], ["무작위형(Random)", "78.6536", "117"], ["중심형(Center)", "381.293", "600"], ["도넛형(Donut)", "64.058", "110"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "불량 유형(failure_type)별 평균 불량 평균 반경(rad_mean_r)", "subtitle": "η² 0.59 · n 5,919", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[failure_type]"], "qFieldLabels": ["불량 유형(failure_type)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([rad_mean_r])", "qLabel": "평균 불량 평균 반경(rad_mean_r)", "qNumFormat": {"qType": "F", "qFmt": "0.000", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "불량 유형(failure_type)"}}, "dataPoint": {"showLabels": true}, "orientation": "horizontal"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "불량 유형(failure_type)별 평균 불량 평균 반경(rad_mean_r)", "subtitle": "η² 0.59 · n 5,919", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[failure_type]"], "qFieldLabels": ["불량 유형(failure_type)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([rad_mean_r 합계]) / Sum([건수])", "qLabel": "평균 불량 평균 반경(rad_mean_r)", "qNumFormat": {"qType": "F", "qFmt": "0.000", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "불량 유형(failure_type)"}}, "dataPoint": {"showLabels": true}, "orientation": "horizontal"}}, "oes-3": {"model": {"type": "linechart", "title": "1회차 공정 중 F·O 발광 세기 변화", "subtitle": "측정 907 · r 0.97", "message": null, "dataSource": "oes_미리보기3 · 152행", "notes": ["차원 값 152개 중 60개만 표시"], "categories": ["0.0933333", "0.215", "0.333333", "0.453333", "0.575", "0.695", "0.813333", "0.933333", "1.055", "1.17333", "1.295", "1.415", "1.53333", "1.65333", "1.775", "1.89333", "2.01333", "2.135", "2.255", "2.37333", "2.49333", "2.615", "2.73333", "2.855", "2.975", "3.09333", "3.21333", "3.335", "3.45333", "3.57333", "3.695", "3.815", "3.93333", "4.05333", "4.175", "4.29333", "4.415", "4.535", "4.65333", "4.77333", "4.895", "5.01333", "5.13333", "5.255", "5.375", "5.49333", "5.61333", "5.74167", "5.85333", "5.975", "6.095", "6.21333", "6.33333", "6.455", "6.57333", "6.69333", "6.815", "6.935", "7.05333", "7.17333"], "series": [{"name": "불소 704nm(F 704nm)", "values": [1406.27, 1426.56, 1392.23, 1364.53, 1393.01, 1378.97, 1402.37, 1409.39, 1379.75, 1372.72, 1418.75, 1406.66, 1386.38, 1383.65, 1392.23, 1414.85, 1377.41, 1388.33, 1374.28, 1386.38, 1381.7, 1397.69, 1405.1, 1389.11, 1393.79, 1384.43, 1382.87, 1389.11, 1398.47, 1352.05, 1376.63, 1379.75, 1398.86, 1384.04, 1377.02, 1395.74, 1378.97, 1393.01, 1389.11, 1408.22, 1387.55, 1421.1, 1415.24, 1398.08, 1366.09, 1405.49, 1549.43, 1726.54, 1724.97, 1755.01, 1816.65, 1859.95, 1932.89, 2006.62, 2079.57, 2168.12, 2268.37, 2387.74, 2507.49, 2601.51], "kind": "line", "axis": 0, "pointColors": null, "format": "#,##0"}, {"name": "산소 777nm(O 777nm)", "values": [1385.99, 1380.92, 1403.54, 1364.92, 1385.21, 1413.29, 1406.27, 1382.09, 1395.35, 1383.65, 1354.78, 1394.18, 1400.03, 1374.28, 1405.88, 1362.97, 1388.33, 1402.37, 1395.35, 1389.89, 1401.59, 1411.34, 1387.16, 1398.47, 1411.73, 1374.28, 1421.1, 1392.62, 1392.62, 1391.84, 1372.72, 1394.18, 1423.05, 1378.97, 1401.59, 1419.92, 1372.72, 1363.36, 1401.98, 1399.25, 1396.13, 1381.31, 1400.81, 1370.77, 1400.03, 1404.71, 3070, 3780.36, 3801.03, 3883.34, 4022.99, 4268.36, 4628.8, 4941.65, 5262.69, 5707.01, 6092.41, 6497.33, 7048.91, 7613.37], "kind": "line", "axis": 0, "pointColors": null, "format": "#,##0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": false, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": true, "footnote": "", "dimensionLabel": "공정 시간(초)", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "auto", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "kind": "line", "sort": "dim_num", "realDim": null, "dims": [{"name": "공정 시간(초)", "label": "공정 시간(초)"}], "measures": [{"label": "불소 704nm(F 704nm)", "real": "Avg([F 704nm])", "preview": "Sum([F 704nm])", "fmt": "#,##0", "series": null}, {"label": "산소 777nm(O 777nm)", "real": "Avg([O 777nm])", "preview": "Sum([O 777nm])", "fmt": "#,##0", "series": null}], "header": ["공정 시간(초)", "F 704nm", "O 777nm"], "rows": [["0.0933333", "1406.27", "1385.99"], ["0.215", "1426.56", "1380.92"], ["0.333333", "1392.23", "1403.54"], ["0.453333", "1364.53", "1364.92"], ["0.575", "1393.01", "1385.21"], ["0.695", "1378.97", "1413.29"], ["0.813333", "1402.37", "1406.27"], ["0.933333", "1409.39", "1382.09"], ["1.055", "1379.75", "1395.35"], ["1.17333", "1372.72", "1383.65"], ["1.295", "1418.75", "1354.78"], ["1.415", "1406.66", "1394.18"], ["1.53333", "1386.38", "1400.03"], ["1.65333", "1383.65", "1374.28"], ["1.775", "1392.23", "1405.88"], ["1.89333", "1414.85", "1362.97"], ["2.01333", "1377.41", "1388.33"], ["2.135", "1388.33", "1402.37"], ["2.255", "1374.28", "1395.35"], ["2.37333", "1386.38", "1389.89"], ["2.49333", "1381.7", "1401.59"], ["2.615", "1397.69", "1411.34"], ["2.73333", "1405.1", "1387.16"], ["2.855", "1389.11", "1398.47"], ["2.975", "1393.79", "1411.73"], ["3.09333", "1384.43", "1374.28"], ["3.21333", "1382.87", "1421.1"], ["3.335", "1389.11", "1392.62"], ["3.45333", "1398.47", "1392.62"], ["3.57333", "1352.05", "1391.84"], ["3.695", "1376.63", "1372.72"], ["3.815", "1379.75", "1394.18"], ["3.93333", "1398.86", "1423.05"], ["4.05333", "1384.04", "1378.97"], ["4.175", "1377.02", "1401.59"], ["4.29333", "1395.74", "1419.92"], ["4.415", "1378.97", "1372.72"], ["4.535", "1393.01", "1363.36"], ["4.65333", "1389.11", "1401.98"], ["4.77333", "1408.22", "1399.25"], ["4.895", "1387.55", "1396.13"], ["5.01333", "1421.1", "1381.31"], ["5.13333", "1415.24", "1400.81"], ["5.255", "1398.08", "1370.77"], ["5.375", "1366.09", "1400.03"], ["5.49333", "1405.49", "1404.71"], ["5.61333", "1549.43", "3070"], ["5.74167", "1726.54", "3780.36"], ["5.85333", "1724.97", "3801.03"], ["5.975", "1755.01", "3883.34"], ["6.095", "1816.65", "4022.99"], ["6.21333", "1859.95", "4268.36"], ["6.33333", "1932.89", "4628.8"], ["6.455", "2006.62", "4941.65"], ["6.57333", "2079.57", "5262.69"], ["6.69333", "2168.12", "5707.01"], ["6.815", "2268.37", "6092.41"], ["6.935", "2387.74", "6497.33"], ["7.05333", "2507.49", "7048.91"], ["7.17333", "2601.51", "7613.37"], ["7.295", "2807.08", "8393.16"], ["7.41333", "3035.67", "9210.01"], ["7.535", "3294.3", "9977.31"], ["7.655", "3467.89", "10615.9"], ["7.77333", "3719.89", "11112.9"], ["7.89333", "3868.13", "11598.5"], ["8.015", "3943.02", "11957.8"], ["8.13333", "4081.5", "12235.2"], ["8.25333", "4186.44", "12264.4"], ["8.375", "4238.71", "12363.9"], ["8.495", "4332.33", "12463.4"], ["8.61333", "4378.36", "12514.1"], ["8.73333", "4438.44", "12652.5"], ["8.855", "4412.69", "12713"], ["8.97333", "4531.67", "12809.8"], ["9.095", "4535.96", "12779.3"], ["9.215", "4563.65", "12810.1"], ["9.33333", "4575.75", "12771.1"], ["9.45333", "4594.08", "12728.6"], ["9.575", "4636.6", "12672.1"], ["9.695", "4632.31", "12704.4"], ["9.81333", "4648.3", "12756.7"], ["9.935", "4665.08", "12770.7"], ["10.055", "4691.99", "12746.2"], ["10.1733", "4722.81", "12761.4"], ["10.2933", "4758.31", "12681.4"], ["10.415", "4808.24", "12647.9"], ["10.5333", "4796.15", "12708.3"], ["10.655", "4837.5", "12646.3"], ["10.775", "4864.41", "12773.1"], ["10.8933", "4953.35", "12807.4"], ["11.0133", "5023.57", "12911.6"], ["11.135", "5134.75", "12969.7"], ["11.2533", "5173.75", "13184.6"], ["11.3733", "5279.08", "13355.9"], ["11.495", "5364.51", "13564.6"], ["11.615", "5491.68", "13808.4"], ["11.7333", "5618.85", "13987.4"], ["11.8533", "5747.58", "14115"], ["11.975", "5837.69", "14280"], ["12.0933", "5899.32", "14443.4"], ["12.215", "5990.99", "14449.7"], ["12.335", "6122.06", "14516.8"], ["12.4533", "6171.21", "14652.9"], ["12.5733", "6143.91", "14619.8"], ["12.695", "6235.97", "14926.8"], ["12.8133", "6335.05", "14805.4"], ["12.9333", "6396.29", "14919.7"], ["13.055", "6372.11", "14960.7"], ["13.175", "6464.95", "14928.7"], ["13.2917", "6516.44", "14922.9"], ["13.4133", "6531.66", "15016.5"], ["13.535", "6439.59", "15062.5"], ["13.6533", "6396.29", "14910.8"], ["13.775", "6532.44", "14928.3"], ["13.895", "6417.36", "14901.8"], ["14.0117", "6383.03", "14835.5"], ["14.1333", "6357.29", "14858.9"], ["14.255", "6340.51", "14579.2"], ["14.3733", "6310.86", "14636.2"], ["14.4933", "6283.56", "14699"], ["14.615", "6289.02", "14542.9"], ["14.735", "6232.46", "14587.8"], ["14.8517", "6331.93", "14503.1"], ["14.9733", "6264.83", "14445"], ["15.095", "6309.69", "14406.8"], ["15.2133", "6296.82", "14447"], ["15.335", "6361.58", "14553.8"], ["15.455", "6399.8", "14496.1"], ["15.5717", "6330.76", "14424.3"], ["15.7", "6368.6", "14383.4"], ["15.8167", "6351.82", "14424.3"], ["15.9333", "6322.57", "14279.6"], ["16.0533", "6406.05", "14377.5"], ["16.175", "6384.98", "14510.2"], ["16.295", "6356.5", "14404.8"], ["16.4117", "6503.57", "14445.8"], ["16.5333", "6583.15", "14598.3"], ["16.655", "6573.78", "14585.4"], ["16.7733", "6617.08", "14766.4"], ["16.895", "6644.78", "14882.7"], ["17.015", "6704.85", "14944.7"], ["17.1317", "6739.96", "15066"], ["17.2533", "6880.78", "14917"], ["17.375", "6823.83", "15075"], ["17.4933", "6827.73", "15093.3"], ["17.615", "6903.02", "15143.3"], ["17.735", "6889.37", "15122.6"], ["17.855", "6957.24", "15223.6"], ["17.9717", "6907.31", "15142.9"], ["18.0933", "6945.93", "15266.9"], ["18.16", "7040.33", "15323.5"]], "rjson": {"qInfo": {"qType": "linechart"}, "visualization": "linechart", "title": "1회차 공정 중 F·O 발광 세기 변화", "subtitle": "측정 907 · r 0.97", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[공정 시간(초)]"], "qFieldLabels": ["공정 시간(초)"], "qSortCriterias": [{"qSortByNumeric": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([F 704nm])", "qLabel": "불소 704nm(F 704nm)", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}, {"qDef": {"qDef": "Avg([O 777nm])", "qLabel": "산소 777nm(O 777nm)", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": true}, "color": {"auto": true}, "dataPoint": {"show": false, "showLabels": false}}, "pjson": {"qInfo": {"qType": "linechart"}, "visualization": "linechart", "title": "1회차 공정 중 F·O 발광 세기 변화", "subtitle": "측정 907 · r 0.97", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[공정 시간(초)]"], "qFieldLabels": ["공정 시간(초)"], "qSortCriterias": [{"qSortByNumeric": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([F 704nm])", "qLabel": "불소 704nm(F 704nm)", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}, {"qDef": {"qDef": "Sum([O 777nm])", "qLabel": "산소 777nm(O 777nm)", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": true}, "color": {"auto": true}, "dataPoint": {"show": false, "showLabels": false}}}, "oes-2": {"model": {"type": "scatterplot", "title": "규소 288nm(Si 288nm) ↔ 산소 777nm(O 777nm)", "subtitle": "ρ 0.89 · r 0.56", "message": null, "dataSource": "oes_미리보기2 · 240행", "notes": [], "categories": [], "series": [{"name": "log10(산소 777nm(O 777nm))", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}, {"name": "규소 288nm(Si 288nm)", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": false, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "표본 점", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [{"label": "1", "x": 3.20069, "y": 1522.6, "size": null, "color": "#8B5CF6"}, {"label": "2", "x": 3.5631, "y": 2139.8, "size": null, "color": "#F04452"}, {"label": "3", "x": 3.31175, "y": 1772.5, "size": null, "color": "#F04452"}, {"label": "4", "x": 3.34333, "y": 1678.9, "size": null, "color": "#8B5CF6"}, {"label": "5", "x": 3.24993, "y": 1650.9, "size": null, "color": "#8B5CF6"}, {"label": "6", "x": 3.19659, "y": 1320.2, "size": null, "color": "#3182F6"}, {"label": "7", "x": 3.23444, "y": 1354.1, "size": null, "color": "#3182F6"}, {"label": "8", "x": 3.15863, "y": 1385.3, "size": null, "color": "#3182F6"}, {"label": "9", "x": 3.37471, "y": 1994.6, "size": null, "color": "#F04452"}, {"label": "10", "x": 3.26152, "y": 1703.4, "size": null, "color": "#8B5CF6"}, {"label": "11", "x": 3.21, "y": 1350.6, "size": null, "color": "#3182F6"}, {"label": "12", "x": 3.1602, "y": 1305.9, "size": null, "color": "#3182F6"}, {"label": "13", "x": 3.17722, "y": 1343.5, "size": null, "color": "#3182F6"}, {"label": "14", "x": 3.20661, "y": 1502.8, "size": null, "color": "#8B5CF6"}, {"label": "15", "x": 3.4264, "y": 1908.8, "size": null, "color": "#F04452"}, {"label": "16", "x": 3.14095, "y": 1308.7, "size": null, "color": "#3182F6"}, {"label": "17", "x": 3.22006, "y": 1341.4, "size": null, "color": "#3182F6"}, {"label": "18", "x": 3.32412, "y": 2010, "size": null, "color": "#F04452"}, {"label": "19", "x": 3.20572, "y": 1408.5, "size": null, "color": "#8B5CF6"}, {"label": "20", "x": 3.39477, "y": 1742.2, "size": null, "color": "#8B5CF6"}, {"label": "21", "x": 3.23591, "y": 1522.8, "size": null, "color": "#8B5CF6"}, {"label": "22", "x": 3.30645, "y": 1960.8, "size": null, "color": "#F04452"}, {"label": "23", "x": 3.24376, "y": 1610.4, "size": null, "color": "#8B5CF6"}, {"label": "24", "x": 3.41275, "y": 1889.4, "size": null, "color": "#F04452"}, {"label": "25", "x": 3.19943, "y": 1332.7, "size": null, "color": "#3182F6"}, {"label": "26", "x": 3.50491, "y": 1875, "size": null, "color": "#F04452"}, {"label": "27", "x": 3.38934, "y": 1667.3, "size": null, "color": "#8B5CF6"}, {"label": "28", "x": 3.35712, "y": 1976.6, "size": null, "color": "#F04452"}, {"label": "29", "x": 3.51176, "y": 1818.7, "size": null, "color": "#F04452"}, {"label": "30", "x": 3.23611, "y": 1616.6, "size": null, "color": "#8B5CF6"}, {"label": "31", "x": 3.16634, "y": 1352.3, "size": null, "color": "#3182F6"}, {"label": "32", "x": 3.58487, "y": 1724.1, "size": null, "color": "#8B5CF6"}, {"label": "33", "x": 3.21627, "y": 1514.6, "size": null, "color": "#8B5CF6"}, {"label": "34", "x": 3.19058, "y": 1447.4, "size": null, "color": "#8B5CF6"}, {"label": "35", "x": 3.58081, "y": 1870.9, "size": null, "color": "#F04452"}, {"label": "36", "x": 3.23363, "y": 1641.4, "size": null, "color": "#8B5CF6"}, {"label": "37", "x": 3.33774, "y": 1977.1, "size": null, "color": "#F04452"}, {"label": "38", "x": 3.20282, "y": 1343.9, "size": null, "color": "#3182F6"}, {"label": "39", "x": 3.15951, "y": 1320.7, "size": null, "color": "#3182F6"}, {"label": "40", "x": 3.19857, "y": 1540.8, "size": null, "color": "#8B5CF6"}, {"label": "41", "x": 3.6737, "y": 1854.2, "size": null, "color": "#F04452"}, {"label": "42", "x": 3.29942, "y": 1781.5, "size": null, "color": "#F04452"}, {"label": "43", "x": 3.25484, "y": 1671.2, "size": null, "color": "#8B5CF6"}, {"label": "44", "x": 3.18139, "y": 1398, "size": null, "color": "#3182F6"}, {"label": "45", "x": 3.20917, "y": 1404.3, "size": null, "color": "#3182F6"}, {"label": "46", "x": 3.30636, "y": 1989.6, "size": null, "color": "#F04452"}, {"label": "47", "x": 3.1951, "y": 1330.6, "size": null, "color": "#3182F6"}, {"label": "48", "x": 3.54711, "y": 1879.8, "size": null, "color": "#F04452"}, {"label": "49", "x": 3.19338, "y": 1343.8, "size": null, "color": "#3182F6"}, {"label": "50", "x": 3.57006, "y": 2090.8, "size": null, "color": "#F04452"}, {"label": "51", "x": 3.22324, "y": 1496.5, "size": null, "color": "#8B5CF6"}, {"label": "52", "x": 3.24534, "y": 1616, "size": null, "color": "#8B5CF6"}, {"label": "53", "x": 3.16017, "y": 1320, "size": null, "color": "#3182F6"}, {"label": "54", "x": 3.22727, "y": 1639.4, "size": null, "color": "#8B5CF6"}, {"label": "55", "x": 3.21706, "y": 1532, "size": null, "color": "#8B5CF6"}, {"label": "56", "x": 3.54786, "y": 2040.1, "size": null, "color": "#F04452"}, {"label": "57", "x": 3.15317, "y": 1301.7, "size": null, "color": "#3182F6"}, {"label": "58", "x": 3.2479, "y": 1631, "size": null, "color": "#8B5CF6"}, {"label": "59", "x": 3.16191, "y": 1345.6, "size": null, "color": "#3182F6"}, {"label": "60", "x": 3.25375, "y": 1662.3, "size": null, "color": "#8B5CF6"}, {"label": "61", "x": 3.21008, "y": 1489.6, "size": null, "color": "#8B5CF6"}, {"label": "62", "x": 3.232, "y": 1612.1, "size": null, "color": "#8B5CF6"}, {"label": "63", "x": 3.75646, "y": 1936.2, "size": null, "color": "#F04452"}, {"label": "64", "x": 3.51052, "y": 1704.7, "size": null, "color": "#8B5CF6"}, {"label": "65", "x": 3.21487, "y": 1547.9, "size": null, "color": "#8B5CF6"}, {"label": "66", "x": 3.25907, "y": 1745.8, "size": null, "color": "#8B5CF6"}, {"label": "67", "x": 3.19866, "y": 1503, "size": null, "color": "#8B5CF6"}, {"label": "68", "x": 3.26342, "y": 1673.2, "size": null, "color": "#8B5CF6"}, {"label": "69", "x": 3.1896, "y": 1320.6, "size": null, "color": "#3182F6"}, {"label": "70", "x": 3.23616, "y": 1487.8, "size": null, "color": "#8B5CF6"}, {"label": "71", "x": 3.52447, "y": 1786.5, "size": null, "color": "#F04452"}, {"label": "72", "x": 3.13082, "y": 1299.1, "size": null, "color": "#3182F6"}, {"label": "73", "x": 3.24719, "y": 1609.3, "size": null, "color": "#8B5CF6"}, {"label": "74", "x": 3.45735, "y": 1751.8, "size": null, "color": "#8B5CF6"}, {"label": "75", "x": 3.23325, "y": 1495, "size": null, "color": "#8B5CF6"}, {"label": "76", "x": 3.5828, "y": 1729, "size": null, "color": "#8B5CF6"}, {"label": "77", "x": 3.56006, "y": 1837.6, "size": null, "color": "#F04452"}, {"label": "78", "x": 3.22606, "y": 1541.5, "size": null, "color": "#8B5CF6"}, {"label": "79", "x": 3.58519, "y": 1810.3, "size": null, "color": "#F04452"}, {"label": "80", "x": 3.38135, "y": 1643.7, "size": null, "color": "#8B5CF6"}, {"label": "81", "x": 3.39494, "y": 2092.4, "size": null, "color": "#F04452"}, {"label": "82", "x": 3.44454, "y": 1733.6, "size": null, "color": "#8B5CF6"}, {"label": "83", "x": 3.16483, "y": 1394, "size": null, "color": "#3182F6"}, {"label": "84", "x": 3.23965, "y": 1648.7, "size": null, "color": "#8B5CF6"}, {"label": "85", "x": 3.13085, "y": 1312.4, "size": null, "color": "#3182F6"}, {"label": "86", "x": 3.48694, "y": 2000.4, "size": null, "color": "#F04452"}, {"label": "87", "x": 3.17056, "y": 1338.2, "size": null, "color": "#3182F6"}, {"label": "88", "x": 3.23626, "y": 1568, "size": null, "color": "#8B5CF6"}, {"label": "89", "x": 3.15269, "y": 1314.7, "size": null, "color": "#3182F6"}, {"label": "90", "x": 3.24895, "y": 1672.8, "size": null, "color": "#8B5CF6"}, {"label": "91", "x": 3.48664, "y": 1789.9, "size": null, "color": "#F04452"}, {"label": "92", "x": 3.34301, "y": 1965.5, "size": null, "color": "#F04452"}, {"label": "93", "x": 3.5039, "y": 1693.7, "size": null, "color": "#8B5CF6"}, {"label": "94", "x": 3.34363, "y": 1724.1, "size": null, "color": "#8B5CF6"}, {"label": "95", "x": 3.57476, "y": 1991.8, "size": null, "color": "#F04452"}, {"label": "96", "x": 3.19457, "y": 1478.7, "size": null, "color": "#8B5CF6"}, {"label": "97", "x": 3.38791, "y": 1919.2, "size": null, "color": "#F04452"}, {"label": "98", "x": 3.27047, "y": 1589.2, "size": null, "color": "#8B5CF6"}, {"label": "99", "x": 3.18187, "y": 1346.6, "size": null, "color": "#3182F6"}, {"label": "100", "x": 3.30149, "y": 1745.6, "size": null, "color": "#8B5CF6"}, {"label": "101", "x": 3.39317, "y": 1804.9, "size": null, "color": "#F04452"}, {"label": "102", "x": 3.36508, "y": 1607.1, "size": null, "color": "#8B5CF6"}, {"label": "103", "x": 3.22425, "y": 1505.7, "size": null, "color": "#8B5CF6"}, {"label": "104", "x": 3.18758, "y": 1348.7, "size": null, "color": "#3182F6"}, {"label": "105", "x": 3.43074, "y": 1746.3, "size": null, "color": "#8B5CF6"}, {"label": "106", "x": 3.60244, "y": 2011.5, "size": null, "color": "#F04452"}, {"label": "107", "x": 3.26036, "y": 1642.9, "size": null, "color": "#8B5CF6"}, {"label": "108", "x": 3.21139, "y": 1519.7, "size": null, "color": "#8B5CF6"}, {"label": "109", "x": 3.39349, "y": 1721.3, "size": null, "color": "#8B5CF6"}, {"label": "110", "x": 3.24917, "y": 1682.4, "size": null, "color": "#8B5CF6"}, {"label": "111", "x": 3.59159, "y": 1855.6, "size": null, "color": "#F04452"}, {"label": "112", "x": 3.23302, "y": 1508.2, "size": null, "color": "#8B5CF6"}, {"label": "113", "x": 3.16161, "y": 1329.4, "size": null, "color": "#3182F6"}, {"label": "114", "x": 3.21961, "y": 1503.2, "size": null, "color": "#8B5CF6"}, {"label": "115", "x": 3.22961, "y": 1521.4, "size": null, "color": "#8B5CF6"}, {"label": "116", "x": 3.96283, "y": 1503.3, "size": null, "color": "#8B5CF6"}, {"label": "117", "x": 3.63852, "y": 1716.9, "size": null, "color": "#8B5CF6"}, {"label": "118", "x": 3.6917, "y": 1817.6, "size": null, "color": "#F04452"}, {"label": "119", "x": 3.47238, "y": 1844.9, "size": null, "color": "#F04452"}, {"label": "120", "x": 3.28881, "y": 1744, "size": null, "color": "#8B5CF6"}, {"label": "121", "x": 3.22909, "y": 1558.4, "size": null, "color": "#8B5CF6"}, {"label": "122", "x": 3.16444, "y": 1305.7, "size": null, "color": "#3182F6"}, {"label": "123", "x": 3.19117, "y": 1335.5, "size": null, "color": "#3182F6"}, {"label": "124", "x": 3.3751, "y": 1642.1, "size": null, "color": "#8B5CF6"}, {"label": "125", "x": 3.26288, "y": 1609.2, "size": null, "color": "#8B5CF6"}, {"label": "126", "x": 3.29979, "y": 1600.8, "size": null, "color": "#8B5CF6"}, {"label": "127", "x": 3.17316, "y": 1362.6, "size": null, "color": "#3182F6"}, {"label": "128", "x": 3.31954, "y": 1754, "size": null, "color": "#F04452"}, {"label": "129", "x": 3.48004, "y": 1696.7, "size": null, "color": "#8B5CF6"}, {"label": "130", "x": 3.47731, "y": 1711.5, "size": null, "color": "#8B5CF6"}, {"label": "131", "x": 3.17432, "y": 1366, "size": null, "color": "#3182F6"}, {"label": "132", "x": 3.21977, "y": 1504, "size": null, "color": "#8B5CF6"}, {"label": "133", "x": 3.33076, "y": 1964.7, "size": null, "color": "#F04452"}, {"label": "134", "x": 3.23284, "y": 1523.7, "size": null, "color": "#8B5CF6"}, {"label": "135", "x": 3.39747, "y": 1779.5, "size": null, "color": "#F04452"}, {"label": "136", "x": 3.23992, "y": 1633.8, "size": null, "color": "#8B5CF6"}, {"label": "137", "x": 3.89731, "y": 1642.1, "size": null, "color": "#8B5CF6"}, {"label": "138", "x": 3.22812, "y": 1592.1, "size": null, "color": "#8B5CF6"}, {"label": "139", "x": 3.423, "y": 1733.7, "size": null, "color": "#8B5CF6"}, {"label": "140", "x": 3.27674, "y": 1828.1, "size": null, "color": "#F04452"}, {"label": "141", "x": 3.16708, "y": 1327.9, "size": null, "color": "#3182F6"}, {"label": "142", "x": 3.21179, "y": 1526.2, "size": null, "color": "#8B5CF6"}, {"label": "143", "x": 3.3983, "y": 1687.7, "size": null, "color": "#8B5CF6"}, {"label": "144", "x": 3.21785, "y": 1517.4, "size": null, "color": "#8B5CF6"}, {"label": "145", "x": 3.2193, "y": 1547.2, "size": null, "color": "#8B5CF6"}, {"label": "146", "x": 3.13564, "y": 1300.1, "size": null, "color": "#3182F6"}, {"label": "147", "x": 3.22214, "y": 1520.4, "size": null, "color": "#8B5CF6"}, {"label": "148", "x": 3.57616, "y": 1898.5, "size": null, "color": "#F04452"}, {"label": "149", "x": 3.15833, "y": 1298.4, "size": null, "color": "#3182F6"}, {"label": "150", "x": 3.43228, "y": 1797.8, "size": null, "color": "#F04452"}, {"label": "151", "x": 3.48413, "y": 1893.9, "size": null, "color": "#F04452"}, {"label": "152", "x": 3.15818, "y": 1316.1, "size": null, "color": "#3182F6"}, {"label": "153", "x": 3.49191, "y": 1948.7, "size": null, "color": "#F04452"}, {"label": "154", "x": 3.23882, "y": 1579.3, "size": null, "color": "#8B5CF6"}, {"label": "155", "x": 3.24888, "y": 1629, "size": null, "color": "#8B5CF6"}, {"label": "156", "x": 3.33756, "y": 1888.3, "size": null, "color": "#F04452"}, {"label": "157", "x": 3.26231, "y": 1622.7, "size": null, "color": "#8B5CF6"}, {"label": "158", "x": 3.27635, "y": 1771.4, "size": null, "color": "#F04452"}, {"label": "159", "x": 3.49758, "y": 1675.5, "size": null, "color": "#8B5CF6"}, {"label": "160", "x": 3.40783, "y": 1955.5, "size": null, "color": "#F04452"}, {"label": "161", "x": 3.14937, "y": 1322.3, "size": null, "color": "#3182F6"}, {"label": "162", "x": 3.42768, "y": 1808.6, "size": null, "color": "#F04452"}, {"label": "163", "x": 3.27096, "y": 1584.4, "size": null, "color": "#8B5CF6"}, {"label": "164", "x": 3.1986, "y": 1337.8, "size": null, "color": "#3182F6"}, {"label": "165", "x": 3.17508, "y": 1406.3, "size": null, "color": "#3182F6"}, {"label": "166", "x": 3.5193, "y": 1921.8, "size": null, "color": "#F04452"}, {"label": "167", "x": 3.27231, "y": 1718.8, "size": null, "color": "#8B5CF6"}, {"label": "168", "x": 3.19285, "y": 1338.6, "size": null, "color": "#3182F6"}, {"label": "169", "x": 3.42935, "y": 1726, "size": null, "color": "#8B5CF6"}, {"label": "170", "x": 3.26979, "y": 1696.2, "size": null, "color": "#8B5CF6"}, {"label": "171", "x": 3.49857, "y": 1723.2, "size": null, "color": "#8B5CF6"}, {"label": "172", "x": 3.24388, "y": 1519.9, "size": null, "color": "#8B5CF6"}, {"label": "173", "x": 3.13181, "y": 1291.3, "size": null, "color": "#3182F6"}, {"label": "174", "x": 3.20328, "y": 1349.8, "size": null, "color": "#3182F6"}, {"label": "175", "x": 3.20306, "y": 1501, "size": null, "color": "#8B5CF6"}, {"label": "176", "x": 3.44827, "y": 1923, "size": null, "color": "#F04452"}, {"label": "177", "x": 3.22253, "y": 1403, "size": null, "color": "#3182F6"}, {"label": "178", "x": 3.52139, "y": 1763.2, "size": null, "color": "#F04452"}, {"label": "179", "x": 3.54459, "y": 1714, "size": null, "color": "#8B5CF6"}, {"label": "180", "x": 3.18727, "y": 1335.7, "size": null, "color": "#3182F6"}, {"label": "181", "x": 3.64621, "y": 2279.5, "size": null, "color": "#F04452"}, {"label": "182", "x": 3.18913, "y": 1335.7, "size": null, "color": "#3182F6"}, {"label": "183", "x": 3.27655, "y": 1663.5, "size": null, "color": "#8B5CF6"}, {"label": "184", "x": 3.25188, "y": 1595, "size": null, "color": "#8B5CF6"}, {"label": "185", "x": 3.54343, "y": 1713.5, "size": null, "color": "#8B5CF6"}, {"label": "186", "x": 3.16298, "y": 1301.5, "size": null, "color": "#3182F6"}, {"label": "187", "x": 3.16116, "y": 1306.7, "size": null, "color": "#3182F6"}, {"label": "188", "x": 3.33098, "y": 1609.7, "size": null, "color": "#8B5CF6"}, {"label": "189", "x": 3.63799, "y": 2364.7, "size": null, "color": "#F04452"}, {"label": "190", "x": 3.41407, "y": 2095, "size": null, "color": "#F04452"}, {"label": "191", "x": 3.39361, "y": 1719.2, "size": null, "color": "#8B5CF6"}, {"label": "192", "x": 3.26171, "y": 1504.9, "size": null, "color": "#8B5CF6"}, {"label": "193", "x": 3.18848, "y": 1437.6, "size": null, "color": "#8B5CF6"}, {"label": "194", "x": 3.32717, "y": 1983.3, "size": null, "color": "#F04452"}, {"label": "195", "x": 3.16596, "y": 1358.1, "size": null, "color": "#3182F6"}, {"label": "196", "x": 3.60547, "y": 1899.9, "size": null, "color": "#F04452"}, {"label": "197", "x": 3.17266, "y": 1310.6, "size": null, "color": "#3182F6"}, {"label": "198", "x": 3.20672, "y": 1517.1, "size": null, "color": "#8B5CF6"}, {"label": "199", "x": 3.14983, "y": 1310.7, "size": null, "color": "#3182F6"}, {"label": "200", "x": 3.23847, "y": 1656.9, "size": null, "color": "#8B5CF6"}, {"label": "201", "x": 3.4347, "y": 1778.9, "size": null, "color": "#F04452"}, {"label": "202", "x": 3.4759, "y": 1713.6, "size": null, "color": "#8B5CF6"}, {"label": "203", "x": 3.28296, "y": 1684.1, "size": null, "color": "#8B5CF6"}, {"label": "204", "x": 3.36981, "y": 1856.1, "size": null, "color": "#F04452"}, {"label": "205", "x": 3.15256, "y": 1344.1, "size": null, "color": "#3182F6"}, {"label": "206", "x": 3.16331, "y": 1315, "size": null, "color": "#3182F6"}, {"label": "207", "x": 3.15097, "y": 1315.6, "size": null, "color": "#3182F6"}, {"label": "208", "x": 3.20243, "y": 1432.6, "size": null, "color": "#8B5CF6"}, {"label": "209", "x": 3.2319, "y": 1520.7, "size": null, "color": "#8B5CF6"}, {"label": "210", "x": 3.15628, "y": 1329.2, "size": null, "color": "#3182F6"}, {"label": "211", "x": 3.15259, "y": 1308.2, "size": null, "color": "#3182F6"}, {"label": "212", "x": 3.2558, "y": 1364.7, "size": null, "color": "#3182F6"}, {"label": "213", "x": 3.38915, "y": 1681.5, "size": null, "color": "#8B5CF6"}, {"label": "214", "x": 3.4288, "y": 1811.1, "size": null, "color": "#F04452"}, {"label": "215", "x": 3.25921, "y": 1594.9, "size": null, "color": "#8B5CF6"}, {"label": "216", "x": 3.31269, "y": 1968.5, "size": null, "color": "#F04452"}, {"label": "217", "x": 3.4595, "y": 1707.3, "size": null, "color": "#8B5CF6"}, {"label": "218", "x": 3.17592, "y": 1329.3, "size": null, "color": "#3182F6"}, {"label": "219", "x": 3.18187, "y": 1415.1, "size": null, "color": "#8B5CF6"}, {"label": "220", "x": 3.2052, "y": 1512.7, "size": null, "color": "#8B5CF6"}, {"label": "221", "x": 3.26574, "y": 1547, "size": null, "color": "#8B5CF6"}, {"label": "222", "x": 3.215, "y": 1368.4, "size": null, "color": "#3182F6"}, {"label": "223", "x": 3.22128, "y": 1549.1, "size": null, "color": "#8B5CF6"}, {"label": "224", "x": 3.63574, "y": 2259.2, "size": null, "color": "#F04452"}, {"label": "225", "x": 3.24812, "y": 1616.2, "size": null, "color": "#8B5CF6"}, {"label": "226", "x": 3.22809, "y": 1480.4, "size": null, "color": "#8B5CF6"}, {"label": "227", "x": 3.87297, "y": 1596, "size": null, "color": "#8B5CF6"}, {"label": "228", "x": 3.36747, "y": 1797.1, "size": null, "color": "#F04452"}, {"label": "229", "x": 3.23535, "y": 1653.5, "size": null, "color": "#8B5CF6"}, {"label": "230", "x": 3.24795, "y": 1565.4, "size": null, "color": "#8B5CF6"}, {"label": "231", "x": 3.24544, "y": 1641.8, "size": null, "color": "#8B5CF6"}, {"label": "232", "x": 3.26442, "y": 1715, "size": null, "color": "#8B5CF6"}, {"label": "233", "x": 3.2739, "y": 1745.1, "size": null, "color": "#8B5CF6"}, {"label": "234", "x": 3.26129, "y": 1612.8, "size": null, "color": "#8B5CF6"}, {"label": "235", "x": 3.24326, "y": 1581, "size": null, "color": "#8B5CF6"}, {"label": "236", "x": 3.19346, "y": 1353.5, "size": null, "color": "#3182F6"}, {"label": "237", "x": 3.49923, "y": 1773, "size": null, "color": "#F04452"}, {"label": "238", "x": 3.14582, "y": 1303.4, "size": null, "color": "#3182F6"}, {"label": "239", "x": 3.14251, "y": 1314.2, "size": null, "color": "#3182F6"}, {"label": "240", "x": 3.24733, "y": 1605.4, "size": null, "color": "#8B5CF6"}], "xLabel": "log10(산소 777nm(O 777nm))", "yLabel": "규소 288nm(Si 288nm)", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byExpression", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "kind": "scatter", "sort": null, "realDim": "[행번호]", "dims": [{"name": "점", "label": "표본 점"}], "measures": [{"label": "log10(산소 777nm(O 777nm))", "real": "Log10(Avg([O 777nm]))", "preview": "Sum([O 777nm])", "fmt": "#,##0.0", "series": null}, {"label": "규소 288nm(Si 288nm)", "real": "Avg([Si 288nm])", "preview": "Sum([Si 288nm])", "fmt": "#,##0", "series": null}], "header": ["점", "O 777nm", "Si 288nm"], "rows": [["1", "3.20069", "1522.6"], ["2", "3.5631", "2139.8"], ["3", "3.31175", "1772.5"], ["4", "3.34333", "1678.9"], ["5", "3.24993", "1650.9"], ["6", "3.19659", "1320.2"], ["7", "3.23444", "1354.1"], ["8", "3.15863", "1385.3"], ["9", "3.37471", "1994.6"], ["10", "3.26152", "1703.4"], ["11", "3.21", "1350.6"], ["12", "3.1602", "1305.9"], ["13", "3.17722", "1343.5"], ["14", "3.20661", "1502.8"], ["15", "3.4264", "1908.8"], ["16", "3.14095", "1308.7"], ["17", "3.22006", "1341.4"], ["18", "3.32412", "2010"], ["19", "3.20572", "1408.5"], ["20", "3.39477", "1742.2"], ["21", "3.23591", "1522.8"], ["22", "3.30645", "1960.8"], ["23", "3.24376", "1610.4"], ["24", "3.41275", "1889.4"], ["25", "3.19943", "1332.7"], ["26", "3.50491", "1875"], ["27", "3.38934", "1667.3"], ["28", "3.35712", "1976.6"], ["29", "3.51176", "1818.7"], ["30", "3.23611", "1616.6"], ["31", "3.16634", "1352.3"], ["32", "3.58487", "1724.1"], ["33", "3.21627", "1514.6"], ["34", "3.19058", "1447.4"], ["35", "3.58081", "1870.9"], ["36", "3.23363", "1641.4"], ["37", "3.33774", "1977.1"], ["38", "3.20282", "1343.9"], ["39", "3.15951", "1320.7"], ["40", "3.19857", "1540.8"], ["41", "3.6737", "1854.2"], ["42", "3.29942", "1781.5"], ["43", "3.25484", "1671.2"], ["44", "3.18139", "1398"], ["45", "3.20917", "1404.3"], ["46", "3.30636", "1989.6"], ["47", "3.1951", "1330.6"], ["48", "3.54711", "1879.8"], ["49", "3.19338", "1343.8"], ["50", "3.57006", "2090.8"], ["51", "3.22324", "1496.5"], ["52", "3.24534", "1616"], ["53", "3.16017", "1320"], ["54", "3.22727", "1639.4"], ["55", "3.21706", "1532"], ["56", "3.54786", "2040.1"], ["57", "3.15317", "1301.7"], ["58", "3.2479", "1631"], ["59", "3.16191", "1345.6"], ["60", "3.25375", "1662.3"], ["61", "3.21008", "1489.6"], ["62", "3.232", "1612.1"], ["63", "3.75646", "1936.2"], ["64", "3.51052", "1704.7"], ["65", "3.21487", "1547.9"], ["66", "3.25907", "1745.8"], ["67", "3.19866", "1503"], ["68", "3.26342", "1673.2"], ["69", "3.1896", "1320.6"], ["70", "3.23616", "1487.8"], ["71", "3.52447", "1786.5"], ["72", "3.13082", "1299.1"], ["73", "3.24719", "1609.3"], ["74", "3.45735", "1751.8"], ["75", "3.23325", "1495"], ["76", "3.5828", "1729"], ["77", "3.56006", "1837.6"], ["78", "3.22606", "1541.5"], ["79", "3.58519", "1810.3"], ["80", "3.38135", "1643.7"], ["81", "3.39494", "2092.4"], ["82", "3.44454", "1733.6"], ["83", "3.16483", "1394"], ["84", "3.23965", "1648.7"], ["85", "3.13085", "1312.4"], ["86", "3.48694", "2000.4"], ["87", "3.17056", "1338.2"], ["88", "3.23626", "1568"], ["89", "3.15269", "1314.7"], ["90", "3.24895", "1672.8"], ["91", "3.48664", "1789.9"], ["92", "3.34301", "1965.5"], ["93", "3.5039", "1693.7"], ["94", "3.34363", "1724.1"], ["95", "3.57476", "1991.8"], ["96", "3.19457", "1478.7"], ["97", "3.38791", "1919.2"], ["98", "3.27047", "1589.2"], ["99", "3.18187", "1346.6"], ["100", "3.30149", "1745.6"], ["101", "3.39317", "1804.9"], ["102", "3.36508", "1607.1"], ["103", "3.22425", "1505.7"], ["104", "3.18758", "1348.7"], ["105", "3.43074", "1746.3"], ["106", "3.60244", "2011.5"], ["107", "3.26036", "1642.9"], ["108", "3.21139", "1519.7"], ["109", "3.39349", "1721.3"], ["110", "3.24917", "1682.4"], ["111", "3.59159", "1855.6"], ["112", "3.23302", "1508.2"], ["113", "3.16161", "1329.4"], ["114", "3.21961", "1503.2"], ["115", "3.22961", "1521.4"], ["116", "3.96283", "1503.3"], ["117", "3.63852", "1716.9"], ["118", "3.6917", "1817.6"], ["119", "3.47238", "1844.9"], ["120", "3.28881", "1744"], ["121", "3.22909", "1558.4"], ["122", "3.16444", "1305.7"], ["123", "3.19117", "1335.5"], ["124", "3.3751", "1642.1"], ["125", "3.26288", "1609.2"], ["126", "3.29979", "1600.8"], ["127", "3.17316", "1362.6"], ["128", "3.31954", "1754"], ["129", "3.48004", "1696.7"], ["130", "3.47731", "1711.5"], ["131", "3.17432", "1366"], ["132", "3.21977", "1504"], ["133", "3.33076", "1964.7"], ["134", "3.23284", "1523.7"], ["135", "3.39747", "1779.5"], ["136", "3.23992", "1633.8"], ["137", "3.89731", "1642.1"], ["138", "3.22812", "1592.1"], ["139", "3.423", "1733.7"], ["140", "3.27674", "1828.1"], ["141", "3.16708", "1327.9"], ["142", "3.21179", "1526.2"], ["143", "3.3983", "1687.7"], ["144", "3.21785", "1517.4"], ["145", "3.2193", "1547.2"], ["146", "3.13564", "1300.1"], ["147", "3.22214", "1520.4"], ["148", "3.57616", "1898.5"], ["149", "3.15833", "1298.4"], ["150", "3.43228", "1797.8"], ["151", "3.48413", "1893.9"], ["152", "3.15818", "1316.1"], ["153", "3.49191", "1948.7"], ["154", "3.23882", "1579.3"], ["155", "3.24888", "1629"], ["156", "3.33756", "1888.3"], ["157", "3.26231", "1622.7"], ["158", "3.27635", "1771.4"], ["159", "3.49758", "1675.5"], ["160", "3.40783", "1955.5"], ["161", "3.14937", "1322.3"], ["162", "3.42768", "1808.6"], ["163", "3.27096", "1584.4"], ["164", "3.1986", "1337.8"], ["165", "3.17508", "1406.3"], ["166", "3.5193", "1921.8"], ["167", "3.27231", "1718.8"], ["168", "3.19285", "1338.6"], ["169", "3.42935", "1726"], ["170", "3.26979", "1696.2"], ["171", "3.49857", "1723.2"], ["172", "3.24388", "1519.9"], ["173", "3.13181", "1291.3"], ["174", "3.20328", "1349.8"], ["175", "3.20306", "1501"], ["176", "3.44827", "1923"], ["177", "3.22253", "1403"], ["178", "3.52139", "1763.2"], ["179", "3.54459", "1714"], ["180", "3.18727", "1335.7"], ["181", "3.64621", "2279.5"], ["182", "3.18913", "1335.7"], ["183", "3.27655", "1663.5"], ["184", "3.25188", "1595"], ["185", "3.54343", "1713.5"], ["186", "3.16298", "1301.5"], ["187", "3.16116", "1306.7"], ["188", "3.33098", "1609.7"], ["189", "3.63799", "2364.7"], ["190", "3.41407", "2095"], ["191", "3.39361", "1719.2"], ["192", "3.26171", "1504.9"], ["193", "3.18848", "1437.6"], ["194", "3.32717", "1983.3"], ["195", "3.16596", "1358.1"], ["196", "3.60547", "1899.9"], ["197", "3.17266", "1310.6"], ["198", "3.20672", "1517.1"], ["199", "3.14983", "1310.7"], ["200", "3.23847", "1656.9"], ["201", "3.4347", "1778.9"], ["202", "3.4759", "1713.6"], ["203", "3.28296", "1684.1"], ["204", "3.36981", "1856.1"], ["205", "3.15256", "1344.1"], ["206", "3.16331", "1315"], ["207", "3.15097", "1315.6"], ["208", "3.20243", "1432.6"], ["209", "3.2319", "1520.7"], ["210", "3.15628", "1329.2"], ["211", "3.15259", "1308.2"], ["212", "3.2558", "1364.7"], ["213", "3.38915", "1681.5"], ["214", "3.4288", "1811.1"], ["215", "3.25921", "1594.9"], ["216", "3.31269", "1968.5"], ["217", "3.4595", "1707.3"], ["218", "3.17592", "1329.3"], ["219", "3.18187", "1415.1"], ["220", "3.2052", "1512.7"], ["221", "3.26574", "1547"], ["222", "3.215", "1368.4"], ["223", "3.22128", "1549.1"], ["224", "3.63574", "2259.2"], ["225", "3.24812", "1616.2"], ["226", "3.22809", "1480.4"], ["227", "3.87297", "1596"], ["228", "3.36747", "1797.1"], ["229", "3.23535", "1653.5"], ["230", "3.24795", "1565.4"], ["231", "3.24544", "1641.8"], ["232", "3.26442", "1715"], ["233", "3.2739", "1745.1"], ["234", "3.26129", "1612.8"], ["235", "3.24326", "1581"], ["236", "3.19346", "1353.5"], ["237", "3.49923", "1773"], ["238", "3.14582", "1303.4"], ["239", "3.14251", "1314.2"], ["240", "3.24733", "1605.4"]], "rjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "규소 288nm(Si 288nm) ↔ 산소 777nm(O 777nm)", "subtitle": "ρ 0.89 · r 0.56", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[행번호]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Log10(Avg([O 777nm]))", "qLabel": "log10(산소 777nm(O 777nm))", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Avg([Si 288nm]) >= 1754, RGB(240,68,82), If(Avg([Si 288nm]) <= 1406.3, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Avg([Si 288nm])", "qLabel": "규소 288nm(Si 288nm)", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}, "pjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "규소 288nm(Si 288nm) ↔ 산소 777nm(O 777nm)", "subtitle": "ρ 0.89 · r 0.56", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[점]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([O 777nm])", "qLabel": "log10(산소 777nm(O 777nm))", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Sum([Si 288nm]) >= 1754, RGB(240,68,82), If(Sum([Si 288nm]) <= 1406.3, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Sum([Si 288nm])", "qLabel": "규소 288nm(Si 288nm)", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}}, "semi_defect-1": {"model": {"type": "barchart", "title": "끝 전하(charge_to)에 따른 평균 결함 준위(PBE)(mba_pbe)", "subtitle": "ρ -0.89 · n 2,910", "message": null, "dataSource": "semi_defect_미리보기1 · 10행", "notes": [], "categories": ["-5", "-4", "-3", "-2", "-1", "0", "1", "2", "3", "4"], "series": [{"name": "평균 결함 준위(PBE)(mba_pbe)", "values": [3.0588611111111113, 2.6941, 3.0397180043383947, 2.490824295010846, 1.9062754880694144, 1.2204620390455532, 0.4664642082429501, -0.22379175704989154, -0.8446055555555555, -1.2448000000000001], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "끝 전하(charge_to)", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byMeasure", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "kind": "bar", "sort": "dim_num", "realDim": null, "dims": [{"name": "charge_to", "label": "끝 전하(charge_to)"}], "measures": [{"label": "평균 결함 준위(PBE)(mba_pbe)", "real": "Avg([mba_pbe])", "preview": "Sum([mba_pbe 합계]) / Sum([건수])", "fmt": "#,##0.0", "series": null}], "header": ["charge_to", "mba_pbe 합계", "건수"], "rows": [["-5", "110.119", "36"], ["-4", "96.9876", "36"], ["-3", "1401.31", "461"], ["-2", "1148.27", "461"], ["-1", "878.793", "461"], ["0", "562.633", "461"], ["1", "215.04", "461"], ["2", "-103.168", "461"], ["3", "-30.4058", "36"], ["4", "-44.8128", "36"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "끝 전하(charge_to)에 따른 평균 결함 준위(PBE)(mba_pbe)", "subtitle": "ρ -0.89 · n 2,910", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[charge_to]"], "qFieldLabels": ["끝 전하(charge_to)"], "qSortCriterias": [{"qSortByNumeric": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([mba_pbe])", "qLabel": "평균 결함 준위(PBE)(mba_pbe)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byMeasure", "measureScheme": "sg", "byMeasureDef": {"type": "expression", "key": "Avg([mba_pbe])", "label": "평균 결함 준위(PBE)(mba_pbe)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "끝 전하(charge_to)에 따른 평균 결함 준위(PBE)(mba_pbe)", "subtitle": "ρ -0.89 · n 2,910", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[charge_to]"], "qFieldLabels": ["끝 전하(charge_to)"], "qSortCriterias": [{"qSortByNumeric": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([mba_pbe 합계]) / Sum([건수])", "qLabel": "평균 결함 준위(PBE)(mba_pbe)", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byMeasure", "measureScheme": "sg", "byMeasureDef": {"type": "expression", "key": "Sum([mba_pbe 합계]) / Sum([건수])", "label": "평균 결함 준위(PBE)(mba_pbe)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}}, "semi_defect-4": {"model": {"type": "barchart", "title": "모재 원소 B(host_element_b)별 평균 밴드 정렬 이동(ba_shift)", "subtitle": "η² 0.87 · n 2,910", "message": null, "dataSource": "semi_defect_미리보기4 · 8행", "notes": [], "categories": ["S", "P", "셀레늄·황(SeS)", "셀레늄(Se)", "비소(As)", "텔루륨·셀레늄(TeSe)", "텔루륨(Te)", "안티몬(Sb)"], "series": [{"name": "평균 밴드 정렬 이동(ba_shift)", "values": [0.6515000000000001, 0.6205141666666666, 0.608, 0.5953989898989899, 0.5913716666666667, 0.5299999999999999, 0.508, 0.44699083333333334], "kind": "bar", "axis": 0, "pointColors": null, "format": "0.000"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "모재 원소 B(host_element_b)", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "host_element_b", "label": "모재 원소 B(host_element_b)"}], "measures": [{"label": "평균 밴드 정렬 이동(ba_shift)", "real": "Avg([ba_shift])", "preview": "Sum([ba_shift 합계]) / Sum([건수])", "fmt": "0.000", "series": null}], "header": ["host_element_b", "ba_shift 합계", "건수"], "rows": [["S", "128.997", "198"], ["P", "74.4617", "120"], ["셀레늄·황(SeS)", "80.256", "132"], ["셀레늄(Se)", "117.889", "198"], ["비소(As)", "70.9646", "120"], ["텔루륨·셀레늄(TeSe)", "69.96", "132"], ["텔루륨(Te)", "960.12", "1890"], ["안티몬(Sb)", "53.6389", "120"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "모재 원소 B(host_element_b)별 평균 밴드 정렬 이동(ba_shift)", "subtitle": "η² 0.87 · n 2,910", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[host_element_b]"], "qFieldLabels": ["모재 원소 B(host_element_b)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([ba_shift])", "qLabel": "평균 밴드 정렬 이동(ba_shift)", "qNumFormat": {"qType": "F", "qFmt": "0.000", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "모재 원소 B(host_element_b)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "모재 원소 B(host_element_b)별 평균 밴드 정렬 이동(ba_shift)", "subtitle": "η² 0.87 · n 2,910", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[host_element_b]"], "qFieldLabels": ["모재 원소 B(host_element_b)"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([ba_shift 합계]) / Sum([건수])", "qLabel": "평균 밴드 정렬 이동(ba_shift)", "qNumFormat": {"qType": "F", "qFmt": "0.000", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "모재 원소 B(host_element_b)"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}}}</script></main></div>
+<script src="assets/text.js"></script><script src="assets/chart.js"></script><script src="assets/page.js"></script><script src="assets/opt.js"></script>
+</body></html>

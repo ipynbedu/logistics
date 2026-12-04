@@ -1,0 +1,792 @@
+﻿nexar_data.best_price_usd,nexar_data.max_stock,category,manufacturer
+,,"RF Receivers, Transceivers",Espressif Systems
+,,,Seeed Studio
+,,,Seeed Studio
+,,DSPs - Digital Signal Processors,DFRobot
+,,,DFRobot
+,,,mikroElektronika
+,,,DFRobot
+,,NFC / RFID Components,Pycom
+,,NFC / RFID Components,DFRobot
+,,,DFRobot
+,,NFC / RFID Components,Pycom
+,,NFC / RFID Components,DFRobot
+,,NFC / RFID Components,Pycom
+,,NFC / RFID Components,Pycom
+,,NFC / RFID Components,Pycom
+,,,pcDuino
+,,NFC / RFID Components,Pycom
+,,,pcDuino
+,,NFC / RFID Components,Pycom
+,,DSPs - Digital Signal Processors,DFRobot
+,,DSPs - Digital Signal Processors,NXP Semiconductors
+,,Industrial Control,Allen Bradley
+,,Industrial Control,Allen Bradley
+,,,Allen Bradley
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,STMicroelectronics
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,DSPs - Digital Signal Processors,Adafruit Industries
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,DSPs - Digital Signal Processors,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,DSPs - Digital Signal Processors,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,Microcontrollers,Microchip
+,,,Microchip
+,,DSPs - Digital Signal Processors,Adafruit Industries
+,,DSPs - Digital Signal Processors,Arduino
+,,DSPs - Digital Signal Processors,Arduino
+,,DSPs - Digital Signal Processors,Arduino
+,,Microcontrollers,Microchip
+,,Embedded Processors and Controllers,Arduino
+,,Microcontrollers,Microchip
+,,,Velleman
+,,Microcontrollers,Microchip
+,,,Microchip
+,,Microcontrollers,Microchip
+,,,Microchip
+,,,Adafruit Industries
+,,Microcontrollers,SparkFun
+,,DSPs - Digital Signal Processors,Adafruit Industries
+,,Microcontrollers,Microchip
+,,DSPs - Digital Signal Processors,SparkFun
+,,DSPs - Digital Signal Processors,SparkFun
+,,,Microchip
+,,,Microchip
+,,,Atmel
+,,Microcontrollers,Microchip
+,,,Arduino
+,,,SparkFun
+,,DSPs - Digital Signal Processors,Seeed Studio
+,,DSPs - Digital Signal Processors,Seeed Studio
+,,,SparkFun
+,,,SparkFun
+,,,Adafruit Industries
+,,,SparkFun
+,,DSPs - Digital Signal Processors,Adafruit Industries
+,,,SparkFun
+,,DSPs - Digital Signal Processors,Analog Devices
+,,NFC / RFID Components,Seeed Studio
+,,DSPs - Digital Signal Processors,DFRobot
+,,DSPs - Digital Signal Processors,Seeed Studio
+,,,Adafruit Industries
+,,Microcontrollers,Arduino
+,,,Seeed Studio
+,,,Velleman
+,,,Velleman
+,,DSPs - Digital Signal Processors,mikroElektronika
+,,DSPs - Digital Signal Processors,Seeed Studio
+,,DSPs - Digital Signal Processors,SparkFun
+,,DSPs - Digital Signal Processors,mikroElektronika
+,,,mikroElektronika
+,,DSPs - Digital Signal Processors,Adafruit Industries
+,,,Analog Devices
+,,"LCD, OLED, Graphic Displays",BridgeTek
+,,,SparkFun
+,,DSPs - Digital Signal Processors,SparkFun
+,,DSPs - Digital Signal Processors,SparkFun
+,,DSPs - Digital Signal Processors,SparkFun
+,,Embedded Processors and Controllers,BridgeTek
+,,DSPs - Digital Signal Processors,DFRobot
+,,,Analog Devices
+,,DSPs - Digital Signal Processors,Analog Devices
+,,DSPs - Digital Signal Processors,DFRobot
+,,NFC / RFID Components,Adafruit Industries
+,,NFC / RFID Components,Adafruit Industries
+,,NFC / RFID Components,Olimex
+,,NFC / RFID Components,Olimex
+,,NFC / RFID Components,Espressif Systems
+,,NFC / RFID Components,Espressif Systems
+,,RF Transceiver Modules and Modems,Olimex
+,,NFC / RFID Components,Adafruit Industries
+,,NFC / RFID Components,Adafruit Industries
+,,,Adafruit Industries
+,,NFC / RFID Components,SparkFun
+,,NFC / RFID Components,SparkFun
+,,,SparkFun
+,,NFC / RFID Components,SparkFun
+,,RF Semiconductors and Devices,SparkFun
+,,DSPs - Digital Signal Processors,4D Systems
+,,NFC / RFID Components,Espressif Systems
+,,,Seeed Studio
+,,RF Transceiver Modules and Modems,Seeed Studio
+,,NFC / RFID Components,Espressif Systems
+,,NFC / RFID Components,Seeed Studio
+,,NFC / RFID Components,Seeed Studio
+,,NFC / RFID Components,Olimex
+,,NFC / RFID Components,Olimex
+,,,Seeed Studio
+,,RF Transceiver Modules and Modems,Espressif Systems
+,,NFC / RFID Components,Seeed Studio
+,,NFC / RFID Components,Seeed Studio
+,,,Ai-Thinker
+,,NFC / RFID Components,Seeed Studio
+,,,Seeed Studio
+,,RF Transceiver Modules and Modems,Adafruit Industries
+,,,Seeed Studio
+,,NFC / RFID Components,Adafruit Industries
+,,RF Transceiver Modules and Modems,Parallax
+,,RF Transceiver Modules and Modems,Adafruit Industries
+,,NFC / RFID Components,DFRobot
+,,RF Transceiver Modules and Modems,RF Solutions
+,,RF Transceiver Modules and Modems,RF Solutions
+,,,DFRobot
+,,Optoelectronics,4D Systems
+,,NFC / RFID Components,Adafruit Industries
+,,Optoelectronics,4D Systems
+,,NFC / RFID Components,M5Stack
+,,Optoelectronics,4D Systems
+,,Optoelectronics,4D Systems
+,,RF Transceiver Modules and Modems,Parallax
+,,DSPs - Digital Signal Processors,4D Systems
+,,,Seeed Studio
+,,RF Transceiver Modules and Modems,SparkFun
+,,,Seeed Studio
+,,,Seeed Studio
+,,NFC / RFID Components,Espressif Systems
+,,,Adafruit Industries
+,,NFC / RFID Components,Seeed Studio
+,,RF Transceiver Modules and Modems,Seeed Studio
+,,NFC / RFID Components,Espressif Systems
+,,NFC / RFID Components,Espressif Systems
+,,,mikroElektronika
+,,NFC / RFID Components,Adafruit Industries
+,,,Ai-Thinker
+,,,Ai-Thinker
+,,,Ai-Thinker
+,,,Ai-Thinker
+,,NFC / RFID Components,Espressif Systems
+,,,Jameco Valuepro
+,,,Arndt Electronic
+,,,Espressif Systems
+,,,XinaBox
+,,,Adafruit Industries
+,,NFC / RFID Components,SparkFun
+,,,Adafruit Industries
+,,,Seeed Studio
+,,NFC / RFID Components,Seeed Studio
+,,,SparkFun
+,,RF Transceiver Modules and Modems,Seeed Studio
+,,,Velleman
+,,,Velleman
+,,"RF Receivers, Transceivers",Seeed Studio
+,,,Seeed Studio
+,,,OKdo
+,,NFC / RFID Components,Pi Supply
+,,NFC / RFID Components,Arduino
+,,,Pimoroni
+,,,Olimex
+,,,Adafruit Industries
+,,,XinaBox
+,,RF Transceiver Modules and Modems,Espressif Systems
+,,,SparkFun
+,,,Antenova
+,,NFC / RFID Components,Espressif Systems
+,,,Espressif Systems
+,,,Espressif Systems
+,,,Espressif Systems
+,,NFC / RFID Components,Espressif Systems
+,,RF Transceiver Modules and Modems,Espressif Systems
+,,"RF Receivers, Transceivers",Espressif Systems
+,,NFC / RFID Components,Espressif Systems
+,,,Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,NFC / RFID Components,Espressif Systems
+,,,Espressif Systems
+,,NFC / RFID Components,Espressif Systems
+,,NFC / RFID Components,Espressif Systems
+,,RF Transceiver Modules and Modems,Espressif Systems
+,,NFC / RFID Components,Espressif Systems
+,,"RF Receivers, Transceivers",Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,"RF Receivers, Transceivers",Espressif Systems
+,,"RF Receivers, Transceivers",Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,RF Transceiver Modules and Modems,Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,RF Transceiver Modules and Modems,Espressif Systems
+,,RF Transceiver Modules and Modems,Espressif Systems
+,,RF Transceiver Modules and Modems,Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,"RF Receivers, Transceivers",Espressif Systems
+,,"RF Receivers, Transceivers",Espressif Systems
+,,"RF Receivers, Transceivers",Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,RF Transceiver Modules and Modems,Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,,Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,RF Transceiver Modules and Modems,Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,System on Chip (SoC),Espressif Systems
+,,Memory,GigaDevice
+,,Memory,GigaDevice
+,,,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Fixed Inductors,TDK
+,,Flash,GigaDevice
+,,Memory,GigaDevice
+,,,GigaDevice
+,,,GigaDevice
+,,,GigaDevice
+,,Microcontrollers,GigaDevice
+,,Microcontrollers,GigaDevice
+,,Memory,GigaDevice
+,,Memory,GigaDevice
+,,Flash,GigaDevice
+,,Memory,GigaDevice
+,,Flash,GigaDevice
+,,Microcontrollers,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Memory,GigaDevice
+,,Flash,GigaDevice
+,,Memory,GigaDevice
+,,Flash,GigaDevice
+,,Memory,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Memory,GigaDevice
+,,Flash,GigaDevice
+,,Memory,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Flash,GigaDevice
+,,Memory,GigaDevice
+,,Flash,GigaDevice
+,,Memory,GigaDevice
+,,Memory,GigaDevice
+,,Memory,GigaDevice
+,,Memory,GigaDevice
+23.671,14746.0,NFC / RFID Components,Texas Instruments
+41.65,38371.0,Linear ICs,Texas Instruments
+70.7145,37753.0,Motor Drivers,Texas Instruments
+63.2856,23762.0,Integrated Circuits (ICs),Texas Instruments
+13.6013,34451.0,Integrated Circuits (ICs),Texas Instruments
+60.1327,47761.0,Integrated Circuits (ICs),Texas Instruments
+35.0542,26204.0,Linear ICs,Texas Instruments
+0.449,64008.0,Integrated Circuits (ICs),Texas Instruments
+21.216,44685.0,Voltage Regulators - Switching,Texas Instruments
+53.406,11014.0,Motor Drivers,Texas Instruments
+69.7308,17869.0,Motor Drivers,Texas Instruments
+33.8641,14511.0,Voltage Regulators - Switching,Texas Instruments
+0.417,22601.0,Counters,Texas Instruments
+1.139,24842.0,NFC / RFID Components,Texas Instruments
+32.7822,21060.0,Motor Drivers,Texas Instruments
+6.336,19473.0,Motor Drivers,Texas Instruments
+0.37,32992.0,Display Drivers,Texas Instruments
+0.8464,400000.0,NFC / RFID Components,Texas Instruments
+1.272,32780.0,Embedded Processors and Controllers,Texas Instruments
+10.56,33969.0,NFC / RFID Components,Texas Instruments
+11.87,23102.0,NFC / RFID Components,Texas Instruments
+0.5419,50242.0,Touch Screen Controllers,Texas Instruments
+1.232,22460.0,Integrated Circuits (ICs),Texas Instruments
+100.836,13796.0,Integrated Circuits (ICs),Texas Instruments
+0.155,168124.0,LDO Voltage Regulators,Texas Instruments
+0.23,38208.0,Decoders and Multiplexers,Texas Instruments
+2.1896,20121.0,LDO Voltage Regulators,Texas Instruments
+1.1912,94810.0,DC-DC Switching Controllers,Texas Instruments
+4.04,10443.0,Voltage Regulators - Switching,Texas Instruments
+2.79202,60540.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.05,57238.0,Counters,Texas Instruments
+107.891,24208.0,Amplifiers - Audio,Texas Instruments
+11.4356,80020.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.058,237490.0,Integrated Circuits (ICs),Texas Instruments
+20.53,28824.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.08,280288.0,LED Drivers,Texas Instruments
+10.37,49809.0,Power Over Ethernet (PoE) Controllers,Texas Instruments
+1.3892,28494.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.17245,231482.0,Analog Switches and Multiplexers,Texas Instruments
+0.498,49650.0,LDO Voltage Regulators,Texas Instruments
+0.17,45239.0,Logic Gates,Texas Instruments
+0.368,179865.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.08,300567.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.12,71350.0,Latches and Flip Flops,Texas Instruments
+0.11,97114.0,Logic Gates,Texas Instruments
+1.93,29602.0,Voltage Regulators - Switching,Texas Instruments
+0.3972,96006.0,Power Switch ICs - Power Distribution,Texas Instruments
+0.1038,101282.0,Decoders and Multiplexers,Texas Instruments
+1.182,27790.0,Voltage Regulators - Switching,Texas Instruments
+11.439,20562.0,Integrated Circuits (ICs),Texas Instruments
+67.15,23109.0,Motor Drivers,Texas Instruments
+4.63,38037.0,"Buffers, Drivers and Transceivers",Texas Instruments
+0.181,123539.0,LDO Voltage Regulators,Texas Instruments
+0.10892,68460.0,Power Switch ICs - Power Distribution,Texas Instruments
+0.41258,241148.0,USB Interface ICs,Texas Instruments
+1.38,131881.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+9.44,30346.0,Voltage Regulators - Switching,Texas Instruments
+6.88352,41820.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+18.4,15040.0,LDO Voltage Regulators,Texas Instruments
+10.85,21989.0,Integrated Circuits (ICs),Texas Instruments
+6.88,39608.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+3.606,48169.0,"Clock Generators, PLLs, Frequency Synthesizers",Texas Instruments
+69.7308,34578.0,Integrated Circuits (ICs),Texas Instruments
+170.161,28604.0,DSPs - Digital Signal Processors,Texas Instruments
+0.98,148483.0,Voltage References,Texas Instruments
+0.2276,137628.0,Power Management - Specialized,Texas Instruments
+3.5273,18538.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+13.9546,24860.0,LDO Voltage Regulators,Texas Instruments
+0.91336,20869.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.139,151627.0,"Buffers, Drivers and Transceivers",Texas Instruments
+0.0075,22000.0,MOSFETs,Texas Instruments
+0.0487,1020655.0,LDO Voltage Regulators,Texas Instruments
+0.3626,48500.0,MOSFETs,Texas Instruments
+0.3037,39828.0,"Buffers, Drivers and Transceivers",Texas Instruments
+5.9432,16712.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.368,73919.0,LED Drivers,Texas Instruments
+0.26,55025.0,"Buffers, Drivers and Transceivers",Texas Instruments
+1.9975,17317.0,Power Factor Correction (PFC) Controllers,Texas Instruments
+0.3202,311740.0,Gate Drivers,Texas Instruments
+0.137,54073.0,MOSFETs,Texas Instruments
+0.1186,145558.0,Multivibrators,Texas Instruments
+0.1756,415251.0,LDO Voltage Regulators,Texas Instruments
+0.0558,110161.0,LDO Voltage Regulators,Texas Instruments
+0.2681,262071.0,Gate Drivers,Texas Instruments
+1.1396,34504.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.093,126110.0,Comparators,Texas Instruments
+0.06,228465.0,MOSFETs,Texas Instruments
+0.2167,63557.0,Logic Gates,Texas Instruments
+0.0611,197112.0,"Buffers, Drivers and Transceivers",Texas Instruments
+0.221,81285.0,Analog Switches and Multiplexers,Texas Instruments
+0.147,705400.0,LDO Voltage Regulators,Texas Instruments
+0.1,40847.0,Logic Gates,Texas Instruments
+0.466,94005.0,Integrated Circuits (ICs),Texas Instruments
+33.6477,25097.0,Motor Drivers,Texas Instruments
+0.3073,53726.0,DC-DC Switching Controllers,Texas Instruments
+0.4032,50000.0,LDO Voltage Regulators,Texas Instruments
+0.1288,44000.0,Decoders and Multiplexers,Texas Instruments
+0.3764,166829.0,MOSFETs,Texas Instruments
+0.2944,163781.0,MOSFETs,Texas Instruments
+0.644,106803.0,Voltage References,Texas Instruments
+0.65,30889.0,DSPs - Digital Signal Processors,Texas Instruments
+7.99985,18380.0,DSPs - Digital Signal Processors,Texas Instruments
+14.86698,47862.0,Microcontrollers,Texas Instruments
+2.881,18200.0,DSPs - Digital Signal Processors,Texas Instruments
+126.26566,26400.0,DSPs - Digital Signal Processors,Texas Instruments
+20.832,41560.0,DSPs - Digital Signal Processors,Texas Instruments
+20.23,24343.0,DSPs - Digital Signal Processors,Texas Instruments
+3.3037,45996.0,DSPs - Digital Signal Processors,Texas Instruments
+10.269,36784.0,DSPs - Digital Signal Processors,Texas Instruments
+4.13593,50548.0,Microcontrollers,Texas Instruments
+8.437,36384.0,Analog to Digital Converters (ADCs),Texas Instruments
+4.35,40203.0,DSPs - Digital Signal Processors,Texas Instruments
+4.87,42398.0,DSPs - Digital Signal Processors,Texas Instruments
+63.1396,33323.0,DSPs - Digital Signal Processors,Texas Instruments
+1.45746,272763.0,Power Management - Specialized,Texas Instruments
+6.4507,21001.0,DSPs - Digital Signal Processors,Texas Instruments
+14.3882,14815.0,Microcontrollers,Texas Instruments
+12.4476,18619.0,Microprocessors,Texas Instruments
+56.3712,38987.0,DSPs - Digital Signal Processors,Texas Instruments
+60.4709,24111.0,DSPs - Digital Signal Processors,Texas Instruments
+21.24,44673.0,DSPs - Digital Signal Processors,Texas Instruments
+15.9436,48849.0,Microprocessors,Texas Instruments
+8.2064,26571.0,DSPs - Digital Signal Processors,Texas Instruments
+1.55,31637.0,Digital to Analog Converters (DACs),Texas Instruments
+135.113,27064.0,DSPs - Digital Signal Processors,Texas Instruments
+7.28827,35270.0,Microcontrollers,Texas Instruments
+44.6844,17657.0,DSPs - Digital Signal Processors,Texas Instruments
+0.6587,17865.0,Digital to Analog Converters (DACs),Texas Instruments
+11.4927,17817.0,DSPs - Digital Signal Processors,Texas Instruments
+11.7392,42657.0,DSPs - Digital Signal Processors,Texas Instruments
+16.543,38039.0,DSPs - Digital Signal Processors,Texas Instruments
+17.156,150000.0,DSPs - Digital Signal Processors,Texas Instruments
+1.5364,34844.0,DSPs - Digital Signal Processors,Texas Instruments
+5.095,73673.0,Microcontrollers,Texas Instruments
+6.6424,28037.0,DSPs - Digital Signal Processors,Texas Instruments
+80.9508,20781.0,DSPs - Digital Signal Processors,Texas Instruments
+18.29782,29903.0,DSPs - Digital Signal Processors,Texas Instruments
+2.99,24126.0,Voltage Regulators - Switching,Texas Instruments
+0.65,31061.0,Power Factor Correction (PFC) Controllers,Texas Instruments
+4.2044,10222.0,DSPs - Digital Signal Processors,Texas Instruments
+65.116,45337.0,DSPs - Digital Signal Processors,Texas Instruments
+1.52,44630.0,Digital to Analog Converters (DACs),Texas Instruments
+10.60418,26451.0,DSPs - Digital Signal Processors,Texas Instruments
+7.50863,37281.0,Microcontrollers,Texas Instruments
+30.176,47660.0,DSPs - Digital Signal Processors,Texas Instruments
+3.1372,24671.0,Analog to Digital Converters (ADCs),Texas Instruments
+9.9291,63000.0,Microcontrollers,Texas Instruments
+51.19033,38164.0,DSPs - Digital Signal Processors,Texas Instruments
+31.759,19664.0,Microprocessors,Texas Instruments
+5.69282,40749.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+4.5908,23748.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.1472,42270.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.7176,34175.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.9104,102688.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.118,93985.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+2.806,60000.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.259,240900.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+1.7756,40483.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+1.1482,104400.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+1.6413,43575.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.4227,163301.0,Amplifiers - Current Sense,Texas Instruments
+3.2457,41947.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.5336,150791.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+4.534,10031.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.613,60182.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.5253,195953.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+1.97078,63200.0,Amplifiers - Audio,Texas Instruments
+0.555,600000.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+1.7557,64651.0,Amplifiers - Audio,Texas Instruments
+0.04881,246764.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.0746,123019.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+2.7116,39110.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.08,60000.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.98,66005.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.071,96076.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.39659,101978.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+1.0083,70000.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.23,40769.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.35,799422.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.24172,131005.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.429,202514.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.0562,38425.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.362,44687.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+0.255,148772.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Texas Instruments
+9.6817,39088.0,Analog Switches and Multiplexers,Analog Devices
+2.2356,16033.0,Analog Switches and Multiplexers,Analog Devices
+0.56,82021.0,Temperature and Humidity Sensors,Analog Devices
+18.1482,20358.0,Microcontrollers,Analog Devices
+31.4456,27653.0,Analog to Digital Converters (ADCs),Analog Devices
+8.0224,46711.0,Analog to Digital Converters (ADCs),Analog Devices
+1.2604,34749.0,Analog Switches and Multiplexers,Analog Devices
+3.9716,49188.0,Analog to Digital Converters (ADCs),Analog Devices
+8.5569,46473.0,Analog to Digital Converters (ADCs),Analog Devices
+6.348,37379.0,Analog to Digital Converters (ADCs),Analog Devices
+15.2,34403.0,Analog to Digital Converters (ADCs),Analog Devices
+3.013,18895.0,Analog to Digital Converters (ADCs),Analog Devices
+0.515,49316.0,Analog Switches and Multiplexers,Analog Devices
+0.919,48018.0,Analog Switches and Multiplexers,Analog Devices
+5.637,20019.0,Analog to Digital Converters (ADCs),Analog Devices
+1.54,33298.0,Analog Switches and Multiplexers,Analog Devices
+1.819,44219.0,Analog to Digital Converters (ADCs),Analog Devices
+4.06,21070.0,Analog to Digital Converters (ADCs),Analog Devices
+13.5065,17620.0,Analog to Digital Converters (ADCs),Analog Devices
+1.656,35000.0,Analog Switches and Multiplexers,Analog Devices
+7.6906,36920.0,Analog to Digital Converters (ADCs),Analog Devices
+1.24,43288.0,Analog Switches and Multiplexers,Analog Devices
+1.01,51602.0,Analog Switches and Multiplexers,Analog Devices
+1.3901,94000.0,Analog to Digital Converters (ADCs),Analog Devices
+1.36,70400.0,Analog Switches and Multiplexers,Analog Devices
+0.65,46690.0,Analog to Digital Converters (ADCs),Analog Devices
+23.39848,8469.0,Analog Switches and Multiplexers,Analog Devices
+6.486,35643.0,Analog to Digital Converters (ADCs),Analog Devices
+5.871,43234.0,Analog to Digital Converters (ADCs),Analog Devices
+12.254,100000.0,Analog to Digital Converters (ADCs),Analog Devices
+6.94,30588.0,Analog to Digital Converters (ADCs),Analog Devices
+3.2292,20271.0,Analog to Digital Converters (ADCs),Analog Devices
+3.544,17597.0,Analog to Digital Converters (ADCs),Analog Devices
+3.6,27223.0,Analog to Digital Converters (ADCs),Analog Devices
+3.5236,37850.0,Analog to Digital Converters (ADCs),Analog Devices
+3.9652,36097.0,Amplifiers - Video,Analog Devices
+5.29,46277.0,Analog to Digital Converters (ADCs),Analog Devices
+13.235,35648.0,Analog to Digital Converters (ADCs),Analog Devices
+0.6992,48672.0,Analog to Digital Converters (ADCs),Analog Devices
+4.8751,18859.0,Analog to Digital Converters (ADCs),Analog Devices
+26.35514,31575.0,Analog to Digital Converters (ADCs),Analog Devices
+9.43,44810.0,Analog to Digital Converters (ADCs),Analog Devices
+4.807,49835.0,Analog to Digital Converters (ADCs),Analog Devices
+10.784,27487.0,Analog Switches and Multiplexers,Analog Devices
+18.37402,40950.0,Analog Switches and Multiplexers,Analog Devices
+7.11284,15671.0,Analog to Digital Converters (ADCs),Analog Devices
+3.12,26175.0,Analog to Digital Converters (ADCs),Analog Devices
+1.802,41340.0,Analog to Digital Converters (ADCs),Analog Devices
+21.482,36754.0,Analog to Digital Converters (ADCs),Analog Devices
+9.01,35664.0,Analog to Digital Converters (ADCs),Analog Devices
+13.12318,42654.0,Analog to Digital Converters (ADCs),Analog Devices
+7.306,45265.0,Analog to Digital Converters (ADCs),Analog Devices
+2.4656,46699.0,Analog to Digital Converters (ADCs),Analog Devices
+8.83666,46473.0,Analog to Digital Converters (ADCs),Analog Devices
+0.8712,15255.0,Analog to Digital Converters (ADCs),Analog Devices
+4.5071,24889.0,Analog to Digital Converters (ADCs),Analog Devices
+29.4768,26515.0,Analog to Digital Converters (ADCs),Analog Devices
+3.843,34066.0,Analog to Digital Converters (ADCs),Analog Devices
+1.6836,43231.0,Analog to Digital Converters (ADCs),Analog Devices
+7.0564,30947.0,Analog to Digital Converters (ADCs),Analog Devices
+9.0979,48237.0,Analog to Digital Converters (ADCs),Analog Devices
+2.277,17650.0,Analog to Digital Converters (ADCs),Analog Devices
+2.2778,32984.0,Analog Switches and Multiplexers,Analog Devices
+2.68,52100.0,Analog to Digital Converters (ADCs),Analog Devices
+8.19672,28318.0,Analog to Digital Converters (ADCs),Analog Devices
+38.92,46406.0,Analog to Digital Converters (ADCs),Analog Devices
+5.14402,21093.0,Analog to Digital Converters (ADCs),Analog Devices
+4.889,37490.0,Analog to Digital Converters (ADCs),Analog Devices
+0.92,54111.0,Analog to Digital Converters (ADCs),Analog Devices
+5.54,37005.0,Analog to Digital Converters (ADCs),Analog Devices
+2.102,19486.0,Analog Switches and Multiplexers,Analog Devices
+29.6715,43855.0,Voltage Regulators - Linear,Analog Devices
+15.14,36969.0,Analog to Digital Converters (ADCs),Analog Devices
+2.823,30526.0,Analog to Digital Converters (ADCs),Analog Devices
+1.5836,62651.0,Analog Switches and Multiplexers,Analog Devices
+6.6567,66000.0,Analog to Digital Converters (ADCs),Analog Devices
+1.353,20024.0,Analog to Digital Converters (ADCs),Analog Devices
+8.456,29251.0,Analog to Digital Converters (ADCs),Analog Devices
+17.769,44014.0,Analog to Digital Converters (ADCs),Analog Devices
+4.5172,49269.0,Analog to Digital Converters (ADCs),Analog Devices
+11.5184,33480.0,Analog to Digital Converters (ADCs),Analog Devices
+6.34844,38414.0,Analog to Digital Converters (ADCs),Analog Devices
+10.416,28709.0,Analog to Digital Converters (ADCs),Analog Devices
+5.9388,45655.0,Analog to Digital Converters (ADCs),Analog Devices
+0.9568,58280.0,Analog Switches and Multiplexers,Analog Devices
+4.2872,32736.0,Analog to Digital Converters (ADCs),Analog Devices
+0.6295,66606.0,Analog Switches and Multiplexers,Analog Devices
+4.84,33512.0,Analog to Digital Converters (ADCs),Analog Devices
+3.5788,20777.0,Amplifiers - Video,Analog Devices
+13.6612,34552.0,Analog to Digital Converters (ADCs),Analog Devices
+9.7206,37441.0,Analog to Digital Converters (ADCs),Analog Devices
+3.7408,48527.0,Analog to Digital Converters (ADCs),Analog Devices
+0.3411,350770.0,Analog Switches and Multiplexers,Analog Devices
+4.6,26350.0,Analog to Digital Converters (ADCs),Analog Devices
+2.675,28788.0,Analog to Digital Converters (ADCs),Analog Devices
+4.39,36323.0,Analog to Digital Converters (ADCs),Analog Devices
+7.5256,40504.0,Analog to Digital Converters (ADCs),Analog Devices
+0.73,40165.0,Analog Switches and Multiplexers,Analog Devices
+1.55,25195.0,Analog Switches and Multiplexers,Analog Devices
+5.5568,39256.0,Analog to Digital Converters (ADCs),Analog Devices
+10.523,34994.0,DSPs - Digital Signal Processors,Analog Devices
+28.28,48015.0,DSPs - Digital Signal Processors,Analog Devices
+2.2354,44014.0,DSPs - Digital Signal Processors,Analog Devices
+16.543,30019.0,DSPs - Digital Signal Processors,Analog Devices
+20.5252,18687.0,DSPs - Digital Signal Processors,Analog Devices
+3.309,35392.0,Analog to Digital Converters (ADCs),Analog Devices
+15.8884,37675.0,Analog to Digital Converters (ADCs),Analog Devices
+27.0522,49782.0,DSPs - Digital Signal Processors,Analog Devices
+6.5136,39140.0,Analog to Digital Converters (ADCs),Analog Devices
+13.6804,28167.0,DSPs - Digital Signal Processors,Analog Devices
+0.4083,42664.0,Analog to Digital Converters (ADCs),Analog Devices
+5.8314,26948.0,Analog to Digital Converters (ADCs),Analog Devices
+7.686,37997.0,Analog to Digital Converters (ADCs),Analog Devices
+13.0824,43293.0,Analog to Digital Converters (ADCs),Analog Devices
+3.7659,46595.0,Digital to Analog Converters (DACs),Analog Devices
+1.7572,27508.0,Analog to Digital Converters (ADCs),Analog Devices
+4.5299,25652.0,Analog to Digital Converters (ADCs),Analog Devices
+2.0776,31622.0,Analog to Digital Converters (ADCs),Analog Devices
+3.57,19876.0,Analog to Digital Converters (ADCs),Analog Devices
+3.562,38708.0,Analog to Digital Converters (ADCs),Analog Devices
+2.49,48592.0,Analog to Digital Converters (ADCs),Analog Devices
+7.4627,44554.0,Analog to Digital Converters (ADCs),Analog Devices
+14.90482,29333.0,Analog to Digital Converters (ADCs),Analog Devices
+0.53214,42029.0,Linear ICs,Analog Devices
+4.9404,17436.0,Analog to Digital Converters (ADCs),Analog Devices
+1.1261,26503.0,Analog to Digital Converters (ADCs),Analog Devices
+411.043,34745.0,DSPs - Digital Signal Processors,Analog Devices
+22.9172,41340.0,Analog to Digital Converters (ADCs),Analog Devices
+21.2612,43830.0,DSPs - Digital Signal Processors,Analog Devices
+9.4484,39297.0,DSPs - Digital Signal Processors,Analog Devices
+1.0,42446.0,DSPs - Digital Signal Processors,Analog Devices
+5.491,47278.0,Analog to Digital Converters (ADCs),Analog Devices
+1.086,20519.0,Analog to Digital Converters (ADCs),Analog Devices
+4.3513,35816.0,Analog to Digital Converters (ADCs),Analog Devices
+2.383,41754.0,Analog to Digital Converters (ADCs),Analog Devices
+2.0,28221.0,DSPs - Digital Signal Processors,Analog Devices
+41.24,33233.0,DSPs - Digital Signal Processors,Analog Devices
+2.83,45243.0,Analog to Digital Converters (ADCs),Analog Devices
+6.118,24948.0,Analog to Digital Converters (ADCs),Analog Devices
+5.17,36415.0,Analog to Digital Converters (ADCs),Analog Devices
+0.426,143400.0,Analog to Digital Converters (ADCs),Analog Devices
+0.65,42824.0,Analog to Digital Converters (ADCs),Analog Devices
+2.3461,39000.0,Analog to Digital Converters (ADCs),Analog Devices
+4.807,31149.0,Analog to Digital Converters (ADCs),Analog Devices
+3.1004,200000.0,Analog to Digital Converters (ADCs),Analog Devices
+3.315,45942.0,Amplifiers - Video,Analog Devices
+2.4288,48456.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+50.2468,32627.0,RF Amplifiers,Analog Devices
+3.0268,49077.0,Amplifiers - Current Sense,Analog Devices
+2.7801,44703.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+117.732,17086.0,RF Amplifiers,Analog Devices
+2.5921,9332.0,RF Amplifiers,Analog Devices
+2.45294,43609.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+15.0731,41279.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+14.2226,29366.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+6.313,33145.0,Analog Switches and Multiplexers,Analog Devices
+2.179,279700.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+15.0968,30559.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+0.55643,118777.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+0.9936,20443.0,Amplifiers - Current Sense,Analog Devices
+1.7395,13428.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+2.442,26459.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+14.2462,24133.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+1.94824,12947.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+0.306,38928.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+2.9228,26550.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+14.199,29296.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+15.1204,36781.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+0.5391,50886.0,Amplifiers - Current Sense,Analog Devices
+1.3181,12503.0,RF Amplifiers,Analog Devices
+14.8841,25271.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+0.192,36016.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+0.91826,49530.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+1.1716,113650.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+3.9587,47106.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+1.042,38158.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+11.4724,29502.0,Sensor and Detector Interfaces,Analog Devices
+1.4956,76997.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+126.012,27356.0,RF Amplifiers,Analog Devices
+1.8124,68479.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+3.449,22295.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+2.412,47678.0,Amplifiers - Current Sense,Analog Devices
+0.5187,118060.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+0.319,46381.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+2.202,22985.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+5.9682,34452.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+1.1868,30695.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+0.9275,59623.0,Amplifiers - Audio,Analog Devices
+1.548,47017.0,Amplifiers - Current Sense,Analog Devices
+3.9008,45189.0,"Amplifiers - Op Amps, Buffer, Instrumentation",Analog Devices
+0.7636,1000000.0,Amplifiers - Current Sense,Analog Devices
+99.99,427.0,DSPs - Digital Signal Processors,Xilinx
+1792.85,,DSPs - Digital Signal Processors,Xilinx
+15.87,661.0,Cables and Wire,Xilinx
+15.946,41940.0,CPLDs - Complex Programming Logic Devices,Xilinx
+,,DSPs - Digital Signal Processors,Xilinx
+11.0,39758.0,CPLDs - Complex Programming Logic Devices,Xilinx
+99.99,432.0,DSPs - Digital Signal Processors,Xilinx
+3.9575,33069.0,FPGAs - Field Programmable Gate Arrays,Xilinx
+6.051,46856.0,CPLDs - Complex Programming Logic Devices,Xilinx
+4.048,34988.0,FPGAs - Field Programmable Gate Arrays,Xilinx
+7.0,26167.0,FPGAs - Field Programmable Gate Arrays,Xilinx
+83.7,1530.0,DSPs - Digital Signal Processors,Xilinx
