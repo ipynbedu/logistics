@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml01_late",
+ "title": "주문이 늦게 배송될지 미리 알기 (지연 배송 위험)",
+ "metric": "f1",
+ "label": "late",
+ "problem_no": 1,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   0.6767,
+   1.0
+  ],
+  [
+   0.6767,
+   0.8
+  ],
+  [
+   0.5517,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 0.5517,
+  "baseline_val": 0.6767,
+  "target_val": 0.6767
+ },
+ "experiments": [
+  {
+   "name": "① 배송 방식(shipping_mode) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "shipping_mode"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 클래스 가중치 켜기",
+   "rules": [
+    {
+     "key": "CLASS_WEIGHT",
+     "eq": "balanced"
+    }
+   ]
+  },
+  {
+   "name": "④ 파생 변수 is_weekend 추가",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "contains": "is_weekend"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "배송 방식을 뺐더니 F1 이 크게 떨어졌다면 무엇을 뜻하나요?",
+   "options": [
+    "a) 배송 방식이 지연을 가장 잘 설명하는 정보다",
+    "b) 모델이 과적합되었다",
+    "c) 검증 데이터가 바뀌었다"
+   ],
+   "answer_hash": "3a934b8551"
+  },
+  {
+   "q": "실제 배송일수를 입력에 넣으면 점수가 거의 완벽해지는 이유는?",
+   "options": [
+    "a) 실제 배송일수는 배송이 끝나야 알 수 있는 값이라 정답을 미리 보는 셈이다",
+    "b) 랜덤 포레스트가 원래 강하다",
+    "c) 데이터가 많아서"
+   ],
+   "answer_hash": "3a934b8551"
+  }
+ ],
+ "report_keywords": [
+  "f1",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

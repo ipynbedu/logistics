@@ -1,0 +1,11 @@
+﻿변수,영향도
+관측 최고 수위(ft)(observed_max_ft),0.319765
+최근 7일 평균 수위(trailing7_mean),0.248739
+기준까지 여유(ft)(margin_ft),0.247035
+침수 기준 수위(ft)(threshold_ft),0.224474
+최근 30일 평균 수위(trailing30_mean),0.0918788
+최근 30일 수위 변동(trailing30_std),0.0405277
+기준 대비 여유 비율(margin_ratio),0.039181
+연중 날짜(day_of_year),0.0166181
+최근 7일 기준 초과 횟수(exceed_last7),0
+마지막 초과 후 일수(days_since_exceedance),0

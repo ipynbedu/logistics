@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml07_forgery",
+ "title": "문서 이미지 위조 판별 (SIFTA)",
+ "metric": "f1",
+ "label": "forged",
+ "problem_no": 7,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   0.8,
+   1.0
+  ],
+  [
+   0.7778,
+   0.8
+  ],
+  [
+   0.3846,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 0.3846,
+  "baseline_val": 0.7778,
+  "target_val": 0.8
+ },
+ "experiments": [
+  {
+   "name": "① ELA 특징(ela_*) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "ela_mean"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 스케일러 standard 켜기",
+   "rules": [
+    {
+     "key": "SCALER",
+     "eq": "standard"
+    }
+   ]
+  },
+  {
+   "name": "④ 파생 변수 pixels_k 추가",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "contains": "pixels_k"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "ELA(다시 압축했을 때의 차이)가 위조 판별에 쓸모 있는 이유는?",
+   "options": [
+    "a) 편집한 부분은 압축 이력이 달라 다시 압축하면 차이가 다르게 남는다",
+    "b) 사진이 커지기 때문",
+    "c) 색이 바뀌기 때문"
+   ],
+   "answer_hash": "97a0cf7176"
+  },
+  {
+   "q": "데이터가 192장뿐일 때 가장 조심할 점은?",
+   "options": [
+    "a) 검증 점수가 우연에 크게 흔들리므로 여러 번 나눠 확인해야 한다",
+    "b) 모델이 너무 느리다",
+    "c) 결측이 많다"
+   ],
+   "answer_hash": "97a0cf7176"
+  }
+ ],
+ "report_keywords": [
+  "f1",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml02_fill",
+ "title": "의약품 주문이 얼마나 채워질지 예측 (주문 충족률)",
+ "metric": "mae",
+ "label": "order_fill_rate_pct",
+ "problem_no": 2,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   11.5055,
+   1.0
+  ],
+  [
+   11.5055,
+   0.8
+  ],
+  [
+   15.439,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 15.439,
+  "baseline_val": 11.5055,
+  "target_val": 11.5055
+ },
+ "experiments": [
+  {
+   "name": "① 조달 단계(procurement_level) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "procurement_level"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 모델을 HistGradientBoosting 으로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "hgb"
+    }
+   ]
+  },
+  {
+   "name": "④ 파생 변수 log_qty 추가",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "contains": "log_qty"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "조달 단계를 뺐을 때 MAE 가 커졌다면?",
+   "options": [
+    "a) 국가·지역·민간 단계에 따라 충족률이 크게 다르다",
+    "b) 모델이 단순해졌다",
+    "c) 정답 컬럼이 바뀌었다"
+   ],
+   "answer_hash": "ed5d9c4d6c"
+  },
+  {
+   "q": "입고량(quantity_received)을 입력에서 뺀 이유는?",
+   "options": [
+    "a) 충족률을 계산하는 재료라 정답을 미리 보는 셈이다",
+    "b) 결측이 많아서",
+    "c) 문자라서"
+   ],
+   "answer_hash": "ed5d9c4d6c"
+  }
+ ],
+ "report_keywords": [
+  "mae",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

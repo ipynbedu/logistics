@@ -1,0 +1,11 @@
+﻿변수,영향도
+자동이체 환급 비율(%)(direct_deposit_pct),80.9299
+신고 건수(returns),19.5062
+공동신고 비율(%)(joint_pct),16.8316
+세대주 신고 비율(%)(hoh_pct),5.97734
+단독신고 비율(%)(single_pct),5.27594
+신고당 인원(people_per_return),3.9981
+노인 신고 비율(%)(elderly_pct),1.12737
+전자신고 비율(%)(efile_pct),1.08688
+세무대리인 비율(%)(preparer_pct),1.08267
+주(state),0.869559

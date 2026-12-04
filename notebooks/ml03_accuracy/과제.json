@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml03_accuracy",
+ "title": "창고 재고 기록이 얼마나 정확할지 예측 (재고 정확도)",
+ "metric": "mae",
+ "label": "inventory_accuracy_pct",
+ "problem_no": 3,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   9.4939,
+   1.0
+  ],
+  [
+   9.755,
+   0.8
+  ],
+  [
+   20.6559,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 20.6559,
+  "baseline_val": 9.755,
+  "target_val": 9.4939
+ },
+ "experiments": [
+  {
+   "name": "① 직원 수(staff_count) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "staff_count"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 모델을 HistGradientBoosting 으로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "hgb"
+    }
+   ]
+  },
+  {
+   "name": "④ 파생 변수 staff_per_1000sqm 추가",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "contains": "staff_per_1000sqm"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "직원 수를 뺐더니 MAE 가 크게 나빠졌다면?",
+   "options": [
+    "a) 사람 손이 재고 정확도에 큰 영향을 준다",
+    "b) 창고 면적이 커졌다",
+    "c) 정확도가 원래 100%라서"
+   ],
+   "answer_hash": "1e2467c661"
+  },
+  {
+   "q": "같은 달의 결품 여부를 입력에 넣으면 안 되는 이유는?",
+   "options": [
+    "a) 정확도와 같은 시점에 함께 정해지는 결과라 예측 시점에 알 수 없다",
+    "b) 숫자가 아니라서",
+    "c) 값이 하나뿐이라서"
+   ],
+   "answer_hash": "1e2467c661"
+  }
+ ],
+ "report_keywords": [
+  "mae",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

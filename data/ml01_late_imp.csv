@@ -1,0 +1,12 @@
+﻿변수,영향도
+배송 방식(shipping_mode),0.216941
+예정 배송일수(days_scheduled),0.0122459
+시장(대륙)(market),0
+상품 분류(category),0
+고객 유형(segment),0
+결제 유형(pay_type),0
+주문 수량(quantity),0
+매출(sales),0
+할인율(discount_rate),0
+주문 월(order_month),0
+주문 요일(order_weekday),0

@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>의약품 주문이 얼마나 채워질지 예측 (주문 충족률) · 머신러닝 보고서</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/ml.css"></head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span class="mark">ML</span><span>클릭센스 머신러닝 보고서</span></a>
+<nav class="tabs"><a href="index.html" class="">보고서 목록</a><a href="index.html#guide">내 데이터 적용 가이드</a><a href="../클릭센스_상관관계_시각화_20261204_핵심/index.html">↩ 상관관계 시각화(핵심판)</a></nav>
+<button class="theme" type="button" title="밝게/어둡게">◐</button></header>
+<div class="layout with-nav"><aside class="side"><p class="side-title">보고서 차례</p><a href="#goal"><span>① 목표</span></a><a href="#data"><span>② 데이터·누수</span></a><a href="#train"><span>③ 모델 학습</span></a><a href="#perf"><span>④ 성능</span></a><a href="#imp"><span>⑤ 변수 영향도</span></a><a href="#llm"><span>⑥ LLM 그래프 요약</span></a><a href="#img"><span>⑦ 이미지 모델 확대</span></a><a href="#svc"><span>⑧ 서비스화</span></a><a href="#own"><span>⑨ 내 데이터 적용</span></a><a href="#nb"><span>⑩ 수행평가 노트북</span></a></aside><main>
+<div class="hero">
+  <p class="eyebrow">🚚 공급 물류 · 머신러닝 보고서 02 · 의약품 조달 가격</p>
+  <h1>의약품 주문이 얼마나 채워질지 예측 (주문 충족률)</h1>
+  <p class="meaning big"><span>💡</span>주문한 약이 얼마나 들어올지는 어디서 사느냐(국가 공동구매·지역 약국·민간 약국)가 대부분 정해요 (평균 오차(MAE) 약 12%p) — 지역 약국 발주는 처음부터 부족분에 대비하세요.</p>
+  <div class="kpis"><div><b>선형·로지스틱</b><span>고른 모델</span></div><div><b>약 11.8%p</b><span>평균 오차 (MAE 11.8)</span></div><div><b>16.0 → 11.8</b><span>MAE: 단순 예측 → 고른 모델</span></div><div><b>16,000 / 4,000</b><span>학습 / 테스트 행 수</span></div></div>
+</div>
+<section id="goal"><h2 class="sec">① 머신러닝 목표</h2><div class="panel"><table class="kv">
+<tr><td>무엇을 예측하나</td><td>발주 시점에 주문량의 몇 %가 실제로 들어올지 예측해, 부족분을 미리 다른 경로로 확보한다.</td></tr><tr><td>맞힐 값(정답)</td><td><b>주문 충족률(%)(order_fill_rate_pct)</b> · 회귀(숫자)</td></tr>
+<tr><td>누가 쓰나</td><td>보건부 조달 담당·지역 약국</td></tr><tr><td>언제 예측하나</td><td>발주를 넣는 순간</td></tr><tr><td>한 행의 단위</td><td>발주 1건</td></tr>
+<tr><td>성적 매기는 법(평가 지표)</td><td>평균 오차(MAE) — 예측이 실제와 평균적으로 얼마나 차이 나는지. 작을수록 좋아요.</td></tr></table></div></section>
+<section id="data"><h2 class="sec">② 데이터 · 누수 점검 — 정답을 미리 보는 정보 빼기</h2><div class="grid2"><div class="panel"><h4>입력 변수 12개 — 한글(영어)</h4><div class="ftable"><table><thead><tr><th>변수</th><th>처리</th><th>본보기값</th></tr></thead><tbody><tr><td>조달 단계(procurement_level)</td><td>범주 → 코드</td><td class="num">district_pharmacy</td></tr><tr><td>치료 분류(therapeutic_category)</td><td>범주 → 코드</td><td class="num">analgesic</td></tr><tr><td>브랜드 여부(brand_status)</td><td>범주 → 코드</td><td class="num">generic</td></tr><tr><td>공급사 수(supplier_count)</td><td>숫자</td><td class="num">4</td></tr><tr><td>주문량(quantity_ordered)</td><td>숫자</td><td class="num">181</td></tr><tr><td>품질보증 체계(has_quality_assurance)</td><td>숫자</td><td class="num">0</td></tr><tr><td>가격 감시 체계(has_price_monitoring)</td><td>숫자</td><td class="num">0</td></tr><tr><td>국내 제조사(local_manufacturer)</td><td>숫자</td><td class="num">0</td></tr><tr><td>WHO 사전인증(WHO_prequalified)</td><td>숫자</td><td class="num">0</td></tr><tr><td>연도(year)</td><td>숫자</td><td class="num">2021</td></tr><tr><td>분기(quarter)</td><td>숫자</td><td class="num">2</td></tr><tr><td>국제 기준가(USD)(international_reference_price_usd)</td><td>숫자</td><td class="num">0.01</td></tr></tbody></table></div></div>
+<div class="panel"><h4>입력에서 뺀 열과 이유</h4><ul class="plain"><li><code>quantity_received</code> — 실제 입고량 — 충족률 = 입고량 ÷ 주문량이라 정답을 거의 그대로 담음(누수)</li><li><code>stockout_from_procurement_delay</code> — 조달 지연으로 생긴 결품 — 결과 정보</li><li><code>procurement_lead_time_days</code> — 실제 소요일 — 입고가 끝나야 확정</li><li><code>actual_unit_price_usd · total_expenditure_usd</code> — 정산 후 확정되는 금액</li></ul><h4>자동 누수 점검 — 한 열만으로 정답을 거의 다 맞히면 의심</h4><ul class="plain"><li>한 열만으로 정답을 거의 맞히는 열은 없었어요 (자동 점검 통과).</li></ul>
+<p class="note"><b>누수</b>란 예측하는 순간엔 알 수 없는 정보(결과로 정해지는 값·정답을 계산하는 재료)를 몰래 입력에 쓰는 실수예요. 이러면 시험 점수만 높고 실제로는 못 써요.</p>
+<p class="note"><b>나누기</b>: 무작위로 80%는 학습, 20%는 시험(테스트)용으로 처음부터 떼어 둠. 학습 데이터 안에서 다시 20%(검증)를 떼어 모델을 골랐고, 테스트는 마지막 성적을 매길 때 한 번만 썼어요.</p></div></div></section>
+<section id="train"><h2 class="sec">③ 모델 학습 · 비교</h2><div class="panel"><div class="ftable"><table><thead><tr><th>모델</th><th>검증 mae</th><th>테스트 mae</th><th>검증 rmse</th><th>테스트 rmse</th><th>검증 r2</th><th>테스트 r2</th><th>학습(초)</th></tr></thead><tbody><tr class=""><td>단순 예측(기준선)</td><td class="num">15.4</td><td class="num">16.0</td><td class="num">18.9</td><td class="num">19.5</td><td class="num">-0.01</td><td class="num">-0.01</td><td class="num">0</td></tr><tr class="best"><td>선형·로지스틱 ✔</td><td class="num">11.5</td><td class="num">11.8</td><td class="num">14.3</td><td class="num">14.6</td><td class="num">0.42</td><td class="num">0.44</td><td class="num">0.01</td></tr><tr class=""><td>랜덤 포레스트</td><td class="num">11.9</td><td class="num">12.0</td><td class="num">14.7</td><td class="num">14.9</td><td class="num">0.39</td><td class="num">0.41</td><td class="num">0.62</td></tr><tr class=""><td>HistGradientBoosting</td><td class="num">11.5</td><td class="num">11.7</td><td class="num">14.2</td><td class="num">14.5</td><td class="num">0.43</td><td class="num">0.45</td><td class="num">0.11</td></tr></tbody></table></div>
+<p class="note">✔ = 검증 점수로 고른 모델. 검증(모델 고를 때 쓴 점수)과 테스트(마지막 시험 점수)가 크게 다르면, 데이터가 적거나 기간이 달라 점수가 흔들린다는 뜻이에요.</p>
+<p class="note">지표 읽는 법 — 평균 오차(MAE) — 예측이 실제와 평균적으로 얼마나 차이 나는지. 작을수록 좋아요. RMSE: 큰 오차를 더 무겁게 본 평균 오차 · 설명력(R²): 값의 차이를 얼마나 설명하나(1이면 완벽, 0이면 평균만 말하는 수준).</p>
+<ul class="plain"><li><b>단순 예측(기준선)</b> — 아무것도 배우지 않고 평균·가장 흔한 값·&quot;지금 값 그대로&quot;를 답함</li><li><b>선형·로지스틱</b> — 각 입력에 가중치를 곱해 더하는 가장 단순한 모델</li><li><b>랜덤 포레스트</b> — 질문 나무 수백 그루가 투표</li><li><b>HistGradientBoosting</b> — 앞 나무가 틀린 부분을 다음 나무가 차례로 고쳐 가며 쌓음</li></ul></div>
+<div class="grid"><article class="card" id="c-ml02_fill-perf">
+  <header><span class="kind kind-bar">막대</span><h3>모델별 성적 비교 — 평균 오차(MAE), 낮을수록 좋음</h3></header>
+  <p class="meaning"><span>📊</span>선형·로지스틱 모델을 골랐어요 — 예측이 실제와 평균 약 11.8%p 차이 나요 (평균 오차(MAE) 11.8 · 설명력(R²) 0.44).</p><ul class="insight"><li>단순 예측은 평균 약 16.0%p, 고른 모델은 평균 약 11.8%p 차이 나요 (평균 오차(MAE) 16.0 → 11.8). 단순 예측보다 나아졌어요.</li><li>단순 예측(기준선)은 아무것도 배우지 않은 답(평균·가장 흔한 값·지금 값 그대로)이에요. 이것보다 나아야 모델을 쓸 이유가 있어요.</li></ul>
+  <div class="chart" data-id="ml02_fill-perf" data-height="330" style="min-height:330px"></div>
+  <div class="codes">
+    <details class="code" data-lang="qlik"><summary><span>클릭센스 차트 표현식</span><button type="button" class="copy">복사</button></summary><pre><code>// 차원 1: 모델
+[모델]
+// 측정값 1: MAE  (원본 행 데이터 기준)
+Sum([점수])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// MAE
+Sum([점수])
+
+// 원본 연결: [ml02_fill_perf] 표는 data/ml02_fill_perf.csv 를 불러와요
+// LOAD * FROM [lib://머신러닝보고서/data/ml02_fill_perf.csv] (txt, utf8, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details>
+    <details class="code" data-lang="json"><summary><span>시각화 JSON</span><button type="button" class="copy">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;모델별 성적 비교 — 평균 오차(MAE), 낮을수록 좋음&quot;,
+  &quot;subtitle&quot;: &quot;MAE 11.8 · 기준선 16.0&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[모델]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;모델&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByLoadOrder&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Sum([점수])&quot;,
+          &quot;qLabel&quot;: &quot;MAE&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;모델&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik"><summary><span>미리보기 재현: INLINE 스크립트</span><button type="button" class="copy">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[ml02_fill_perf]:
+LOAD * INLINE [
+모델, 점수
+단순 예측(기준선), 15.9698
+선형·로지스틱, 11.8196
+랜덤 포레스트, 12.0052
+HistGradientBoosting, 11.742
+];</code></pre></details>
+  </div>
+</article></div></section>
+<section id="perf"><h2 class="sec">④ 성능 시각화 (클릭센스)</h2><div class="grid"><article class="card" id="c-ml02_fill-pred">
+  <header><span class="kind kind-scatter">산점도</span><h3>예측값 ↔ 실제값 (주문 충족률(%), 테스트 데이터)</h3></header>
+  <p class="meaning"><span>📊</span>점 하나가 발주 하나예요. 대각선(실제 = 예측)에 가까울수록 잘 맞힌 거예요 — 설명력(R²) 0.44 (1이면 완벽).</p><ul class="insight"><li>대각선에서 멀리 떨어진 점은 대개 값이 아주 크거나 작은 경우예요 — 서비스에서는 이런 값이 나오면 사람이 한 번 더 확인하게 하세요.</li><li>점 색: 빨강 = 예측값이 큰 쪽 25%, 파랑 = 작은 쪽 25%, 보라 = 가운데.</li></ul>
+  <div class="chart" data-id="ml02_fill-pred" data-height="330" style="min-height:330px"></div>
+  <div class="codes">
+    <details class="code" data-lang="qlik"><summary><span>클릭센스 차트 표현식</span><button type="button" class="copy">복사</button></summary><pre><code>// 차원 1: 테스트 행
+[점]
+// 측정값 1: 실제값  (원본 행 데이터 기준)
+Sum([실제])
+// 측정값 2: 예측값  (원본 행 데이터 기준)
+Sum([예측])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 실제값
+Sum([실제])
+// 예측값
+Sum([예측])
+
+// 원본 연결: [ml02_fill_pred] 표는 data/ml02_fill_pred.csv 를 불러와요
+// LOAD * FROM [lib://머신러닝보고서/data/ml02_fill_pred.csv] (txt, utf8, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details>
+    <details class="code" data-lang="json"><summary><span>시각화 JSON</span><button type="button" class="copy">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;scatterplot&quot;
+  },
+  &quot;visualization&quot;: &quot;scatterplot&quot;,
+  &quot;title&quot;: &quot;예측값 ↔ 실제값 (주문 충족률(%), 테스트 데이터)&quot;,
+  &quot;subtitle&quot;: &quot;점 240 · R² 0.44&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[점]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;테스트 행&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Sum([실제])&quot;,
+          &quot;qLabel&quot;: &quot;실제값&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.00&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qAttributeExpressions&quot;: [
+          {
+            &quot;qExpression&quot;: &quot;If(Sum([예측]) &gt;= 79.5703, RGB(240,68,82), If(Sum([예측]) &lt;= 55.0078, RGB(49,130,246), RGB(139,92,246)))&quot;,
+            &quot;id&quot;: &quot;colorByExpression&quot;,
+            &quot;label&quot;: &quot;값 구간 색&quot;
+          }
+        ]
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Sum([예측])&quot;,
+          &quot;qLabel&quot;: &quot;예측값&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.00&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 3,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byExpression&quot;,
+    &quot;expressionIsColor&quot;: true,
+    &quot;useBaseColors&quot;: &quot;off&quot;
+  }
+}</code></pre></details>
+    <details class="code" data-lang="qlik"><summary><span>미리보기 재현: INLINE 스크립트</span><button type="button" class="copy">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[ml02_fill_pred]:
+LOAD * INLINE [
+점, 실제, 예측
+1, 100, 80.0647
+2, 26.7, 51.0386
+3, 63.3, 79.912
+4, 76.3, 80.1899
+5, 68.8, 77.0941
+6, 69.3, 51.3697
+7, 92.1, 79.4503
+8, 77.8, 77.4861
+9, 49.1, 51.4338
+10, 87.7, 81.3378
+11, 95.1, 79.8438
+12, 49.4, 51.6213
+13, 63.2, 51.2163
+14, 100, 85.4438
+15, 37.1, 79.7014
+16, 87.8, 79.6642
+17, 75, 75.7396
+18, 86, 80.1842
+19, 58.2, 57.1418
+20, 70.9, 77.2025
+21, 45.5, 85.8549
+22, 84.6, 79.4136
+23, 51.8, 76.1759
+24, 72, 79.7486
+25, 64.3, 85.7032
+26, 60.9, 76.0517
+27, 66.1, 77.6217
+28, 52.9, 51.1048
+29, 73.4, 77.335
+30, 67.2, 79.0078
+31, 21.8, 51.0328
+32, 82.4, 79.7856
+33, 100, 80.0036
+34, 74.3, 79.409
+35, 35.5, 51.2856
+36, 42.6, 79.4103
+37, 80.2, 77.5171
+38, 73.2, 79.6515
+39, 72.5, 85.5028
+40, 56.5, 51.4919
+41, 79.1, 51.2271
+42, 75.8, 77.1208
+43, 96.4, 75.0366
+44, 80.5, 75.9974
+45, 47, 55.0219
+46, 71.3, 75.8587
+47, 85.1, 76.8196
+48, 74.5, 77.3707
+49, 86.1, 78.4017
+50, 62.3, 78.3081
+51, 66.7, 79.3938
+52, 51.3, 52.6036
+53, 49.5, 79.6227
+54, 13.6, 51.1053
+55, 75.3, 75.844
+56, 92.9, 79.6578
+57, 100, 79.5498
+58, 78.4, 76.429
+59, 88.7, 76.6549
+60, 82.4, 79.6902
+61, 84.6, 79.821
+62, 74.6, 76.3863
+63, 44.8, 79.768
+64, 62, 77.5978
+65, 68.1, 77.4165
+66, 47.2, 78.0234
+67, 39.1, 50.7163
+68, 51.1, 51.1674
+69, 79, 52.3506
+70, 44.3, 50.8337
+71, 74.1, 76.8073
+72, 33.3, 51.2318
+73, 66, 51.5327
+74, 60.8, 77.0283
+75, 90.9, 79.4653
+76, 86.3, 78.9865
+77, 71.1, 76.8529
+78, 81.4, 83.2444
+79, 71.4, 85.466
+80, 67.2, 51.2632
+81, 70.8, 76.0238
+82, 67.7, 51.4275
+83, 82.3, 76.7682
+84, 54.5, 51.3234
+85, 94.2, 79.8609
+86, 82.5, 79.7136
+87, 66.3, 77.3345
+88, 70, 51.0381
+89, 53.3, 79.613
+90, 71.4, 79.5159
+91, 49.6, 51.0464
+92, 75.7, 77.5606
+93, 50.9, 79.9517
+94, 85.6, 79.4948
+95, 100, 75.7523
+96, 69.7, 51.3371
+97, 50.7, 51.0607
+98, 94.9, 85.6972
+99, 79.2, 76.5889
+100, 80, 77.3644
+101, 29.5, 54.7531
+102, 100, 79.8537
+103, 100, 80.0048
+104, 73.4, 79.5356
+105, 81.4, 77.5
+106, 30.9, 51.3145
+107, 68.7, 78.2064
+108, 91.6, 77.2645
+109, 72.4, 77.1572
+110, 37.7, 76.0175
+111, 97.9, 83.3317
+112, 57.1, 76.8302
+113, 61.3, 51.2758
+114, 59.1, 76.2777
+115, 68.5, 79.8022
+116, 99.2, 79.5723
+117, 75.9, 76.3495
+118, 74.2, 79.4593
+119, 75.3, 79.5575
+120, 93.3, 77.5493
+121, 65, 79.8249
+122, 60.8, 51.3426
+123, 31.1, 54.9554
+124, 91.2, 83.4792
+125, 100, 75.8844
+126, 64.7, 75.3943
+127, 93.8, 51.8226
+128, 71.9, 75.6891
+129, 41.1, 51.4319
+130, 85, 79.5966
+131, 63.9, 76.6293
+132, 82, 76.2275
+133, 85.9, 80.8067
+134, 33.3, 51.3759
+135, 82.9, 77.6765
+136, 66.1, 51.3404
+137, 48.9, 51.425
+138, 53.3, 51.1582
+139, 68.1, 78.3881
+140, 34, 55.2296
+141, 70.8, 75.699
+142, 74.5, 85.517
+143, 95.3, 75.624
+144, 54.3, 54.6654
+145, 52.1, 51.0691
+146, 97, 75.9396
+147, 100, 80.0351
+148, 69.6, 51.7087
+149, 91.5, 75.5794
+150, 50.8, 76.3743
+151, 85, 79.9188
+152, 73.8, 77.7625
+153, 46.5, 51.0688
+154, 86.7, 78.3274
+155, 72.3, 79.9404
+156, 73.1, 79.6208
+157, 100, 79.4575
+158, 85.7, 79.5698
+159, 83.9, 52.5576
+160, 100, 79.7473
+161, 73.2, 76.9129
+162, 72.1, 75.8678
+163, 100, 80.229
+164, 81.3, 86.0371
+165, 62.8, 77.0376
+166, 61.5, 55.0575
+167, 72.4, 82.3517
+168, 100, 76.9865
+169, 40, 51.4462
+170, 79.9, 77.3652
+171, 72.6, 76.1173
+172, 32.8, 51.2592
+173, 100, 77.0086
+174, 46.3, 57.3347
+175, 73.8, 52.5272
+176, 84.2, 83.3154
+177, 61, 80.8512
+178, 84.9, 76.6702
+179, 100, 76.2344
+180, 99.6, 78.2832
+181, 70, 51.1914
+182, 50, 51.4263
+183, 14, 51.3495
+184, 74.8, 51.3072
+185, 90.2, 79.3072
+186, 77.5, 80.6344
+187, 46.6, 51.3131
+188, 70, 85.8235
+189, 92.9, 79.385
+190, 98.7, 79.6736
+191, 57.4, 57.366
+192, 88.1, 77.6913
+193, 84.7, 78.187
+194, 73.3, 79.7794
+195, 68.6, 56.3739
+196, 52, 79.4819
+197, 68.6, 77.9022
+198, 80, 79.8207
+199, 33.3, 50.9619
+200, 80, 77.9801
+201, 40.3, 51.1091
+202, 77.8, 79.2188
+203, 60.5, 51.0566
+204, 100, 79.8964
+205, 40.1, 56.2984
+206, 15.7, 51.8451
+207, 60.3, 76.041
+208, 67.1, 77.37
+209, 82.7, 79.0582
+210, 73.5, 77.5422
+211, 37.4, 54.9654
+212, 59.1, 51.1811
+213, 86.4, 83.2009
+214, 97.1, 75.7583
+215, 100, 76.4101
+216, 72.7, 79.4627
+217, 43.1, 51.4539
+218, 82.6, 79.758
+219, 61.6, 51.3077
+220, 86.5, 75.6161
+221, 80.2, 79.5716
+222, 68, 76.632
+223, 82.7, 75.9146
+224, 70, 79.5395
+225, 51, 51.2309
+226, 88.2, 75.8444
+227, 72.8, 79.3431
+228, 79.9, 77.799
+229, 77.1, 77.2533
+230, 72.9, 75.8015
+231, 77, 77.8191
+232, 47.8, 51.0225
+233, 35.6, 51.0654
+234, 94.6, 83.2587
+235, 78.9, 85.9175
+236, 87.7, 77.599
+237, 100, 79.7443
+238, 80.5, 77.351
+239, 38.1, 61.0844
+240, 98.9, 76.8111
+];</code></pre></details>
+  </div>
+</article><article class="card" id="c-ml02_fill-seg">
+  <header><span class="kind kind-bar">막대</span><h3>조달 단계별 평균 오차 — 어디서 더 많이 틀리나</h3></header>
+  <p class="meaning"><span>📊</span>조달 단계가 district_pharmacy(지역 약국 조달)인 발주 1323건(테스트 데이터)은 예측이 평균 약 12.4%p 빗나가, 전체 평균(약 11.8%p)보다 많이 틀렸어요.</p><ul class="insight"><li>이 구간의 예측은 숫자 하나로 확정하지 말고 범위로 안내하거나, 담당자가 한 번 더 확인하게 하세요.</li><li>모든 구간의 테스트 건수가 15건 이상이에요.</li></ul>
+  <div class="chart" data-id="ml02_fill-seg" data-height="330" style="min-height:330px"></div>
+  <div class="codes">
+    <details class="code" data-lang="qlik"><summary><span>클릭센스 차트 표현식</span><button type="button" class="copy">복사</button></summary><pre><code>// 차원 1: 구간
+[구간]
+// 측정값 1: 평균 오차(MAE)  (원본 행 데이터 기준)
+Sum([오차])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 오차(MAE)
+Sum([오차])
+
+// 원본 연결: [ml02_fill_seg] 표는 data/ml02_fill_seg.csv 를 불러와요
+// LOAD * FROM [lib://머신러닝보고서/data/ml02_fill_seg.csv] (txt, utf8, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details>
+    <details class="code" data-lang="json"><summary><span>시각화 JSON</span><button type="button" class="copy">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;조달 단계별 평균 오차 — 어디서 더 많이 틀리나&quot;,
+  &quot;subtitle&quot;: &quot;구간 3&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[구간]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;구간&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Sum([오차])&quot;,
+          &quot;qLabel&quot;: &quot;평균 오차(MAE)&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.000&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byMeasure&quot;,
+    &quot;measureScheme&quot;: &quot;sg&quot;,
+    &quot;byMeasureDef&quot;: {
+      &quot;type&quot;: &quot;expression&quot;,
+      &quot;key&quot;: &quot;Sum([오차])&quot;,
+      &quot;label&quot;: &quot;평균 오차(MAE)&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik"><summary><span>미리보기 재현: INLINE 스크립트</span><button type="button" class="copy">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[ml02_fill_seg]:
+LOAD * INLINE [
+구간, 오차
+district_pharmacy(지역 약국 조달) · 1323건, 12.4056
+national_CMS(국가 중앙 공동구매) · 1340건, 11.5662
+private_pharmacy(민간 약국 구매) · 1337건, 11.4937
+];</code></pre></details>
+  </div>
+</article></div></section>
+<section id="imp"><h2 class="sec">⑤ 변수 영향도 (클릭센스)</h2><div class="grid"><article class="card" id="c-ml02_fill-imp">
+  <header><span class="kind kind-bar">막대</span><h3>변수 영향도 — 이 값을 뒤섞으면 예측이 얼마나 나빠지나 (순열 중요도)</h3></header>
+  <p class="meaning"><span>📊</span>가장 중요한 변수는 조달 단계(procurement_level)예요 — 이 열의 값을 행끼리 무작위로 뒤섞으면 평균 오차가 약 6.0%p 더 커져요 (MAE +5.96).</p><ul class="insight"><li>거의 영향이 없는 변수: 연도(year), 분기(quarter) — 빼도 예측이 거의 그대로라, 서비스에서 받는 입력을 줄일 수 있어요.</li><li>막대가 길고 색이 진할수록 중요한 변수예요. 영향도는 &quot;이 변수가 원인&quot;이라는 뜻이 아니라 &quot;이 모델이 이 변수에 기대고 있다&quot;는 뜻이에요.</li></ul>
+  <div class="chart" data-id="ml02_fill-imp" data-height="372" style="min-height:372px"></div>
+  <div class="codes">
+    <details class="code" data-lang="qlik"><summary><span>클릭센스 차트 표현식</span><button type="button" class="copy">복사</button></summary><pre><code>// 차원 1: 변수
+[변수]
+// 측정값 1: 영향도  (원본 행 데이터 기준)
+Sum([영향도])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 영향도
+Sum([영향도])
+
+// 원본 연결: [ml02_fill_imp] 표는 data/ml02_fill_imp.csv 를 불러와요
+// LOAD * FROM [lib://머신러닝보고서/data/ml02_fill_imp.csv] (txt, utf8, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details>
+    <details class="code" data-lang="json"><summary><span>시각화 JSON</span><button type="button" class="copy">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;변수 영향도 — 이 값을 뒤섞으면 예측이 얼마나 나빠지나 (순열 중요도)&quot;,
+  &quot;subtitle&quot;: &quot;변수 12개 · 방법 순열 중요도&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[변수]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;변수&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Sum([영향도])&quot;,
+          &quot;qLabel&quot;: &quot;영향도&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0000&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byMeasure&quot;,
+    &quot;measureScheme&quot;: &quot;sg&quot;,
+    &quot;byMeasureDef&quot;: {
+      &quot;type&quot;: &quot;expression&quot;,
+      &quot;key&quot;: &quot;Sum([영향도])&quot;,
+      &quot;label&quot;: &quot;영향도&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;horizontal&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik"><summary><span>미리보기 재현: INLINE 스크립트</span><button type="button" class="copy">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[ml02_fill_imp]:
+LOAD * INLINE [
+변수, 영향도
+조달 단계(procurement_level), 5.95916
+가격 감시 체계(has_price_monitoring), 0.417889
+품질보증 체계(has_quality_assurance), 0.150722
+WHO 사전인증(WHO_prequalified), 0.00609175
+주문량(quantity_ordered), 0.003731
+치료 분류(therapeutic_category), 0.00318048
+공급사 수(supplier_count), 0.00274819
+국내 제조사(local_manufacturer), 0.0026499
+국제 기준가(USD)(international_reference_price_usd), 0.000850949
+브랜드 여부(brand_status), 0.000169524
+연도(year), 0
+분기(quarter), 0
+];</code></pre></details>
+  </div>
+</article></div>
+<p class="note">순열 중요도(permutation importance): 시험 데이터에서 한 변수의 값만 행끼리 무작위로 뒤섞은 뒤, 예측이 얼마나 나빠지는지 잰 값이에요. 많이 나빠지면 모델이 그 변수에 많이 기대고 있다는 뜻이에요. 노트북의 "빼 보기(ablation)"와 같은 생각이에요.</p></section>
+<section id="llm"><h2 class="sec">⑥ LLM 그래프 요약</h2><div class="grid2"><div class="panel"><h4>그래프 숫자 → 요약 프롬프트</h4><details class="code" data-lang="json"><summary><span>LLM에 보낼 프롬프트 (그래프 숫자 JSON 포함)</span><button type="button" class="copy">복사</button></summary><pre><code>너는 데이터 분석 보고서를 쓰는 도우미야. 아래 JSON은 머신러닝 결과 그래프의 숫자야. &#x27;보건부 조달 담당·지역 약국&#x27;가 읽을 수 있게 한국어로 ① 핵심 결론 한 문장 ② 근거 숫자 2개 ③ 주의할 점 1개 ④ 다음 행동 제안 1개를 짧게 써. 숫자를 지어내지 마.
+
+{
+ &quot;목표&quot;: &quot;발주 시점에 주문량의 몇 %가 실제로 들어올지 예측해, 부족분을 미리 다른 경로로 확보한다.&quot;,
+ &quot;지표&quot;: &quot;mae&quot;,
+ &quot;모델별_테스트_점수&quot;: {
+  &quot;단순 예측(기준선)&quot;: 15.9698,
+  &quot;선형·로지스틱&quot;: 11.8196,
+  &quot;랜덤 포레스트&quot;: 12.0052,
+  &quot;HistGradientBoosting&quot;: 11.742
+ },
+ &quot;최고_모델&quot;: &quot;선형·로지스틱&quot;,
+ &quot;변수_영향도_상위5&quot;: {
+  &quot;조달 단계&quot;: 5.9592,
+  &quot;가격 감시 체계&quot;: 0.4179,
+  &quot;품질보증 체계&quot;: 0.1507,
+  &quot;WHO 사전인증&quot;: 0.0061,
+  &quot;주문량&quot;: 0.0037
+ }
+}</code></pre></details>
+<div class="llmrun"><input class="llm-model" value="gemma4:e2b" title="Ollama 모델 이름"><button type="button" class="llm-go" data-prompt="너는 데이터 분석 보고서를 쓰는 도우미야. 아래 JSON은 머신러닝 결과 그래프의 숫자야. &#x27;보건부 조달 담당·지역 약국&#x27;가 읽을 수 있게 한국어로 ① 핵심 결론 한 문장 ② 근거 숫자 2개 ③ 주의할 점 1개 ④ 다음 행동 제안 1개를 짧게 써. 숫자를 지어내지 마.
+
+{
+ &quot;목표&quot;: &quot;발주 시점에 주문량의 몇 %가 실제로 들어올지 예측해, 부족분을 미리 다른 경로로 확보한다.&quot;,
+ &quot;지표&quot;: &quot;mae&quot;,
+ &quot;모델별_테스트_점수&quot;: {
+  &quot;단순 예측(기준선)&quot;: 15.9698,
+  &quot;선형·로지스틱&quot;: 11.8196,
+  &quot;랜덤 포레스트&quot;: 12.0052,
+  &quot;HistGradientBoosting&quot;: 11.742
+ },
+ &quot;최고_모델&quot;: &quot;선형·로지스틱&quot;,
+ &quot;변수_영향도_상위5&quot;: {
+  &quot;조달 단계&quot;: 5.9592,
+  &quot;가격 감시 체계&quot;: 0.4179,
+  &quot;품질보증 체계&quot;: 0.1507,
+  &quot;WHO 사전인증&quot;: 0.0061,
+  &quot;주문량&quot;: 0.0037
+ }
+}">🤖 내 PC의 Ollama로 요약 만들기</button></div><pre class="llm-out" hidden></pre>
+<p class="note">버튼은 이 PC의 Ollama(localhost:11434)를 불러요. 연결이 안 되면 Ollama를 <code>OLLAMA_ORIGINS=*</code>로 켜 주세요. OllamaCodeDesk의 클릭센스 창·피어 공유에서도 같은 프롬프트를 쓸 수 있어요.</p></div>
+<div class="panel"><h4>요약 예시 (형식 예시 — 위 숫자로 규칙에 따라 만든 문장)</h4><ul class="plain"><li>① 결론: 주문한 약이 얼마나 들어올지는 어디서 사느냐(국가 공동구매·지역 약국·민간 약국)가 대부분 정해요 (평균 오차(MAE) 약 12%p)</li><li>② 근거: 선형·로지스틱 모델 — 예측이 실제와 평균 약 11.8%p 차이 나요 (평균 오차(MAE) 11.8 · 설명력(R²) 0.44). 가장 중요한 변수는 조달 단계예요.</li><li>③ 주의: 테스트는 데이터의 20% 한 번 나눈 결과라, 다른 기간·지역에서는 점수가 달라질 수 있어요.</li><li>④ 다음 행동: 지역 약국 발주는 처음부터 부족분에 대비하세요.</li></ul>
+<p class="note">서비스에서는 LLM 요약의 숫자를 원본 JSON과 자동 대조해, 지어낸 숫자가 있으면 걸러 내요.</p></div></div></section>
+<section id="img"><h2 class="sec">⑦ 이미지 모델 연결 · 확대</h2><div class="panel"><p>약 포장·바코드 사진 인식으로 위조·저품질 의약품을 걸러 내면, 충족률(실제 쓸 수 있는 물량) 예측이 더 현실에 가까워져요.</p>
+<ol class="steps"><li><b>1단계</b> 지금처럼 표(특징값) 모델로 서비스를 시작</li><li><b>2단계</b> 사진·영상에서 특징을 뽑는 사전학습 모델(CNN·ViT) 붙이기 — 표 변수와 함께 입력</li><li><b>3단계</b> 이미지 모델 결과를 표 모델과 합쳐(앙상블) 성능·설명 비교</li><li><b>4단계</b> 위치를 보여 주는 탐지·분할 모델로 "어디가 문제인지"까지 서비스</li></ol></div></section>
+<section id="svc"><h2 class="sec">⑧ 서비스화에 필요한 요소</h2><div class="grid2"><div class="panel"><h4>운영 체크리스트</h4><div class="ftable"><table><tbody><tr><td><b>입력 검증</b></td><td>필수 입력 12개가 비었거나 말도 안 되는 값인지 확인. 학습 때 없던 새 범주(예: 새 조달 단계)는 &#x27;기타&#x27;로 처리</td></tr><tr><td><b>예측 API</b></td><td>POST /predict/ml02_fill — 요청 JSON → 예측값 + 주요 근거 변수</td></tr><tr><td><b>설명</b></td><td>변수 영향도 상위 3개를 응답에 함께 보내 담당자가 이유를 확인하게 함</td></tr><tr><td><b>판정 정책</b></td><td>오차가 큰 구간(④ 차트)은 숫자 하나 대신 범위로 안내</td></tr><tr><td><b>모니터링</b></td><td>입력이 학습 때와 얼마나 달라졌는지(PSI 지표)·예측값 분포·실제 결과가 쌓인 뒤의 성적을 클릭센스 대시보드로 매주 확인하고, 기준 아래로 떨어지면 알림</td></tr><tr><td><b>재학습</b></td><td>새 정답이 쌓이는 주기(월·분기)에 맞춰 재학습하고, 이전 모델보다 나을 때만 교체(모델 버전 기록)</td></tr><tr><td><b>사람 검토</b></td><td>경계 사례·고위험 결정은 사람이 최종 판단, 검토 결과를 다시 학습 데이터로</td></tr><tr><td><b>개인정보·권한</b></td><td>식별자는 입력에서 빼고 로그에는 해시만 저장, 접근 권한·보관 기간 정하기</td></tr><tr><td><b>LLM 요약</b></td><td>그래프 숫자(JSON)를 LLM에 보내 담당자용 요약을 만들고, 숫자는 원본과 다시 맞춰 확인</td></tr></tbody></table></div></div>
+<div class="panel"><h4>예측 API 예시 (실제 모델로 계산한 응답)</h4><details class="code" open data-lang="json"><summary><span>요청: POST /predict/ml02_fill</span><button type="button" class="copy">복사</button></summary><pre><code>{
+  &quot;procurement_level&quot;: &quot;district_pharmacy&quot;,
+  &quot;therapeutic_category&quot;: &quot;antibiotic&quot;,
+  &quot;brand_status&quot;: &quot;generic&quot;,
+  &quot;supplier_count&quot;: 3,
+  &quot;quantity_ordered&quot;: 600,
+  &quot;has_quality_assurance&quot;: 1,
+  &quot;has_price_monitoring&quot;: 0,
+  &quot;local_manufacturer&quot;: 0,
+  &quot;WHO_prequalified&quot;: 1,
+  &quot;year&quot;: 2024,
+  &quot;quarter&quot;: 2,
+  &quot;international_reference_price_usd&quot;: 0.03
+}</code></pre></details><details class="code" open data-lang="json"><summary><span>응답</span><button type="button" class="copy">복사</button></summary><pre><code>{
+  &quot;prediction&quot;: 56.5324,
+  &quot;model&quot;: &quot;선형·로지스틱&quot;,
+  &quot;model_version&quot;: &quot;2026-12-05&quot;,
+  &quot;top_factors&quot;: [
+    &quot;조달 단계&quot;,
+    &quot;가격 감시 체계&quot;,
+    &quot;품질보증 체계&quot;
+  ]
+}</code></pre></details></div></div></section>
+<section id="own"><h2 class="sec">⑨ 내 데이터에 적용하려면 — 정해야 할 것</h2><div class="panel"><div class="ftable"><table><thead><tr><th>정할 것</th><th>이 보고서의 선택</th><th>내 데이터에서 물어볼 질문</th></tr></thead><tbody><tr><td><b>① 맞힐 값(정답)</b></td><td>주문 충족률(%)(order_fill_rate_pct)</td><td>무엇을 맞히면 실제 결정이 바뀌나요? 정답이 숫자면 회귀, 범주면 분류예요.</td></tr><tr><td><b>② 예측 시점</b></td><td>발주를 넣는 순간</td><td>그 순간에 이미 알고 있는 정보는 무엇인가요? 이후에 생기는 값은 모두 빼야 해요(누수).</td></tr><tr><td><b>③ 한 행의 단위</b></td><td>발주 1건</td><td>고객 1명? 주문 1건? 하루 1관측소? 단위가 정해져야 입력을 모을 수 있어요.</td></tr><tr><td><b>④ 입력 변수</b></td><td>12개 (뺀 열 4개)</td><td>정답을 계산하는 재료·결과로 정해지는 값·식별자를 빼고, 예측 시점에 받을 수 있는 열만.</td></tr><tr><td><b>⑤ 문제 유형·지표</b></td><td>회귀 · 평균 오차(MAE) — 예측이 실제와 평균적으로 얼마나 차이 나는지. 작을수록 좋아요.</td><td>틀렸을 때의 손해로 고르세요: 금액·시간 오차는 MAE, 드문 사건은 F1·재현율·AUC.</td></tr><tr><td><b>⑥ 기준선</b></td><td>단순 예측(기준선)</td><td>평균·최빈값·&quot;지금 값 그대로&quot; 같은 단순 예측 점수를 먼저 재고, 그보다 나아야 모델을 써요.</td></tr><tr><td><b>⑦ 나누는 방법</b></td><td>무작위 80/20</td><td>시계열은 시간순, 같은 고객·장비가 여러 행이면 그룹 단위로 나눠야 점수를 믿을 수 있어요.</td></tr><tr><td><b>⑧ 판정 기준·불균형</b></td><td>해당 없음</td><td>놓치는 것과 헛경보 중 무엇이 더 비싼가요? 그 답으로 기준을 정해요.</td></tr><tr><td><b>⑨ 성공 기준</b></td><td>기준선 대비 개선 + 업무 목표</td><td>&quot;MAE 10분 이하&quot;, &quot;침수 80% 이상 잡기&quot;처럼 업무 언어로 목표를 정하세요.</td></tr><tr><td><b>⑩ 운영</b></td><td>재학습·모니터링·사람 검토</td><td>정답이 언제 생기나요(재학습 주기)? 누가 결과를 보고 행동하나요?</td></tr></tbody></table></div>
+<p class="note">노트북의 설정 셀(CONFIG)에서 LABEL·FEATURES·MODEL, 도구 셀에서 CATS(글자 범주 열)만 바꾸면 같은 흐름으로 내 데이터를 돌릴 수 있어요. <a href="index.html#guide">공통 가이드와 설정 만들기 →</a></p></div></section>
+<section id="nb"><h2 class="sec">⑩ 주피터 수행평가 노트북 (JupyterLite 형식)</h2><div class="panel">
+<div class="nblinks"><a class="btn" href="notebooks/ml02_fill/풀이_예시.html">📘 풀이 예시 보기 (실행 결과 포함)</a><a class="btn" href="notebooks/ml02_fill/수행평가_노트북.ipynb" download>⬇ 학생용 노트북(.ipynb)</a><a class="btn" href="notebooks/ml02_fill/풀이_예시.ipynb" download>⬇ 풀이 노트북</a><a class="btn" href="notebooks/ml02_fill/train.csv" download>⬇ train.csv</a><a class="btn" href="notebooks/ml02_fill/test_x.csv" download>⬇ test_x.csv</a><a class="btn" href="notebooks/ml02_fill/과제.json" download>⬇ 과제.json</a></div>
+<p>구성: 설정 셀(CONFIG) → 도구 셀(run_experiment) → 1부 기준 실행 → 2부 바꿔 보기 4개(① 조달 단계(procurement_level) 빼기, ② 모델을 랜덤 포레스트로, ③ 모델을 HistGradientBoosting 으로, ④ 파생 변수 log_qty 추가) → 빼 보기(ablation) → 왜 그럴까? 2문항 → 3부 개선 → 4부 설명 → 5부 예측 저장 → 부록 내 데이터 적용.</p>
+<p class="note">JupyterLite에서 열기: pro_lite 사이트의 파일 브라우저에 <code>notebooks/ml02_fill</code> 폴더의 파일을 모두 끌어다 놓고 <code>수행평가_노트북.ipynb</code>를 여세요(첫 셀이 scikit-learn을 내려받아요). 계속 쓰려면 이 폴더를 <code>pro_lite/_content/</code>에 복사하고 사이트를 다시 빌드하세요. 로컬 Jupyter·Colab에서도 그대로 실행돼요. 도우미 <code>수행평가.py</code>는 기존 수행평가 세트의 것을 그대로 썼어요.</p></div></section>
+<script type="application/json" id="models">{"ml02_fill-perf": {"type": "barchart", "title": "모델별 성적 비교 — 평균 오차(MAE), 낮을수록 좋음", "subtitle": "MAE 11.8 · 기준선 16.0", "message": null, "dataSource": "ml02_fill_perf · 4행", "notes": [], "categories": ["단순 예측(기준선)", "선형·로지스틱", "랜덤 포레스트", "HistGradientBoosting"], "series": [{"name": "MAE", "values": [15.9698, 11.8196, 12.0052, 11.742], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "모델", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "ml02_fill-imp": {"type": "barchart", "title": "변수 영향도 — 이 값을 뒤섞으면 예측이 얼마나 나빠지나 (순열 중요도)", "subtitle": "변수 12개 · 방법 순열 중요도", "message": null, "dataSource": "ml02_fill_imp · 12행", "notes": [], "categories": ["조달 단계(procurement_level)", "가격 감시 체계(has_price_monitoring)", "품질보증 체계(has_quality_assurance)", "WHO 사전인증(WHO_prequalified)", "주문량(quantity_ordered)", "치료 분류(therapeutic_category)", "공급사 수(supplier_count)", "국내 제조사(local_manufacturer)", "국제 기준가(USD)(international_reference_price_usd)", "브랜드 여부(brand_status)", "분기(quarter)", "연도(year)"], "series": [{"name": "영향도", "values": [5.95916, 0.417889, 0.150722, 0.00609175, 0.003731, 0.00318048, 0.00274819, 0.0026499, 0.000850949, 0.000169524, 0, 0], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0000"}], "stacked": false, "horizontal": true, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "변수", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byMeasure", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "ml02_fill-pred": {"type": "scatterplot", "title": "예측값 ↔ 실제값 (주문 충족률(%), 테스트 데이터)", "subtitle": "점 240 · R² 0.44", "message": null, "dataSource": "ml02_fill_pred · 240행", "notes": [], "categories": [], "series": [{"name": "실제값", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.00"}, {"name": "예측값", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.00"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": false, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "테스트 행", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [{"label": "1", "x": 100, "y": 80.0647, "size": null, "color": "#F04452"}, {"label": "2", "x": 26.7, "y": 51.0386, "size": null, "color": "#3182F6"}, {"label": "3", "x": 63.3, "y": 79.912, "size": null, "color": "#F04452"}, {"label": "4", "x": 76.3, "y": 80.1899, "size": null, "color": "#F04452"}, {"label": "5", "x": 68.8, "y": 77.0941, "size": null, "color": "#8B5CF6"}, {"label": "6", "x": 69.3, "y": 51.3697, "size": null, "color": "#3182F6"}, {"label": "7", "x": 92.1, "y": 79.4503, "size": null, "color": "#8B5CF6"}, {"label": "8", "x": 77.8, "y": 77.4861, "size": null, "color": "#8B5CF6"}, {"label": "9", "x": 49.1, "y": 51.4338, "size": null, "color": "#3182F6"}, {"label": "10", "x": 87.7, "y": 81.3378, "size": null, "color": "#F04452"}, {"label": "11", "x": 95.1, "y": 79.8438, "size": null, "color": "#F04452"}, {"label": "12", "x": 49.4, "y": 51.6213, "size": null, "color": "#3182F6"}, {"label": "13", "x": 63.2, "y": 51.2163, "size": null, "color": "#3182F6"}, {"label": "14", "x": 100, "y": 85.4438, "size": null, "color": "#F04452"}, {"label": "15", "x": 37.1, "y": 79.7014, "size": null, "color": "#F04452"}, {"label": "16", "x": 87.8, "y": 79.6642, "size": null, "color": "#F04452"}, {"label": "17", "x": 75, "y": 75.7396, "size": null, "color": "#8B5CF6"}, {"label": "18", "x": 86, "y": 80.1842, "size": null, "color": "#F04452"}, {"label": "19", "x": 58.2, "y": 57.1418, "size": null, "color": "#8B5CF6"}, {"label": "20", "x": 70.9, "y": 77.2025, "size": null, "color": "#8B5CF6"}, {"label": "21", "x": 45.5, "y": 85.8549, "size": null, "color": "#F04452"}, {"label": "22", "x": 84.6, "y": 79.4136, "size": null, "color": "#8B5CF6"}, {"label": "23", "x": 51.8, "y": 76.1759, "size": null, "color": "#8B5CF6"}, {"label": "24", "x": 72, "y": 79.7486, "size": null, "color": "#F04452"}, {"label": "25", "x": 64.3, "y": 85.7032, "size": null, "color": "#F04452"}, {"label": "26", "x": 60.9, "y": 76.0517, "size": null, "color": "#8B5CF6"}, {"label": "27", "x": 66.1, "y": 77.6217, "size": null, "color": "#8B5CF6"}, {"label": "28", "x": 52.9, "y": 51.1048, "size": null, "color": "#3182F6"}, {"label": "29", "x": 73.4, "y": 77.335, "size": null, "color": "#8B5CF6"}, {"label": "30", "x": 67.2, "y": 79.0078, "size": null, "color": "#8B5CF6"}, {"label": "31", "x": 21.8, "y": 51.0328, "size": null, "color": "#3182F6"}, {"label": "32", "x": 82.4, "y": 79.7856, "size": null, "color": "#F04452"}, {"label": "33", "x": 100, "y": 80.0036, "size": null, "color": "#F04452"}, {"label": "34", "x": 74.3, "y": 79.409, "size": null, "color": "#8B5CF6"}, {"label": "35", "x": 35.5, "y": 51.2856, "size": null, "color": "#3182F6"}, {"label": "36", "x": 42.6, "y": 79.4103, "size": null, "color": "#8B5CF6"}, {"label": "37", "x": 80.2, "y": 77.5171, "size": null, "color": "#8B5CF6"}, {"label": "38", "x": 73.2, "y": 79.6515, "size": null, "color": "#F04452"}, {"label": "39", "x": 72.5, "y": 85.5028, "size": null, "color": "#F04452"}, {"label": "40", "x": 56.5, "y": 51.4919, "size": null, "color": "#3182F6"}, {"label": "41", "x": 79.1, "y": 51.2271, "size": null, "color": "#3182F6"}, {"label": "42", "x": 75.8, "y": 77.1208, "size": null, "color": "#8B5CF6"}, {"label": "43", "x": 96.4, "y": 75.0366, "size": null, "color": "#8B5CF6"}, {"label": "44", "x": 80.5, "y": 75.9974, "size": null, "color": "#8B5CF6"}, {"label": "45", "x": 47, "y": 55.0219, "size": null, "color": "#8B5CF6"}, {"label": "46", "x": 71.3, "y": 75.8587, "size": null, "color": "#8B5CF6"}, {"label": "47", "x": 85.1, "y": 76.8196, "size": null, "color": "#8B5CF6"}, {"label": "48", "x": 74.5, "y": 77.3707, "size": null, "color": "#8B5CF6"}, {"label": "49", "x": 86.1, "y": 78.4017, "size": null, "color": "#8B5CF6"}, {"label": "50", "x": 62.3, "y": 78.3081, "size": null, "color": "#8B5CF6"}, {"label": "51", "x": 66.7, "y": 79.3938, "size": null, "color": "#8B5CF6"}, {"label": "52", "x": 51.3, "y": 52.6036, "size": null, "color": "#3182F6"}, {"label": "53", "x": 49.5, "y": 79.6227, "size": null, "color": "#F04452"}, {"label": "54", "x": 13.6, "y": 51.1053, "size": null, "color": "#3182F6"}, {"label": "55", "x": 75.3, "y": 75.844, "size": null, "color": "#8B5CF6"}, {"label": "56", "x": 92.9, "y": 79.6578, "size": null, "color": "#F04452"}, {"label": "57", "x": 100, "y": 79.5498, "size": null, "color": "#8B5CF6"}, {"label": "58", "x": 78.4, "y": 76.429, "size": null, "color": "#8B5CF6"}, {"label": "59", "x": 88.7, "y": 76.6549, "size": null, "color": "#8B5CF6"}, {"label": "60", "x": 82.4, "y": 79.6902, "size": null, "color": "#F04452"}, {"label": "61", "x": 84.6, "y": 79.821, "size": null, "color": "#F04452"}, {"label": "62", "x": 74.6, "y": 76.3863, "size": null, "color": "#8B5CF6"}, {"label": "63", "x": 44.8, "y": 79.768, "size": null, "color": "#F04452"}, {"label": "64", "x": 62, "y": 77.5978, "size": null, "color": "#8B5CF6"}, {"label": "65", "x": 68.1, "y": 77.4165, "size": null, "color": "#8B5CF6"}, {"label": "66", "x": 47.2, "y": 78.0234, "size": null, "color": "#8B5CF6"}, {"label": "67", "x": 39.1, "y": 50.7163, "size": null, "color": "#3182F6"}, {"label": "68", "x": 51.1, "y": 51.1674, "size": null, "color": "#3182F6"}, {"label": "69", "x": 79, "y": 52.3506, "size": null, "color": "#3182F6"}, {"label": "70", "x": 44.3, "y": 50.8337, "size": null, "color": "#3182F6"}, {"label": "71", "x": 74.1, "y": 76.8073, "size": null, "color": "#8B5CF6"}, {"label": "72", "x": 33.3, "y": 51.2318, "size": null, "color": "#3182F6"}, {"label": "73", "x": 66, "y": 51.5327, "size": null, "color": "#3182F6"}, {"label": "74", "x": 60.8, "y": 77.0283, "size": null, "color": "#8B5CF6"}, {"label": "75", "x": 90.9, "y": 79.4653, "size": null, "color": "#8B5CF6"}, {"label": "76", "x": 86.3, "y": 78.9865, "size": null, "color": "#8B5CF6"}, {"label": "77", "x": 71.1, "y": 76.8529, "size": null, "color": "#8B5CF6"}, {"label": "78", "x": 81.4, "y": 83.2444, "size": null, "color": "#F04452"}, {"label": "79", "x": 71.4, "y": 85.466, "size": null, "color": "#F04452"}, {"label": "80", "x": 67.2, "y": 51.2632, "size": null, "color": "#3182F6"}, {"label": "81", "x": 70.8, "y": 76.0238, "size": null, "color": "#8B5CF6"}, {"label": "82", "x": 67.7, "y": 51.4275, "size": null, "color": "#3182F6"}, {"label": "83", "x": 82.3, "y": 76.7682, "size": null, "color": "#8B5CF6"}, {"label": "84", "x": 54.5, "y": 51.3234, "size": null, "color": "#3182F6"}, {"label": "85", "x": 94.2, "y": 79.8609, "size": null, "color": "#F04452"}, {"label": "86", "x": 82.5, "y": 79.7136, "size": null, "color": "#F04452"}, {"label": "87", "x": 66.3, "y": 77.3345, "size": null, "color": "#8B5CF6"}, {"label": "88", "x": 70, "y": 51.0381, "size": null, "color": "#3182F6"}, {"label": "89", "x": 53.3, "y": 79.613, "size": null, "color": "#F04452"}, {"label": "90", "x": 71.4, "y": 79.5159, "size": null, "color": "#8B5CF6"}, {"label": "91", "x": 49.6, "y": 51.0464, "size": null, "color": "#3182F6"}, {"label": "92", "x": 75.7, "y": 77.5606, "size": null, "color": "#8B5CF6"}, {"label": "93", "x": 50.9, "y": 79.9517, "size": null, "color": "#F04452"}, {"label": "94", "x": 85.6, "y": 79.4948, "size": null, "color": "#8B5CF6"}, {"label": "95", "x": 100, "y": 75.7523, "size": null, "color": "#8B5CF6"}, {"label": "96", "x": 69.7, "y": 51.3371, "size": null, "color": "#3182F6"}, {"label": "97", "x": 50.7, "y": 51.0607, "size": null, "color": "#3182F6"}, {"label": "98", "x": 94.9, "y": 85.6972, "size": null, "color": "#F04452"}, {"label": "99", "x": 79.2, "y": 76.5889, "size": null, "color": "#8B5CF6"}, {"label": "100", "x": 80, "y": 77.3644, "size": null, "color": "#8B5CF6"}, {"label": "101", "x": 29.5, "y": 54.7531, "size": null, "color": "#3182F6"}, {"label": "102", "x": 100, "y": 79.8537, "size": null, "color": "#F04452"}, {"label": "103", "x": 100, "y": 80.0048, "size": null, "color": "#F04452"}, {"label": "104", "x": 73.4, "y": 79.5356, "size": null, "color": "#8B5CF6"}, {"label": "105", "x": 81.4, "y": 77.5, "size": null, "color": "#8B5CF6"}, {"label": "106", "x": 30.9, "y": 51.3145, "size": null, "color": "#3182F6"}, {"label": "107", "x": 68.7, "y": 78.2064, "size": null, "color": "#8B5CF6"}, {"label": "108", "x": 91.6, "y": 77.2645, "size": null, "color": "#8B5CF6"}, {"label": "109", "x": 72.4, "y": 77.1572, "size": null, "color": "#8B5CF6"}, {"label": "110", "x": 37.7, "y": 76.0175, "size": null, "color": "#8B5CF6"}, {"label": "111", "x": 97.9, "y": 83.3317, "size": null, "color": "#F04452"}, {"label": "112", "x": 57.1, "y": 76.8302, "size": null, "color": "#8B5CF6"}, {"label": "113", "x": 61.3, "y": 51.2758, "size": null, "color": "#3182F6"}, {"label": "114", "x": 59.1, "y": 76.2777, "size": null, "color": "#8B5CF6"}, {"label": "115", "x": 68.5, "y": 79.8022, "size": null, "color": "#F04452"}, {"label": "116", "x": 99.2, "y": 79.5723, "size": null, "color": "#F04452"}, {"label": "117", "x": 75.9, "y": 76.3495, "size": null, "color": "#8B5CF6"}, {"label": "118", "x": 74.2, "y": 79.4593, "size": null, "color": "#8B5CF6"}, {"label": "119", "x": 75.3, "y": 79.5575, "size": null, "color": "#8B5CF6"}, {"label": "120", "x": 93.3, "y": 77.5493, "size": null, "color": "#8B5CF6"}, {"label": "121", "x": 65, "y": 79.8249, "size": null, "color": "#F04452"}, {"label": "122", "x": 60.8, "y": 51.3426, "size": null, "color": "#3182F6"}, {"label": "123", "x": 31.1, "y": 54.9554, "size": null, "color": "#3182F6"}, {"label": "124", "x": 91.2, "y": 83.4792, "size": null, "color": "#F04452"}, {"label": "125", "x": 100, "y": 75.8844, "size": null, "color": "#8B5CF6"}, {"label": "126", "x": 64.7, "y": 75.3943, "size": null, "color": "#8B5CF6"}, {"label": "127", "x": 93.8, "y": 51.8226, "size": null, "color": "#3182F6"}, {"label": "128", "x": 71.9, "y": 75.6891, "size": null, "color": "#8B5CF6"}, {"label": "129", "x": 41.1, "y": 51.4319, "size": null, "color": "#3182F6"}, {"label": "130", "x": 85, "y": 79.5966, "size": null, "color": "#F04452"}, {"label": "131", "x": 63.9, "y": 76.6293, "size": null, "color": "#8B5CF6"}, {"label": "132", "x": 82, "y": 76.2275, "size": null, "color": "#8B5CF6"}, {"label": "133", "x": 85.9, "y": 80.8067, "size": null, "color": "#F04452"}, {"label": "134", "x": 33.3, "y": 51.3759, "size": null, "color": "#3182F6"}, {"label": "135", "x": 82.9, "y": 77.6765, "size": null, "color": "#8B5CF6"}, {"label": "136", "x": 66.1, "y": 51.3404, "size": null, "color": "#3182F6"}, {"label": "137", "x": 48.9, "y": 51.425, "size": null, "color": "#3182F6"}, {"label": "138", "x": 53.3, "y": 51.1582, "size": null, "color": "#3182F6"}, {"label": "139", "x": 68.1, "y": 78.3881, "size": null, "color": "#8B5CF6"}, {"label": "140", "x": 34, "y": 55.2296, "size": null, "color": "#8B5CF6"}, {"label": "141", "x": 70.8, "y": 75.699, "size": null, "color": "#8B5CF6"}, {"label": "142", "x": 74.5, "y": 85.517, "size": null, "color": "#F04452"}, {"label": "143", "x": 95.3, "y": 75.624, "size": null, "color": "#8B5CF6"}, {"label": "144", "x": 54.3, "y": 54.6654, "size": null, "color": "#3182F6"}, {"label": "145", "x": 52.1, "y": 51.0691, "size": null, "color": "#3182F6"}, {"label": "146", "x": 97, "y": 75.9396, "size": null, "color": "#8B5CF6"}, {"label": "147", "x": 100, "y": 80.0351, "size": null, "color": "#F04452"}, {"label": "148", "x": 69.6, "y": 51.7087, "size": null, "color": "#3182F6"}, {"label": "149", "x": 91.5, "y": 75.5794, "size": null, "color": "#8B5CF6"}, {"label": "150", "x": 50.8, "y": 76.3743, "size": null, "color": "#8B5CF6"}, {"label": "151", "x": 85, "y": 79.9188, "size": null, "color": "#F04452"}, {"label": "152", "x": 73.8, "y": 77.7625, "size": null, "color": "#8B5CF6"}, {"label": "153", "x": 46.5, "y": 51.0688, "size": null, "color": "#3182F6"}, {"label": "154", "x": 86.7, "y": 78.3274, "size": null, "color": "#8B5CF6"}, {"label": "155", "x": 72.3, "y": 79.9404, "size": null, "color": "#F04452"}, {"label": "156", "x": 73.1, "y": 79.6208, "size": null, "color": "#F04452"}, {"label": "157", "x": 100, "y": 79.4575, "size": null, "color": "#8B5CF6"}, {"label": "158", "x": 85.7, "y": 79.5698, "size": null, "color": "#8B5CF6"}, {"label": "159", "x": 83.9, "y": 52.5576, "size": null, "color": "#3182F6"}, {"label": "160", "x": 100, "y": 79.7473, "size": null, "color": "#F04452"}, {"label": "161", "x": 73.2, "y": 76.9129, "size": null, "color": "#8B5CF6"}, {"label": "162", "x": 72.1, "y": 75.8678, "size": null, "color": "#8B5CF6"}, {"label": "163", "x": 100, "y": 80.229, "size": null, "color": "#F04452"}, {"label": "164", "x": 81.3, "y": 86.0371, "size": null, "color": "#F04452"}, {"label": "165", "x": 62.8, "y": 77.0376, "size": null, "color": "#8B5CF6"}, {"label": "166", "x": 61.5, "y": 55.0575, "size": null, "color": "#8B5CF6"}, {"label": "167", "x": 72.4, "y": 82.3517, "size": null, "color": "#F04452"}, {"label": "168", "x": 100, "y": 76.9865, "size": null, "color": "#8B5CF6"}, {"label": "169", "x": 40, "y": 51.4462, "size": null, "color": "#3182F6"}, {"label": "170", "x": 79.9, "y": 77.3652, "size": null, "color": "#8B5CF6"}, {"label": "171", "x": 72.6, "y": 76.1173, "size": null, "color": "#8B5CF6"}, {"label": "172", "x": 32.8, "y": 51.2592, "size": null, "color": "#3182F6"}, {"label": "173", "x": 100, "y": 77.0086, "size": null, "color": "#8B5CF6"}, {"label": "174", "x": 46.3, "y": 57.3347, "size": null, "color": "#8B5CF6"}, {"label": "175", "x": 73.8, "y": 52.5272, "size": null, "color": "#3182F6"}, {"label": "176", "x": 84.2, "y": 83.3154, "size": null, "color": "#F04452"}, {"label": "177", "x": 61, "y": 80.8512, "size": null, "color": "#F04452"}, {"label": "178", "x": 84.9, "y": 76.6702, "size": null, "color": "#8B5CF6"}, {"label": "179", "x": 100, "y": 76.2344, "size": null, "color": "#8B5CF6"}, {"label": "180", "x": 99.6, "y": 78.2832, "size": null, "color": "#8B5CF6"}, {"label": "181", "x": 70, "y": 51.1914, "size": null, "color": "#3182F6"}, {"label": "182", "x": 50, "y": 51.4263, "size": null, "color": "#3182F6"}, {"label": "183", "x": 14, "y": 51.3495, "size": null, "color": "#3182F6"}, {"label": "184", "x": 74.8, "y": 51.3072, "size": null, "color": "#3182F6"}, {"label": "185", "x": 90.2, "y": 79.3072, "size": null, "color": "#8B5CF6"}, {"label": "186", "x": 77.5, "y": 80.6344, "size": null, "color": "#F04452"}, {"label": "187", "x": 46.6, "y": 51.3131, "size": null, "color": "#3182F6"}, {"label": "188", "x": 70, "y": 85.8235, "size": null, "color": "#F04452"}, {"label": "189", "x": 92.9, "y": 79.385, "size": null, "color": "#8B5CF6"}, {"label": "190", "x": 98.7, "y": 79.6736, "size": null, "color": "#F04452"}, {"label": "191", "x": 57.4, "y": 57.366, "size": null, "color": "#8B5CF6"}, {"label": "192", "x": 88.1, "y": 77.6913, "size": null, "color": "#8B5CF6"}, {"label": "193", "x": 84.7, "y": 78.187, "size": null, "color": "#8B5CF6"}, {"label": "194", "x": 73.3, "y": 79.7794, "size": null, "color": "#F04452"}, {"label": "195", "x": 68.6, "y": 56.3739, "size": null, "color": "#8B5CF6"}, {"label": "196", "x": 52, "y": 79.4819, "size": null, "color": "#8B5CF6"}, {"label": "197", "x": 68.6, "y": 77.9022, "size": null, "color": "#8B5CF6"}, {"label": "198", "x": 80, "y": 79.8207, "size": null, "color": "#F04452"}, {"label": "199", "x": 33.3, "y": 50.9619, "size": null, "color": "#3182F6"}, {"label": "200", "x": 80, "y": 77.9801, "size": null, "color": "#8B5CF6"}, {"label": "201", "x": 40.3, "y": 51.1091, "size": null, "color": "#3182F6"}, {"label": "202", "x": 77.8, "y": 79.2188, "size": null, "color": "#8B5CF6"}, {"label": "203", "x": 60.5, "y": 51.0566, "size": null, "color": "#3182F6"}, {"label": "204", "x": 100, "y": 79.8964, "size": null, "color": "#F04452"}, {"label": "205", "x": 40.1, "y": 56.2984, "size": null, "color": "#8B5CF6"}, {"label": "206", "x": 15.7, "y": 51.8451, "size": null, "color": "#3182F6"}, {"label": "207", "x": 60.3, "y": 76.041, "size": null, "color": "#8B5CF6"}, {"label": "208", "x": 67.1, "y": 77.37, "size": null, "color": "#8B5CF6"}, {"label": "209", "x": 82.7, "y": 79.0582, "size": null, "color": "#8B5CF6"}, {"label": "210", "x": 73.5, "y": 77.5422, "size": null, "color": "#8B5CF6"}, {"label": "211", "x": 37.4, "y": 54.9654, "size": null, "color": "#3182F6"}, {"label": "212", "x": 59.1, "y": 51.1811, "size": null, "color": "#3182F6"}, {"label": "213", "x": 86.4, "y": 83.2009, "size": null, "color": "#F04452"}, {"label": "214", "x": 97.1, "y": 75.7583, "size": null, "color": "#8B5CF6"}, {"label": "215", "x": 100, "y": 76.4101, "size": null, "color": "#8B5CF6"}, {"label": "216", "x": 72.7, "y": 79.4627, "size": null, "color": "#8B5CF6"}, {"label": "217", "x": 43.1, "y": 51.4539, "size": null, "color": "#3182F6"}, {"label": "218", "x": 82.6, "y": 79.758, "size": null, "color": "#F04452"}, {"label": "219", "x": 61.6, "y": 51.3077, "size": null, "color": "#3182F6"}, {"label": "220", "x": 86.5, "y": 75.6161, "size": null, "color": "#8B5CF6"}, {"label": "221", "x": 80.2, "y": 79.5716, "size": null, "color": "#F04452"}, {"label": "222", "x": 68, "y": 76.632, "size": null, "color": "#8B5CF6"}, {"label": "223", "x": 82.7, "y": 75.9146, "size": null, "color": "#8B5CF6"}, {"label": "224", "x": 70, "y": 79.5395, "size": null, "color": "#8B5CF6"}, {"label": "225", "x": 51, "y": 51.2309, "size": null, "color": "#3182F6"}, {"label": "226", "x": 88.2, "y": 75.8444, "size": null, "color": "#8B5CF6"}, {"label": "227", "x": 72.8, "y": 79.3431, "size": null, "color": "#8B5CF6"}, {"label": "228", "x": 79.9, "y": 77.799, "size": null, "color": "#8B5CF6"}, {"label": "229", "x": 77.1, "y": 77.2533, "size": null, "color": "#8B5CF6"}, {"label": "230", "x": 72.9, "y": 75.8015, "size": null, "color": "#8B5CF6"}, {"label": "231", "x": 77, "y": 77.8191, "size": null, "color": "#8B5CF6"}, {"label": "232", "x": 47.8, "y": 51.0225, "size": null, "color": "#3182F6"}, {"label": "233", "x": 35.6, "y": 51.0654, "size": null, "color": "#3182F6"}, {"label": "234", "x": 94.6, "y": 83.2587, "size": null, "color": "#F04452"}, {"label": "235", "x": 78.9, "y": 85.9175, "size": null, "color": "#F04452"}, {"label": "236", "x": 87.7, "y": 77.599, "size": null, "color": "#8B5CF6"}, {"label": "237", "x": 100, "y": 79.7443, "size": null, "color": "#F04452"}, {"label": "238", "x": 80.5, "y": 77.351, "size": null, "color": "#8B5CF6"}, {"label": "239", "x": 38.1, "y": 61.0844, "size": null, "color": "#8B5CF6"}, {"label": "240", "x": 98.9, "y": 76.8111, "size": null, "color": "#8B5CF6"}], "xLabel": "실제값", "yLabel": "예측값", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byExpression", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "ml02_fill-seg": {"type": "barchart", "title": "조달 단계별 평균 오차 — 어디서 더 많이 틀리나", "subtitle": "구간 3", "message": null, "dataSource": "ml02_fill_seg · 3행", "notes": [], "categories": ["district_pharmacy(지역 약국 조달) · 1323건", "national_CMS(국가 중앙 공동구매) · 1340건", "private_pharmacy(민간 약국 구매) · 1337건"], "series": [{"name": "평균 오차(MAE)", "values": [12.4056, 11.5662, 11.4937], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.000"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "구간", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byMeasure", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}}</script></main></div>
+<script src="assets/text.js"></script><script src="assets/chart.js"></script><script src="assets/page.js"></script><script src="assets/ml.js"></script>
+</body></html>

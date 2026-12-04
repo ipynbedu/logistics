@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml05_flood",
+ "title": "내일 해안 침수가 날지 예측 (NOAA 경미 침수)",
+ "metric": "f1",
+ "label": "minor_flood",
+ "problem_no": 5,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   0.4235,
+   1.0
+  ],
+  [
+   0.1379,
+   0.8
+  ],
+  [
+   0.0541,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 0.0541,
+  "baseline_val": 0.1379,
+  "target_val": 0.4235
+ },
+ "experiments": [
+  {
+   "name": "① 최근 7일 초과 횟수(exceed_last7) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "exceed_last7"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 클래스 가중치 켜기",
+   "rules": [
+    {
+     "key": "CLASS_WEIGHT",
+     "eq": "balanced"
+    }
+   ]
+  },
+  {
+   "name": "④ 판정 기준(THRESHOLD) 0.3 으로 낮추기",
+   "rules": [
+    {
+     "key": "THRESHOLD",
+     "eq": 0.3
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "침수가 전체의 2% 정도로 드물 때 정확도(accuracy) 대신 F1 을 보는 이유는?",
+   "options": [
+    "a) 늘 \"침수 없음\"이라고만 해도 정확도가 98%가 나오기 때문",
+    "b) F1 이 계산이 빨라서",
+    "c) 정확도는 회귀에만 쓰여서"
+   ],
+   "answer_hash": "e6bd94c1e4"
+  },
+  {
+   "q": "판정 기준을 0.5 에서 0.3 으로 낮추면 보통 어떻게 되나요?",
+   "options": [
+    "a) 놓치는 침수(미탐)는 줄고 헛경보는 늘어난다",
+    "b) 둘 다 줄어든다",
+    "c) 아무 변화가 없다"
+   ],
+   "answer_hash": "e6bd94c1e4"
+  }
+ ],
+ "report_keywords": [
+  "f1",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

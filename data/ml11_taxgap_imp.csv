@@ -1,0 +1,10 @@
+﻿변수,영향도
+납세 순응률(compliance_rate),0.058681
+연도(year),9.05549e-05
+세목(tax_type),2.07136e-05
+천 명당 납세자(taxpayer_density_per_1000),1.44865e-05
+업종(sector),1.23195e-05
+처리 일수(processing_days),5.94656e-06
+주(state),0
+감사율(audit_rate),0
+전자신고율(digital_filing_rate),0

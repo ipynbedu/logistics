@@ -1,0 +1,13 @@
+﻿변수,영향도
+창고 단계(warehouse_level),14.6877
+직원 수(staff_count),0.395136
+창고 면적(㎡)(warehouse_size_sqm),0.16494
+물자 분류(commodity_category),0.0214228
+월(month),0.0130075
+지역 유형(region_type),0.00855432
+창고관리시스템(has_WMS),0.0078758
+중요도(criticality),0.00671187
+GDP 교육 이수(staff_trained_gdp),0.00501878
+보관 조건(storage_requirement),0.00399794
+비상 발전기(has_generator_backup),0.000818308
+온도 감시(has_temperature_monitoring),0

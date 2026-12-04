@@ -1,0 +1,13 @@
+﻿변수,영향도
+조달 단계(procurement_level),5.95916
+가격 감시 체계(has_price_monitoring),0.417889
+품질보증 체계(has_quality_assurance),0.150722
+WHO 사전인증(WHO_prequalified),0.00609175
+주문량(quantity_ordered),0.003731
+치료 분류(therapeutic_category),0.00318048
+공급사 수(supplier_count),0.00274819
+국내 제조사(local_manufacturer),0.0026499
+국제 기준가(USD)(international_reference_price_usd),0.000850949
+브랜드 여부(brand_status),0.000169524
+연도(year),0
+분기(quarter),0

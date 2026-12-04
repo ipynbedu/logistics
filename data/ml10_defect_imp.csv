@@ -1,0 +1,12 @@
+﻿변수,영향도
+PBE 결함 준위(eV)(pbe_level),0.573754
+PBE 보정 준위(mba_pbe),0.540025
+불순물(impurity),0.0105019
+자리 유형(site_type),0.00756184
+시작 전하(charge_from),0.00610519
+끝 전하(charge_to),0.00537578
+유전율(host_epsilon),0.00354488
+격자 상수(Å)(host_lattice),0.0033127
+모재(host_material),0.00305992
+밴드 정렬 이동(ba_shift),0.00212574
+모재 밴드갭(eV)(host_bandgap),0.000988379

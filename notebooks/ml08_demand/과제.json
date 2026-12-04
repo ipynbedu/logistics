@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml08_demand",
+ "title": "내년 인터넷 증명서 발급량 예측 (민원별)",
+ "metric": "mae",
+ "label": "log_25",
+ "problem_no": 8,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   0.2379,
+   1.0
+  ],
+  [
+   0.2379,
+   0.8
+  ],
+  [
+   1.2054,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 1.2054,
+  "baseline_val": 0.2379,
+  "target_val": 0.2379
+ },
+ "experiments": [
+  {
+   "name": "① 직전 해(log_24) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "log_24"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 모델을 HistGradientBoosting 으로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "hgb"
+    }
+   ]
+  },
+  {
+   "name": "④ 파생 변수 trend_slope 추가",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "contains": "trend_slope"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "정답을 발급 건수 대신 log10(건수+1) 로 둔 이유는?",
+   "options": [
+    "a) 건수가 수 건~수억 건으로 차이가 커서 큰 민원이 오차를 독차지하지 않게",
+    "b) 계산이 빨라서",
+    "c) 음수가 많아서"
+   ],
+   "answer_hash": "ebc295ea95"
+  },
+  {
+   "q": "직전 해를 뺐더니 MAE 가 크게 나빠졌다면?",
+   "options": [
+    "a) 내년 수요는 올해 수요와 가장 비슷하다",
+    "b) 모델이 과적합되었다",
+    "c) 분야 코드가 틀렸다"
+   ],
+   "answer_hash": "ebc295ea95"
+  }
+ ],
+ "report_keywords": [
+  "mae",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml12_income",
+ "title": "신고 행태로 지역 평균 소득 추정 (미국 IRS 우편번호)",
+ "metric": "mae",
+ "label": "agi_per_return",
+ "problem_no": 12,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   23.6609,
+   1.0
+  ],
+  [
+   53.3025,
+   0.8
+  ],
+  [
+   73.7106,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 73.7106,
+  "baseline_val": 53.3025,
+  "target_val": 23.6609
+ },
+ "experiments": [
+  {
+   "name": "① 공동신고 비율(joint_pct) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "joint_pct"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 모델을 HistGradientBoosting 으로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "hgb"
+    }
+   ]
+  },
+  {
+   "name": "④ 파생 변수 log_returns 추가",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "contains": "log_returns"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "소득 구간 열을 입력에서 뺀 이유는?",
+   "options": [
+    "a) 정답(평균 소득)이 어느 구간인지 알려 주는 정보라 누수다",
+    "b) 문자라서",
+    "c) 결측이 많아서"
+   ],
+   "answer_hash": "9b615f5a91"
+  },
+  {
+   "q": "이런 추정 모델을 공개할 때 조심할 점은?",
+   "options": [
+    "a) 작은 지역은 개인이 드러날 수 있어 집계 단위·최소 건수 기준을 둔다",
+    "b) 색을 바꾼다",
+    "c) 모델을 매일 바꾼다"
+   ],
+   "answer_hash": "9b615f5a91"
+  }
+ ],
+ "report_keywords": [
+  "mae",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

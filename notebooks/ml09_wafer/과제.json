@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml09_wafer",
+ "title": "웨이퍼 불량 유형 자동 분류 (WM-811K)",
+ "metric": "accuracy",
+ "label": "failure_type",
+ "problem_no": 9,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   0.83,
+   1.0
+  ],
+  [
+   0.8057,
+   0.8
+  ],
+  [
+   0.4974,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 0.4974,
+  "baseline_val": 0.8057,
+  "target_val": 0.83
+ },
+ "experiments": [
+  {
+   "name": "① 반경 특징(rad_mean_r) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "rad_mean_r"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 모델을 HistGradientBoosting 으로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "hgb"
+    }
+   ]
+  },
+  {
+   "name": "④ 스케일러 standard 켜기",
+   "rules": [
+    {
+     "key": "SCALER",
+     "eq": "standard"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "정상(none) 웨이퍼를 뺀 이유는?",
+   "options": [
+    "a) 이 과제는 불량 웨이퍼의 \"유형\"을 맞히는 문제라서",
+    "b) 정상 웨이퍼가 너무 적어서",
+    "c) 이미지가 없어서"
+   ],
+   "answer_hash": "e2b8d7884a"
+  },
+  {
+   "q": "불량 유형이 9가지일 때 정확도와 함께 유형별 성능을 봐야 하는 이유는?",
+   "options": [
+    "a) 흔한 유형만 잘 맞혀도 정확도가 높게 나올 수 있어서",
+    "b) 정확도는 이진 분류에만 써서",
+    "c) 유형 이름이 영어라서"
+   ],
+   "answer_hash": "e2b8d7884a"
+  }
+ ],
+ "report_keywords": [
+  "accuracy",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

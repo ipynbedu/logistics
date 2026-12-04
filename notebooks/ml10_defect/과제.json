@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml10_defect",
+ "title": "고급 계산 없이 결함 준위 예측 (HSE ← PBE)",
+ "metric": "mae",
+ "label": "hse_level",
+ "problem_no": 10,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   0.1394,
+   1.0
+  ],
+  [
+   0.1613,
+   0.8
+  ],
+  [
+   1.0998,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 1.0998,
+  "baseline_val": 0.1613,
+  "target_val": 0.1394
+ },
+ "experiments": [
+  {
+   "name": "① PBE 결함 준위(pbe_level) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "pbe_level"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 모델을 HistGradientBoosting 으로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "hgb"
+    }
+   ]
+  },
+  {
+   "name": "④ 파생 변수 pbe_gapfrac 추가",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "contains": "pbe_gapfrac"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "PBE 준위를 뺐더니 MAE 가 크게 나빠졌다면?",
+   "options": [
+    "a) 빠른 계산값이 비싼 계산 결과의 좋은 출발점이다",
+    "b) 모재 정보가 틀렸다",
+    "c) 데이터가 바뀌었다"
+   ],
+   "answer_hash": "36838c4c36"
+  },
+  {
+   "q": "이 모델을 서비스할 때 가장 큰 가치는?",
+   "options": [
+    "a) 비싼 HSE 계산을 유망한 후보에만 돌려 시간을 아낀다",
+    "b) 실험을 완전히 없앤다",
+    "c) 밴드갭을 바꾼다"
+   ],
+   "answer_hash": "36838c4c36"
+  }
+ ],
+ "report_keywords": [
+  "mae",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

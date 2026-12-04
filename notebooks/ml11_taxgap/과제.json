@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml11_taxgap",
+ "title": "세금 격차 예측으로 징수 취약 지역 찾기 (나이지리아, 합성)",
+ "metric": "mae",
+ "label": "tax_gap_pct",
+ "problem_no": 11,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   0.0468,
+   1.0
+  ],
+  [
+   0.0468,
+   0.8
+  ],
+  [
+   0.0812,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 0.0812,
+  "baseline_val": 0.0468,
+  "target_val": 0.0468
+ },
+ "experiments": [
+  {
+   "name": "① 납세 순응률(compliance_rate) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "compliance_rate"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 모델을 HistGradientBoosting 으로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "hgb"
+    }
+   ]
+  },
+  {
+   "name": "④ 파생 변수 audit_x_digital 추가",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "contains": "audit_x_digital"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "순응률을 뺐더니 MAE 가 크게 나빠졌다면?",
+   "options": [
+    "a) 자발적 납부 수준이 세금 격차를 가장 많이 좌우한다",
+    "b) 감사가 필요 없다",
+    "c) 데이터가 합성이 아니다"
+   ],
+   "answer_hash": "31f3993ff5"
+  },
+  {
+   "q": "합성(synth) 데이터로 만든 모델을 실제 정책에 바로 쓰면 안 되는 이유는?",
+   "options": [
+    "a) 관계가 생성 규칙에서 나온 것이라 현실과 다를 수 있다",
+    "b) 행이 너무 많아서",
+    "c) 세목이 7개뿐이라서"
+   ],
+   "answer_hash": "31f3993ff5"
+  }
+ ],
+ "report_keywords": [
+  "mae",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

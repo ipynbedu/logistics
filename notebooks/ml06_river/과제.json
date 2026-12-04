@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml06_river",
+ "title": "3시간 뒤 하천 수위 예측 (서울 중랑천 성동교)",
+ "metric": "mae",
+ "label": "level_3h_later",
+ "problem_no": 6,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   0.0666,
+   1.0
+  ],
+  [
+   0.0666,
+   0.8
+  ],
+  [
+   0.0563,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 0.0563,
+  "baseline_val": 0.0666,
+  "target_val": 0.0666
+ },
+ "experiments": [
+  {
+   "name": "① 이웃 지점(neighbor_*) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "neighbor_now"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 모델을 HistGradientBoosting 으로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "hgb"
+    }
+   ]
+  },
+  {
+   "name": "④ 파생 변수 accel 추가",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "contains": "accel"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "\"지금 수위 그대로\"라는 단순 예측(naive)이 의외로 강한 이유는?",
+   "options": [
+    "a) 수위는 대부분 시간에 천천히 변해 3시간 뒤도 지금과 비슷하다",
+    "b) 모델이 틀려서",
+    "c) 데이터가 적어서"
+   ],
+   "answer_hash": "8636fb37fd"
+  },
+  {
+   "q": "시계열에서 무작위로 나누면 안 되는 이유는?",
+   "options": [
+    "a) 바로 앞뒤 시각이 학습·평가에 섞여 미래를 엿보게 된다",
+    "b) 행 수가 홀수라서",
+    "c) 정답이 숫자라서"
+   ],
+   "answer_hash": "8636fb37fd"
+  }
+ ],
+ "report_keywords": [
+  "mae",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

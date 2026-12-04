@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml04_rebuy",
+ "title": "고객이 다시 살지 예측 (재구매 고객)",
+ "metric": "f1",
+ "label": "buy_next",
+ "problem_no": 4,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   0.738,
+   1.0
+  ],
+  [
+   0.738,
+   0.8
+  ],
+  [
+   0.5877,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 0.5877,
+  "baseline_val": 0.738,
+  "target_val": 0.738
+ },
+ "experiments": [
+  {
+   "name": "① 최근성(recency_days) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "recency_days"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 클래스 가중치 켜기",
+   "rules": [
+    {
+     "key": "CLASS_WEIGHT",
+     "eq": "balanced"
+    }
+   ]
+  },
+  {
+   "name": "④ 파생 변수 orders_per_month 추가",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "contains": "orders_per_month"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "최근성을 뺐더니 F1 이 떨어졌다면?",
+   "options": [
+    "a) 최근에 산 고객일수록 다시 살 가능성이 높다",
+    "b) 고객 수가 줄었다",
+    "c) 정답이 바뀌었다"
+   ],
+   "answer_hash": "4d30df3ef3"
+  },
+  {
+   "q": "기준일(2010-09-01) 이후 거래를 입력 계산에 쓰면 안 되는 이유는?",
+   "options": [
+    "a) 예측하려는 미래의 정보라 실제 서비스에선 알 수 없다",
+    "b) 데이터가 너무 많아서",
+    "c) 국가가 달라서"
+   ],
+   "answer_hash": "4d30df3ef3"
+  }
+ ],
+ "report_keywords": [
+  "f1",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

@@ -1,0 +1,11 @@
+﻿변수,영향도
+재압축 차이 평균(ELA)(ela_mean),0.175131
+밝기 평균(gray_mean),0.0961359
+밝기 편차(gray_std),0.0824232
+파일 크기(KB)(file_kb),0.0596245
+색 편차(color_std),0.0328985
+재압축 차이 최대(ELA)(ela_max),0.0247662
+가로(px)(width),0
+세로(px)(height),0
+경계선 세기(edge_mean),0
+가로세로 비(aspect),0

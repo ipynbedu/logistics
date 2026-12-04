@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>문서 이미지 위조 판별 (SIFTA) · 머신러닝 보고서</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/ml.css"></head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span class="mark">ML</span><span>클릭센스 머신러닝 보고서</span></a>
+<nav class="tabs"><a href="index.html" class="">보고서 목록</a><a href="index.html#guide">내 데이터 적용 가이드</a><a href="../클릭센스_상관관계_시각화_20261204_핵심/index.html">↩ 상관관계 시각화(핵심판)</a></nav>
+<button class="theme" type="button" title="밝게/어둡게">◐</button></header>
+<div class="layout with-nav"><aside class="side"><p class="side-title">보고서 차례</p><a href="#goal"><span>① 목표</span></a><a href="#data"><span>② 데이터·누수</span></a><a href="#train"><span>③ 모델 학습</span></a><a href="#perf"><span>④ 성능</span></a><a href="#imp"><span>⑤ 변수 영향도</span></a><a href="#llm"><span>⑥ LLM 그래프 요약</span></a><a href="#img"><span>⑦ 이미지 모델 확대</span></a><a href="#svc"><span>⑧ 서비스화</span></a><a href="#own"><span>⑨ 내 데이터 적용</span></a><a href="#nb"><span>⑩ 수행평가 노트북</span></a></aside><main>
+<div class="hero">
+  <p class="eyebrow">📄 증명서·문서 검증 · 머신러닝 보고서 07 · SIFTA 문서 위조 이미지</p>
+  <h1>문서 이미지 위조 판별 (SIFTA)</h1>
+  <p class="meaning big"><span>💡</span>사진을 다시 압축했을 때 생기는 흔적만으로도 위조 문서 10장 중 9장을 찾아내요 (재현율 0.89 · F1 0.79) — 자동으로 먼저 걸러 내고, 의심 문서만 사람이 보면 검토 시간이 크게 줄어요.</p>
+  <div class="kpis"><div><b>HistGradientBoosting</b><span>고른 모델</span></div><div><b>F1 0.79</b><span>1이 만점 · 위조 문서 100건 중 89건 찾음</span></div><div><b>0.50 → 0.79</b><span>F1: 단순 예측 → 고른 모델</span></div><div><b>153 / 39</b><span>학습 / 테스트 행 수</span></div></div>
+</div>
+<section id="goal"><h2 class="sec">① 머신러닝 목표</h2><div class="panel"><table class="kv">
+<tr><td>무엇을 예측하나</td><td>제출된 문서 사진의 압축 흔적(ELA)·질감 특징으로 위조 여부를 먼저 걸러 내, 사람 검토를 의심 문서에 집중한다.</td></tr><tr><td>맞힐 값(정답)</td><td><b>위조 여부(forged)</b> · 이진 분류(예/아니오)</td></tr>
+<tr><td>누가 쓰나</td><td>증명서 발급·검증 기관, 금융 심사팀</td></tr><tr><td>언제 예측하나</td><td>제출된 문서 사진을 받았을 때</td></tr><tr><td>한 행의 단위</td><td>문서 이미지 1장</td></tr>
+<tr><td>성적 매기는 법(평가 지표)</td><td>F1 — &quot;찾아야 할 것을 얼마나 찾았나(재현율)&quot;와 &quot;찾았다고 한 것이 얼마나 맞나(정밀도)&quot;를 함께 본 점수. 1이 만점이에요.</td></tr></table></div></section>
+<section id="data"><h2 class="sec">② 데이터 · 누수 점검 — 정답을 미리 보는 정보 빼기</h2><div class="grid2"><div class="panel"><h4>입력 변수 10개 — 한글(영어)</h4><div class="ftable"><table><thead><tr><th>변수</th><th>처리</th><th>본보기값</th></tr></thead><tbody><tr><td>파일 크기(KB)(file_kb)</td><td>숫자</td><td class="num">630.6</td></tr><tr><td>가로(px)(width)</td><td>숫자</td><td class="num">827</td></tr><tr><td>세로(px)(height)</td><td>숫자</td><td class="num">1169</td></tr><tr><td>가로세로 비(aspect)</td><td>숫자</td><td class="num">0.707</td></tr><tr><td>밝기 평균(gray_mean)</td><td>숫자</td><td class="num">242.34</td></tr><tr><td>밝기 편차(gray_std)</td><td>숫자</td><td class="num">27.15</td></tr><tr><td>경계선 세기(edge_mean)</td><td>숫자</td><td class="num">18.298</td></tr><tr><td>색 편차(color_std)</td><td>숫자</td><td class="num">23.38</td></tr><tr><td>재압축 차이 평균(ELA)(ela_mean)</td><td>숫자</td><td class="num">0.311</td></tr><tr><td>재압축 차이 최대(ELA)(ela_max)</td><td>숫자</td><td class="num">16</td></tr></tbody></table></div></div>
+<div class="panel"><h4>입력에서 뺀 열과 이유</h4><ul class="plain"><li><code>원본 파일 이름·경로</code> — 이름에 정답이 들어 있을 수 있음</li><li><code>픽셀 자체</code> — 이 보고서는 특징값 모델 — 픽셀 모델(CNN)은 확대 단계에서</li></ul><h4>자동 누수 점검 — 한 열만으로 정답을 거의 다 맞히면 의심</h4><ul class="plain"><li>한 열만으로 정답을 거의 맞히는 열은 없었어요 (자동 점검 통과).</li></ul>
+<p class="note"><b>누수</b>란 예측하는 순간엔 알 수 없는 정보(결과로 정해지는 값·정답을 계산하는 재료)를 몰래 입력에 쓰는 실수예요. 이러면 시험 점수만 높고 실제로는 못 써요.</p>
+<p class="note"><b>나누기</b>: 무작위로 80%는 학습, 20%는 시험(테스트)용으로 처음부터 떼어 둠. 학습 데이터 안에서 다시 20%(검증)를 떼어 모델을 골랐고, 테스트는 마지막 성적을 매길 때 한 번만 썼어요.</p></div></div></section>
+<section id="train"><h2 class="sec">③ 모델 학습 · 비교</h2><div class="panel"><div class="ftable"><table><thead><tr><th>모델</th><th>검증 f1</th><th>테스트 f1</th><th>검증 precision</th><th>테스트 precision</th><th>검증 recall</th><th>테스트 recall</th><th>학습(초)</th></tr></thead><tbody><tr class=""><td>단순 예측(기준선)</td><td class="num">0.38</td><td class="num">0.50</td><td class="num">0.45</td><td class="num">0.62</td><td class="num">0.33</td><td class="num">0.42</td><td class="num">0</td></tr><tr class=""><td>선형·로지스틱</td><td class="num">0.78</td><td class="num">0.63</td><td class="num">0.67</td><td class="num">0.59</td><td class="num">0.93</td><td class="num">0.68</td><td class="num">0.01</td></tr><tr class=""><td>랜덤 포레스트</td><td class="num">0.78</td><td class="num">0.79</td><td class="num">0.67</td><td class="num">0.71</td><td class="num">0.93</td><td class="num">0.89</td><td class="num">0.24</td></tr><tr class="best"><td>HistGradientBoosting ✔</td><td class="num">0.80</td><td class="num">0.79</td><td class="num">0.70</td><td class="num">0.71</td><td class="num">0.93</td><td class="num">0.89</td><td class="num">0.07</td></tr></tbody></table></div>
+<p class="note">✔ = 검증 점수로 고른 모델. 검증(모델 고를 때 쓴 점수)과 테스트(마지막 시험 점수)가 크게 다르면, 데이터가 적거나 기간이 달라 점수가 흔들린다는 뜻이에요.</p>
+<p class="note">지표 읽는 법 — F1 — &quot;찾아야 할 것을 얼마나 찾았나(재현율)&quot;와 &quot;찾았다고 한 것이 얼마나 맞나(정밀도)&quot;를 함께 본 점수. 1이 만점이에요. 재현율: 찾아야 할 것 중 찾은 비율 · 정밀도: "예"라고 한 것 중 맞은 비율 · AUC: 위험한 것을 위험하지 않은 것보다 앞에 세우는 정도(1이 만점, 0.5는 찍기).</p>
+<ul class="plain"><li><b>단순 예측(기준선)</b> — 아무것도 배우지 않고 평균·가장 흔한 값·&quot;지금 값 그대로&quot;를 답함</li><li><b>선형·로지스틱</b> — 각 입력에 가중치를 곱해 더하는 가장 단순한 모델</li><li><b>랜덤 포레스트</b> — 질문 나무 수백 그루가 투표</li><li><b>HistGradientBoosting</b> — 앞 나무가 틀린 부분을 다음 나무가 차례로 고쳐 가며 쌓음</li></ul></div>
+<div class="grid"><article class="card" id="c-ml07_forgery-perf">
+  <header><span class="kind kind-bar">막대</span><h3>모델별 성적 비교 — F1, 높을수록 좋음</h3></header>
+  <p class="meaning"><span>📊</span>HistGradientBoosting 모델을 골랐어요 — 실제 위조 문서 100건 중 89건을 찾아내고(재현율 0.89), &#x27;위조다&#x27;고 답한 것 중 71%가 실제로 맞아요(정밀도 0.71) — F1 0.79 · AUC 0.88, 1이 만점.</p><ul class="insight"><li>단순 예측의 F1는 0.50, 고른 모델은 0.79예요 (1이 만점). 단순 예측보다 나아졌어요.</li><li>단순 예측(기준선)은 아무것도 배우지 않은 답(평균·가장 흔한 값·지금 값 그대로)이에요. 이것보다 나아야 모델을 쓸 이유가 있어요.</li></ul>
+  <div class="chart" data-id="ml07_forgery-perf" data-height="330" style="min-height:330px"></div>
+  <div class="codes">
+    <details class="code" data-lang="qlik"><summary><span>클릭센스 차트 표현식</span><button type="button" class="copy">복사</button></summary><pre><code>// 차원 1: 모델
+[모델]
+// 측정값 1: F1  (원본 행 데이터 기준)
+Sum([점수])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// F1
+Sum([점수])
+
+// 원본 연결: [ml07_forgery_perf] 표는 data/ml07_forgery_perf.csv 를 불러와요
+// LOAD * FROM [lib://머신러닝보고서/data/ml07_forgery_perf.csv] (txt, utf8, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details>
+    <details class="code" data-lang="json"><summary><span>시각화 JSON</span><button type="button" class="copy">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;모델별 성적 비교 — F1, 높을수록 좋음&quot;,
+  &quot;subtitle&quot;: &quot;F1 0.79 · 기준선 0.50&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[모델]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;모델&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByLoadOrder&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Sum([점수])&quot;,
+          &quot;qLabel&quot;: &quot;F1&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.000&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;모델&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik"><summary><span>미리보기 재현: INLINE 스크립트</span><button type="button" class="copy">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[ml07_forgery_perf]:
+LOAD * INLINE [
+모델, 점수
+단순 예측(기준선), 0.5
+선형·로지스틱, 0.634146
+랜덤 포레스트, 0.790698
+HistGradientBoosting, 0.790698
+];</code></pre></details>
+  </div>
+</article></div></section>
+<section id="perf"><h2 class="sec">④ 성능 시각화 (클릭센스)</h2><div class="grid"><article class="card" id="c-ml07_forgery-curve">
+  <header><span class="kind kind-line">선</span><h3>판정 기준(확률 몇 % 이상이면 &quot;예&quot;)에 따른 정밀도·재현율·F1</h3></header>
+  <p class="meaning"><span>📊</span>모델은 위조 문서일 확률을 내놓고, 그 확률이 판정 기준 이상이면 &quot;예&quot;라고 답해요. 기준을 낮추면 더 많이 잡지만(재현율↑) 헛경보도 늘어요(정밀도↓).</p><ul class="insight"><li>기준 0.5 → 실제 위조 문서 100건 중 89건을 찾고, 기준 0.3 → 100건을 찾아요 (그 대신 &quot;예&quot; 중 맞는 비율이 68%).</li><li>F1(정밀도·재현율의 균형 점수)이 가장 높은 기준은 0.70예요 (F1 0.83).</li></ul>
+  <div class="chart" data-id="ml07_forgery-curve" data-height="330" style="min-height:330px"></div>
+  <div class="codes">
+    <details class="code" data-lang="qlik"><summary><span>클릭센스 차트 표현식</span><button type="button" class="copy">복사</button></summary><pre><code>// 차원 1: 판정 기준
+[판정 기준]
+// 측정값 1: 정밀도  (원본 행 데이터 기준)
+Sum([정밀도])
+// 측정값 2: 재현율  (원본 행 데이터 기준)
+Sum([재현율])
+// 측정값 3: F1  (원본 행 데이터 기준)
+Sum([F1])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 정밀도
+Sum([정밀도])
+// 재현율
+Sum([재현율])
+// F1
+Sum([F1])
+
+// 원본 연결: [ml07_forgery_curve] 표는 data/ml07_forgery_curve.csv 를 불러와요
+// LOAD * FROM [lib://머신러닝보고서/data/ml07_forgery_curve.csv] (txt, utf8, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details>
+    <details class="code" data-lang="json"><summary><span>시각화 JSON</span><button type="button" class="copy">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;linechart&quot;
+  },
+  &quot;visualization&quot;: &quot;linechart&quot;,
+  &quot;title&quot;: &quot;판정 기준(확률 몇 % 이상이면 \&quot;예\&quot;)에 따른 정밀도·재현율·F1&quot;,
+  &quot;subtitle&quot;: &quot;기준 19단계&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[판정 기준]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;판정 기준&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByNumeric&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Sum([정밀도])&quot;,
+          &quot;qLabel&quot;: &quot;정밀도&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;0.0%&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Sum([재현율])&quot;,
+          &quot;qLabel&quot;: &quot;재현율&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;0.0%&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Sum([F1])&quot;,
+          &quot;qLabel&quot;: &quot;F1&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;0.0%&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 4,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: true
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: true
+  },
+  &quot;dataPoint&quot;: {
+    &quot;show&quot;: true,
+    &quot;showLabels&quot;: false
+  }
+}</code></pre></details>
+    <details class="code" data-lang="qlik"><summary><span>미리보기 재현: INLINE 스크립트</span><button type="button" class="copy">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[ml07_forgery_curve]:
+LOAD * INLINE [
+판정 기준, 정밀도, 재현율, F1
+0.05, 0.59375, 1, 0.745098
+0.10, 0.59375, 1, 0.745098
+0.15, 0.59375, 1, 0.745098
+0.20, 0.633333, 1, 0.77551
+0.25, 0.633333, 1, 0.77551
+0.30, 0.678571, 1, 0.808511
+0.35, 0.678571, 1, 0.808511
+0.40, 0.72, 0.947368, 0.818182
+0.45, 0.708333, 0.894737, 0.790698
+0.50, 0.708333, 0.894737, 0.790698
+0.55, 0.708333, 0.894737, 0.790698
+0.60, 0.73913, 0.894737, 0.809524
+0.65, 0.73913, 0.894737, 0.809524
+0.70, 0.772727, 0.894737, 0.829268
+0.75, 0.736842, 0.736842, 0.736842
+0.80, 0.846154, 0.578947, 0.6875
+0.85, 0.818182, 0.473684, 0.6
+0.90, 0.875, 0.368421, 0.518519
+0.95, 1, 0.105263, 0.190476
+];</code></pre></details>
+  </div>
+</article><article class="card" id="c-ml07_forgery-cm">
+  <header><span class="kind kind-stack">누적 막대</span><h3>맞힌 것과 틀린 것 (혼동 행렬, 기준 0.5)</h3></header>
+  <p class="meaning"><span>📊</span>실제 위조 문서 19건 중 17건을 맞히고 2건을 놓쳤어요. 아닌데 &quot;예&quot;라고 한 헛경보는 7건이에요.</p><ul class="insight"><li>막대 하나가 실제 정답 하나이고, 색이 모델의 답이에요. &quot;실제 예&quot; 막대에서 &quot;예측 예&quot; 비율이 클수록 잘 찾는 모델이에요.</li></ul>
+  <div class="chart" data-id="ml07_forgery-cm" data-height="330" style="min-height:330px"></div>
+  <div class="codes">
+    <details class="code" data-lang="qlik"><summary><span>클릭센스 차트 표현식</span><button type="button" class="copy">복사</button></summary><pre><code>// 차원 1: 실제
+[실제]
+// 차원 2: 예측
+[예측]
+// 측정값 1: 건수  (원본 행 데이터 기준)
+Sum([건수])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 건수
+Sum([건수])
+
+// TOTAL &lt;차원&gt;: 첫 번째 차원 안에서의 구성비(%)
+
+// 원본 연결: [ml07_forgery_cm] 표는 data/ml07_forgery_cm.csv 를 불러와요
+// LOAD * FROM [lib://머신러닝보고서/data/ml07_forgery_cm.csv] (txt, utf8, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details>
+    <details class="code" data-lang="json"><summary><span>시각화 JSON</span><button type="button" class="copy">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;맞힌 것과 틀린 것 (혼동 행렬, 기준 0.5)&quot;,
+  &quot;subtitle&quot;: &quot;테스트 39&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[실제]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;실제&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[예측]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;예측&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Sum([건수])&quot;,
+          &quot;qLabel&quot;: &quot;건수&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 3,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: true
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: true
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: false
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;,
+  &quot;barGrouping&quot;: {
+    &quot;grouping&quot;: &quot;stacked&quot;
+  }
+}</code></pre></details>
+    <details class="code" data-lang="qlik"><summary><span>미리보기 재현: INLINE 스크립트</span><button type="button" class="copy">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[ml07_forgery_cm]:
+LOAD * INLINE [
+실제, 예측, 건수
+실제 아니오, 예측 아니오, 13
+실제 아니오, 예측 예, 7
+실제 예, 예측 아니오, 2
+실제 예, 예측 예, 17
+];</code></pre></details>
+  </div>
+</article></div></section>
+<section id="imp"><h2 class="sec">⑤ 변수 영향도 (클릭센스)</h2><div class="grid"><article class="card" id="c-ml07_forgery-imp">
+  <header><span class="kind kind-bar">막대</span><h3>변수 영향도 — 이 값을 뒤섞으면 예측이 얼마나 나빠지나 (순열 중요도)</h3></header>
+  <p class="meaning"><span>📊</span>가장 중요한 변수는 재압축 차이 평균(ELA)(ela_mean)예요 — 이 열의 값을 행끼리 무작위로 뒤섞으면 F1 점수가 0.18만큼 떨어져요 (1점 만점).</p><ul class="insight"><li>거의 영향이 없는 변수: 가로(px)(width), 세로(px)(height), 경계선 세기(edge_mean) — 빼도 예측이 거의 그대로라, 서비스에서 받는 입력을 줄일 수 있어요.</li><li>막대가 길고 색이 진할수록 중요한 변수예요. 영향도는 &quot;이 변수가 원인&quot;이라는 뜻이 아니라 &quot;이 모델이 이 변수에 기대고 있다&quot;는 뜻이에요.</li></ul>
+  <div class="chart" data-id="ml07_forgery-imp" data-height="320" style="min-height:320px"></div>
+  <div class="codes">
+    <details class="code" data-lang="qlik"><summary><span>클릭센스 차트 표현식</span><button type="button" class="copy">복사</button></summary><pre><code>// 차원 1: 변수
+[변수]
+// 측정값 1: 영향도  (원본 행 데이터 기준)
+Sum([영향도])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 영향도
+Sum([영향도])
+
+// 원본 연결: [ml07_forgery_imp] 표는 data/ml07_forgery_imp.csv 를 불러와요
+// LOAD * FROM [lib://머신러닝보고서/data/ml07_forgery_imp.csv] (txt, utf8, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details>
+    <details class="code" data-lang="json"><summary><span>시각화 JSON</span><button type="button" class="copy">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;변수 영향도 — 이 값을 뒤섞으면 예측이 얼마나 나빠지나 (순열 중요도)&quot;,
+  &quot;subtitle&quot;: &quot;변수 10개 · 방법 순열 중요도&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[변수]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;변수&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Sum([영향도])&quot;,
+          &quot;qLabel&quot;: &quot;영향도&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0000&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byMeasure&quot;,
+    &quot;measureScheme&quot;: &quot;sg&quot;,
+    &quot;byMeasureDef&quot;: {
+      &quot;type&quot;: &quot;expression&quot;,
+      &quot;key&quot;: &quot;Sum([영향도])&quot;,
+      &quot;label&quot;: &quot;영향도&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;horizontal&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik"><summary><span>미리보기 재현: INLINE 스크립트</span><button type="button" class="copy">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[ml07_forgery_imp]:
+LOAD * INLINE [
+변수, 영향도
+재압축 차이 평균(ELA)(ela_mean), 0.175131
+밝기 평균(gray_mean), 0.0961359
+밝기 편차(gray_std), 0.0824232
+파일 크기(KB)(file_kb), 0.0596245
+색 편차(color_std), 0.0328985
+재압축 차이 최대(ELA)(ela_max), 0.0247662
+가로(px)(width), 0
+세로(px)(height), 0
+경계선 세기(edge_mean), 0
+가로세로 비(aspect), 0
+];</code></pre></details>
+  </div>
+</article></div>
+<p class="note">순열 중요도(permutation importance): 시험 데이터에서 한 변수의 값만 행끼리 무작위로 뒤섞은 뒤, 예측이 얼마나 나빠지는지 잰 값이에요. 많이 나빠지면 모델이 그 변수에 많이 기대고 있다는 뜻이에요. 노트북의 "빼 보기(ablation)"와 같은 생각이에요.</p></section>
+<section id="llm"><h2 class="sec">⑥ LLM 그래프 요약</h2><div class="grid2"><div class="panel"><h4>그래프 숫자 → 요약 프롬프트</h4><details class="code" data-lang="json"><summary><span>LLM에 보낼 프롬프트 (그래프 숫자 JSON 포함)</span><button type="button" class="copy">복사</button></summary><pre><code>너는 데이터 분석 보고서를 쓰는 도우미야. 아래 JSON은 머신러닝 결과 그래프의 숫자야. &#x27;증명서 발급·검증 기관, 금융 심사팀&#x27;가 읽을 수 있게 한국어로 ① 핵심 결론 한 문장 ② 근거 숫자 2개 ③ 주의할 점 1개 ④ 다음 행동 제안 1개를 짧게 써. 숫자를 지어내지 마.
+
+{
+ &quot;목표&quot;: &quot;제출된 문서 사진의 압축 흔적(ELA)·질감 특징으로 위조 여부를 먼저 걸러 내, 사람 검토를 의심 문서에 집중한다.&quot;,
+ &quot;지표&quot;: &quot;f1&quot;,
+ &quot;모델별_테스트_점수&quot;: {
+  &quot;단순 예측(기준선)&quot;: 0.5,
+  &quot;선형·로지스틱&quot;: 0.6341,
+  &quot;랜덤 포레스트&quot;: 0.7907,
+  &quot;HistGradientBoosting&quot;: 0.7907
+ },
+ &quot;최고_모델&quot;: &quot;HistGradientBoosting&quot;,
+ &quot;변수_영향도_상위5&quot;: {
+  &quot;재압축 차이 평균(ELA)&quot;: 0.1751,
+  &quot;밝기 평균&quot;: 0.0961,
+  &quot;밝기 편차&quot;: 0.0824,
+  &quot;파일 크기(KB)&quot;: 0.0596,
+  &quot;색 편차&quot;: 0.0329
+ },
+ &quot;판정기준별&quot;: [
+  {
+   &quot;th&quot;: 0.05,
+   &quot;f1&quot;: 0.745,
+   &quot;precision&quot;: 0.594,
+   &quot;recall&quot;: 1.0
+  },
+  {
+   &quot;th&quot;: 0.2,
+   &quot;f1&quot;: 0.776,
+   &quot;precision&quot;: 0.633,
+   &quot;recall&quot;: 1.0
+  },
+  {
+   &quot;th&quot;: 0.35,
+   &quot;f1&quot;: 0.809,
+   &quot;precision&quot;: 0.679,
+   &quot;recall&quot;: 1.0
+  },
+  {
+   &quot;th&quot;: 0.5,
+   &quot;f1&quot;: 0.791,
+   &quot;precision&quot;: 0.708,
+   &quot;recall&quot;: 0.895
+  },
+  {
+   &quot;th&quot;: 0.65,
+   &quot;f1&quot;: 0.81,
+   &quot;precision&quot;: 0.739,
+   &quot;recall&quot;: 0.895
+  },
+  {
+   &quot;th&quot;: 0.8,
+   &quot;f1&quot;: 0.688,
+   &quot;precision&quot;: 0.846,
+   &quot;recall&quot;: 0.579
+  },
+  {
+   &quot;th&quot;: 0.95,
+   &quot;f1&quot;: 0.19,
+   &quot;precision&quot;: 1.0,
+   &quot;recall&quot;: 0.105
+  }
+ ]
+}</code></pre></details>
+<div class="llmrun"><input class="llm-model" value="gemma4:e2b" title="Ollama 모델 이름"><button type="button" class="llm-go" data-prompt="너는 데이터 분석 보고서를 쓰는 도우미야. 아래 JSON은 머신러닝 결과 그래프의 숫자야. &#x27;증명서 발급·검증 기관, 금융 심사팀&#x27;가 읽을 수 있게 한국어로 ① 핵심 결론 한 문장 ② 근거 숫자 2개 ③ 주의할 점 1개 ④ 다음 행동 제안 1개를 짧게 써. 숫자를 지어내지 마.
+
+{
+ &quot;목표&quot;: &quot;제출된 문서 사진의 압축 흔적(ELA)·질감 특징으로 위조 여부를 먼저 걸러 내, 사람 검토를 의심 문서에 집중한다.&quot;,
+ &quot;지표&quot;: &quot;f1&quot;,
+ &quot;모델별_테스트_점수&quot;: {
+  &quot;단순 예측(기준선)&quot;: 0.5,
+  &quot;선형·로지스틱&quot;: 0.6341,
+  &quot;랜덤 포레스트&quot;: 0.7907,
+  &quot;HistGradientBoosting&quot;: 0.7907
+ },
+ &quot;최고_모델&quot;: &quot;HistGradientBoosting&quot;,
+ &quot;변수_영향도_상위5&quot;: {
+  &quot;재압축 차이 평균(ELA)&quot;: 0.1751,
+  &quot;밝기 평균&quot;: 0.0961,
+  &quot;밝기 편차&quot;: 0.0824,
+  &quot;파일 크기(KB)&quot;: 0.0596,
+  &quot;색 편차&quot;: 0.0329
+ },
+ &quot;판정기준별&quot;: [
+  {
+   &quot;th&quot;: 0.05,
+   &quot;f1&quot;: 0.745,
+   &quot;precision&quot;: 0.594,
+   &quot;recall&quot;: 1.0
+  },
+  {
+   &quot;th&quot;: 0.2,
+   &quot;f1&quot;: 0.776,
+   &quot;precision&quot;: 0.633,
+   &quot;recall&quot;: 1.0
+  },
+  {
+   &quot;th&quot;: 0.35,
+   &quot;f1&quot;: 0.809,
+   &quot;precision&quot;: 0.679,
+   &quot;recall&quot;: 1.0
+  },
+  {
+   &quot;th&quot;: 0.5,
+   &quot;f1&quot;: 0.791,
+   &quot;precision&quot;: 0.708,
+   &quot;recall&quot;: 0.895
+  },
+  {
+   &quot;th&quot;: 0.65,
+   &quot;f1&quot;: 0.81,
+   &quot;precision&quot;: 0.739,
+   &quot;recall&quot;: 0.895
+  },
+  {
+   &quot;th&quot;: 0.8,
+   &quot;f1&quot;: 0.688,
+   &quot;precision&quot;: 0.846,
+   &quot;recall&quot;: 0.579
+  },
+  {
+   &quot;th&quot;: 0.95,
+   &quot;f1&quot;: 0.19,
+   &quot;precision&quot;: 1.0,
+   &quot;recall&quot;: 0.105
+  }
+ ]
+}">🤖 내 PC의 Ollama로 요약 만들기</button></div><pre class="llm-out" hidden></pre>
+<p class="note">버튼은 이 PC의 Ollama(localhost:11434)를 불러요. 연결이 안 되면 Ollama를 <code>OLLAMA_ORIGINS=*</code>로 켜 주세요. OllamaCodeDesk의 클릭센스 창·피어 공유에서도 같은 프롬프트를 쓸 수 있어요.</p></div>
+<div class="panel"><h4>요약 예시 (형식 예시 — 위 숫자로 규칙에 따라 만든 문장)</h4><ul class="plain"><li>① 결론: 사진을 다시 압축했을 때 생기는 흔적만으로도 위조 문서 10장 중 9장을 찾아내요 (재현율 0.89 · F1 0.79)</li><li>② 근거: HistGradientBoosting 모델 — 실제 위조 문서 100건 중 89건을 찾아내고(재현율 0.89), &#x27;위조다&#x27;고 답한 것 중 71%가 실제로 맞아요(정밀도 0.71) — F1 0.79 · AUC 0.88, 1이 만점. 가장 중요한 변수는 재압축 차이 평균(ELA)예요.</li><li>③ 주의: 테스트는 데이터의 20% 한 번 나눈 결과라, 다른 기간·지역에서는 점수가 달라질 수 있어요.</li><li>④ 다음 행동: 자동으로 먼저 걸러 내고, 의심 문서만 사람이 보면 검토 시간이 크게 줄어요.</li></ul>
+<p class="note">서비스에서는 LLM 요약의 숫자를 원본 JSON과 자동 대조해, 지어낸 숫자가 있으면 걸러 내요.</p></div></div></section>
+<section id="img"><h2 class="sec">⑦ 이미지 모델 연결 · 확대</h2><div class="panel"><p>이 과제가 이미지 모델 확대의 출발점이에요: 특징값 모델 → 사전학습 CNN(ResNet·EfficientNet) 미세조정 → 위조 위치를 표시하는 분할 모델(마스크) 순으로 키워요. MIDV-500·PDF 위조 100쌍을 함께 학습에 쓸 수 있어요.</p>
+<ol class="steps"><li><b>1단계</b> 지금처럼 표(특징값) 모델로 서비스를 시작</li><li><b>2단계</b> 사진·영상에서 특징을 뽑는 사전학습 모델(CNN·ViT) 붙이기 — 표 변수와 함께 입력</li><li><b>3단계</b> 이미지 모델 결과를 표 모델과 합쳐(앙상블) 성능·설명 비교</li><li><b>4단계</b> 위치를 보여 주는 탐지·분할 모델로 "어디가 문제인지"까지 서비스</li></ol></div></section>
+<section id="svc"><h2 class="sec">⑧ 서비스화에 필요한 요소</h2><div class="grid2"><div class="panel"><h4>운영 체크리스트</h4><div class="ftable"><table><tbody><tr><td><b>입력 검증</b></td><td>필수 입력 10개가 비었거나 말도 안 되는 값인지 확인. 학습 때 없던 새 범주(예: 새 값)는 &#x27;기타&#x27;로 처리</td></tr><tr><td><b>예측 API</b></td><td>POST /predict/ml07_forgery — 요청 JSON → 예측값 + 확률 + 주요 근거 변수</td></tr><tr><td><b>설명</b></td><td>변수 영향도 상위 3개를 응답에 함께 보내 담당자가 이유를 확인하게 함</td></tr><tr><td><b>판정 정책</b></td><td>판정 기준(threshold: 확률 몇 % 이상이면 &quot;예&quot;)을 손해에 맞춰 정함 — 놓치면 손해가 큰 일은 기준을 낮춤</td></tr><tr><td><b>모니터링</b></td><td>입력이 학습 때와 얼마나 달라졌는지(PSI 지표)·예측값 분포·실제 결과가 쌓인 뒤의 성적을 클릭센스 대시보드로 매주 확인하고, 기준 아래로 떨어지면 알림</td></tr><tr><td><b>재학습</b></td><td>새 정답이 쌓이는 주기(월·분기)에 맞춰 재학습하고, 이전 모델보다 나을 때만 교체(모델 버전 기록)</td></tr><tr><td><b>사람 검토</b></td><td>경계 사례·고위험 결정은 사람이 최종 판단, 검토 결과를 다시 학습 데이터로</td></tr><tr><td><b>개인정보·권한</b></td><td>식별자는 입력에서 빼고 로그에는 해시만 저장, 접근 권한·보관 기간 정하기</td></tr><tr><td><b>LLM 요약</b></td><td>그래프 숫자(JSON)를 LLM에 보내 담당자용 요약을 만들고, 숫자는 원본과 다시 맞춰 확인</td></tr></tbody></table></div></div>
+<div class="panel"><h4>예측 API 예시 (실제 모델로 계산한 응답)</h4><details class="code" open data-lang="json"><summary><span>요청: POST /predict/ml07_forgery</span><button type="button" class="copy">복사</button></summary><pre><code>{
+  &quot;file_kb&quot;: 410.2,
+  &quot;width&quot;: 1240,
+  &quot;height&quot;: 1754,
+  &quot;aspect&quot;: 0.707,
+  &quot;gray_mean&quot;: 231.4,
+  &quot;gray_std&quot;: 48.2,
+  &quot;edge_mean&quot;: 9.8,
+  &quot;color_std&quot;: 41.3,
+  &quot;ela_mean&quot;: 1.42,
+  &quot;ela_max&quot;: 87
+}</code></pre></details><details class="code" open data-lang="json"><summary><span>응답</span><button type="button" class="copy">복사</button></summary><pre><code>{
+  &quot;probability&quot;: 0.877,
+  &quot;prediction&quot;: 1,
+  &quot;model&quot;: &quot;HistGradientBoosting&quot;,
+  &quot;model_version&quot;: &quot;2026-12-05&quot;,
+  &quot;top_factors&quot;: [
+    &quot;재압축 차이 평균(ELA)&quot;,
+    &quot;밝기 평균&quot;,
+    &quot;밝기 편차&quot;
+  ],
+  &quot;threshold&quot;: 0.5
+}</code></pre></details></div></div></section>
+<section id="own"><h2 class="sec">⑨ 내 데이터에 적용하려면 — 정해야 할 것</h2><div class="panel"><div class="ftable"><table><thead><tr><th>정할 것</th><th>이 보고서의 선택</th><th>내 데이터에서 물어볼 질문</th></tr></thead><tbody><tr><td><b>① 맞힐 값(정답)</b></td><td>위조 여부(forged)</td><td>무엇을 맞히면 실제 결정이 바뀌나요? 정답이 숫자면 회귀, 범주면 분류예요.</td></tr><tr><td><b>② 예측 시점</b></td><td>제출된 문서 사진을 받았을 때</td><td>그 순간에 이미 알고 있는 정보는 무엇인가요? 이후에 생기는 값은 모두 빼야 해요(누수).</td></tr><tr><td><b>③ 한 행의 단위</b></td><td>문서 이미지 1장</td><td>고객 1명? 주문 1건? 하루 1관측소? 단위가 정해져야 입력을 모을 수 있어요.</td></tr><tr><td><b>④ 입력 변수</b></td><td>10개 (뺀 열 2개)</td><td>정답을 계산하는 재료·결과로 정해지는 값·식별자를 빼고, 예측 시점에 받을 수 있는 열만.</td></tr><tr><td><b>⑤ 문제 유형·지표</b></td><td>이진 분류 · F1 — &quot;찾아야 할 것을 얼마나 찾았나(재현율)&quot;와 &quot;찾았다고 한 것이 얼마나 맞나(정밀도)&quot;를 함께 본 점수. 1이 만점이에요.</td><td>틀렸을 때의 손해로 고르세요: 금액·시간 오차는 MAE, 드문 사건은 F1·재현율·AUC.</td></tr><tr><td><b>⑥ 기준선</b></td><td>단순 예측(기준선)</td><td>평균·최빈값·&quot;지금 값 그대로&quot; 같은 단순 예측 점수를 먼저 재고, 그보다 나아야 모델을 써요.</td></tr><tr><td><b>⑦ 나누는 방법</b></td><td>무작위 80/20</td><td>시계열은 시간순, 같은 고객·장비가 여러 행이면 그룹 단위로 나눠야 점수를 믿을 수 있어요.</td></tr><tr><td><b>⑧ 판정 기준·불균형</b></td><td>threshold·class_weight</td><td>놓치는 것과 헛경보 중 무엇이 더 비싼가요? 그 답으로 기준을 정해요.</td></tr><tr><td><b>⑨ 성공 기준</b></td><td>기준선 대비 개선 + 업무 목표</td><td>&quot;MAE 10분 이하&quot;, &quot;침수 80% 이상 잡기&quot;처럼 업무 언어로 목표를 정하세요.</td></tr><tr><td><b>⑩ 운영</b></td><td>재학습·모니터링·사람 검토</td><td>정답이 언제 생기나요(재학습 주기)? 누가 결과를 보고 행동하나요?</td></tr></tbody></table></div>
+<p class="note">노트북의 설정 셀(CONFIG)에서 LABEL·FEATURES·MODEL, 도구 셀에서 CATS(글자 범주 열)만 바꾸면 같은 흐름으로 내 데이터를 돌릴 수 있어요. <a href="index.html#guide">공통 가이드와 설정 만들기 →</a></p></div></section>
+<section id="nb"><h2 class="sec">⑩ 주피터 수행평가 노트북 (JupyterLite 형식)</h2><div class="panel">
+<div class="nblinks"><a class="btn" href="notebooks/ml07_forgery/풀이_예시.html">📘 풀이 예시 보기 (실행 결과 포함)</a><a class="btn" href="notebooks/ml07_forgery/수행평가_노트북.ipynb" download>⬇ 학생용 노트북(.ipynb)</a><a class="btn" href="notebooks/ml07_forgery/풀이_예시.ipynb" download>⬇ 풀이 노트북</a><a class="btn" href="notebooks/ml07_forgery/train.csv" download>⬇ train.csv</a><a class="btn" href="notebooks/ml07_forgery/test_x.csv" download>⬇ test_x.csv</a><a class="btn" href="notebooks/ml07_forgery/과제.json" download>⬇ 과제.json</a></div>
+<p>구성: 설정 셀(CONFIG) → 도구 셀(run_experiment) → 1부 기준 실행 → 2부 바꿔 보기 4개(① ELA 특징(ela_*) 빼기, ② 모델을 랜덤 포레스트로, ③ 스케일러 standard 켜기, ④ 파생 변수 pixels_k 추가) → 빼 보기(ablation) → 왜 그럴까? 2문항 → 3부 개선 → 4부 설명 → 5부 예측 저장 → 부록 내 데이터 적용.</p>
+<p class="note">JupyterLite에서 열기: pro_lite 사이트의 파일 브라우저에 <code>notebooks/ml07_forgery</code> 폴더의 파일을 모두 끌어다 놓고 <code>수행평가_노트북.ipynb</code>를 여세요(첫 셀이 scikit-learn을 내려받아요). 계속 쓰려면 이 폴더를 <code>pro_lite/_content/</code>에 복사하고 사이트를 다시 빌드하세요. 로컬 Jupyter·Colab에서도 그대로 실행돼요. 도우미 <code>수행평가.py</code>는 기존 수행평가 세트의 것을 그대로 썼어요.</p></div></section>
+<script type="application/json" id="models">{"ml07_forgery-perf": {"type": "barchart", "title": "모델별 성적 비교 — F1, 높을수록 좋음", "subtitle": "F1 0.79 · 기준선 0.50", "message": null, "dataSource": "ml07_forgery_perf · 4행", "notes": [], "categories": ["단순 예측(기준선)", "선형·로지스틱", "랜덤 포레스트", "HistGradientBoosting"], "series": [{"name": "F1", "values": [0.5, 0.634146, 0.790698, 0.790698], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.000"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "모델", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "ml07_forgery-imp": {"type": "barchart", "title": "변수 영향도 — 이 값을 뒤섞으면 예측이 얼마나 나빠지나 (순열 중요도)", "subtitle": "변수 10개 · 방법 순열 중요도", "message": null, "dataSource": "ml07_forgery_imp · 10행", "notes": [], "categories": ["재압축 차이 평균(ELA)(ela_mean)", "밝기 평균(gray_mean)", "밝기 편차(gray_std)", "파일 크기(KB)(file_kb)", "색 편차(color_std)", "재압축 차이 최대(ELA)(ela_max)", "가로(px)(width)", "가로세로 비(aspect)", "경계선 세기(edge_mean)", "세로(px)(height)"], "series": [{"name": "영향도", "values": [0.175131, 0.0961359, 0.0824232, 0.0596245, 0.0328985, 0.0247662, 0, 0, 0, 0], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0000"}], "stacked": false, "horizontal": true, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "변수", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byMeasure", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "ml07_forgery-curve": {"type": "linechart", "title": "판정 기준(확률 몇 % 이상이면 \"예\")에 따른 정밀도·재현율·F1", "subtitle": "기준 19단계", "message": null, "dataSource": "ml07_forgery_curve · 19행", "notes": [], "categories": ["0.05", "0.10", "0.15", "0.20", "0.25", "0.30", "0.35", "0.40", "0.45", "0.50", "0.55", "0.60", "0.65", "0.70", "0.75", "0.80", "0.85", "0.90", "0.95"], "series": [{"name": "정밀도", "values": [0.59375, 0.59375, 0.59375, 0.633333, 0.633333, 0.678571, 0.678571, 0.72, 0.708333, 0.708333, 0.708333, 0.73913, 0.73913, 0.772727, 0.736842, 0.846154, 0.818182, 0.875, 1], "kind": "line", "axis": 0, "pointColors": null, "format": "0.0%"}, {"name": "재현율", "values": [1, 1, 1, 1, 1, 1, 1, 0.947368, 0.894737, 0.894737, 0.894737, 0.894737, 0.894737, 0.894737, 0.736842, 0.578947, 0.473684, 0.368421, 0.105263], "kind": "line", "axis": 0, "pointColors": null, "format": "0.0%"}, {"name": "F1", "values": [0.745098, 0.745098, 0.745098, 0.77551, 0.77551, 0.808511, 0.808511, 0.818182, 0.790698, 0.790698, 0.790698, 0.809524, 0.809524, 0.829268, 0.736842, 0.6875, 0.6, 0.518519, 0.190476], "kind": "line", "axis": 0, "pointColors": null, "format": "0.0%"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": false, "showMarkers": true, "axisMin": null, "axisMax": null, "showLegend": true, "footnote": "", "dimensionLabel": "판정 기준", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "auto", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "ml07_forgery-cm": {"type": "barchart", "title": "맞힌 것과 틀린 것 (혼동 행렬, 기준 0.5)", "subtitle": "테스트 39", "message": null, "dataSource": "ml07_forgery_cm · 4행", "notes": [], "categories": ["실제 아니오", "실제 예"], "series": [{"name": "예측 아니오", "values": [13, 2], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}, {"name": "예측 예", "values": [7, 17], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}], "stacked": true, "horizontal": false, "donut": false, "showLabels": false, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": true, "footnote": "", "dimensionLabel": "실제", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "auto", "primaryColor": null, "seriesAreDimension": true, "colorByFirstDimension": false}}</script></main></div>
+<script src="assets/text.js"></script><script src="assets/chart.js"></script><script src="assets/page.js"></script><script src="assets/ml.js"></script>
+</body></html>
