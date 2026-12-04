@@ -27,8 +27,8 @@ code { font-family: "D2Coding", Consolas, monospace; font-size: .92em; }
 .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 16px; padding: 10px 20px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 700; white-space: nowrap; }
 .mark { width: 28px; height: 28px; border-radius: 9px; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 800; }
-.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
-.tabs a { padding: 7px 12px; border-radius: 999px; color: var(--sub); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+.tabs { display: flex; flex-wrap: wrap; gap: 2px 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+.tabs a { padding: 6px 10px; border-radius: 999px; color: var(--sub); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 .tabs a.on { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
 .theme { border: 0; background: var(--card); color: var(--text); border-radius: 999px; width: 34px; height: 34px; cursor: pointer; font-size: 16px; }
 .layout { max-width: 1320px; margin: 0 auto; padding: 20px; }
@@ -180,3 +180,5 @@ details.fields[open] summary { border-bottom: 1px solid var(--line); }
 .dcard summary small { color: var(--muted); font-size: 12px; }
 .dcard[open] summary { border-bottom: 1px solid var(--line); }
 .dfile { margin: 8px 12px 4px; font-size: 11.5px; color: var(--muted); word-break: break-all; }
+
+@media (max-width: 980px) { .tabs { flex-wrap: nowrap; } }

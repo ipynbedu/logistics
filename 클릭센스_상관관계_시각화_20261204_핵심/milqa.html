@@ -1,0 +1,1237 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>군수 질의 · 클릭센스 상관관계</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/opt.css"></head>
+<body>
+<header class="top"><a class="brand" href="index.html"><span class="mark">Q</span><span>클릭센스 상관관계 시각화 · 옵션 편집판</span></a>
+<nav class="tabs"><a href="index.html" class="">요약</a><a href="supply.html" class="">공급 물류</a><a href="warehouse.html" class="">창고 물류</a><a href="water.html" class="">하천·수위</a><a href="cert.html" class="">증명서·문서 검증</a><a href="semi.html" class="">반도체</a><a href="tax.html" class="">세금 징수</a><a href="milqa.html" class="on">군수 질의</a><a href="drawing.html" class="">도면 품질</a><a href="ammo.html" class="">탄약 재고</a><a href="catalog.html" class="dict ">📚 데이터 사전</a><a href="/logistics/index.html" class="dict">🤖 머신러닝 보고서</a></nav>
+<button class="theme" type="button" title="밝게/어둡게">◐</button></header>
+<div class="layout with-nav"><aside class="side"><p class="side-title">데이터셋</p><a href="#d-pbl_lens"><span>군수 데이터 질의응답 로그 (합성 · 데이터한마당 18팀 형식)</span><i>2</i></a><a href="#d-pps_qa"><span>조달청 종합민원센터 계약 질의응답 (해석사례 865건)</span><i>3</i></a><a href="#d-d2b_faq"><span>방위사업청 국방전자조달 자주묻는질문 (101건)</span><i>2</i></a><a href="#d-koica_qa"><span>KOICA 조달계약 규정 질의응답 세트 (259건)</span><i>1</i></a></aside><main><div class="hero small"><p class="eyebrow">5_군수지원/1_질의응답</p><h1>군수 질의</h1><p>데이터셋 4개 · 차트 8개. 차트 아래의 접힌 칸에 클릭센스 표현식·시각화 JSON·미리보기 재현 스크립트가 있어요.</p></div><section class="dataset" id="d-pbl_lens">
+  <div class="ds-head">
+    <h2>군수 데이터 질의응답 로그 (합성 · 데이터한마당 18팀 형식)</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>450</span><span class="chip"><b>열</b>6</span><span class="chip"><b>차트</b>2</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>군수 데이터 질의응답 로그 (합성 · 데이터한마당 18팀 형식)(합성_18팀_군수질의데이터) · 원본 450행 · 필드 8개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>질의유형</td><td><span class="fk fk-t">텍스트</span></td><td class="num">4</td><td class="num">0%</td><td><span class="sv">재산현황</span><span class="sv">소요판단</span><span class="sv">현황비교</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>응답시간초</td><td><span class="fk fk-n">숫자</span></td><td class="num">91</td><td class="num">0%</td><td><span class="sv">1.1</span><span class="sv">7.7</span><span class="sv">3.3</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>사용자만족도</td><td><span class="fk fk-n">숫자</span></td><td class="num">9</td><td class="num">0%</td><td><span class="sv">7</span><span class="sv">2</span><span class="sv">1</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>응답정확도</td><td><span class="fk fk-n">숫자</span></td><td class="num">306</td><td class="num">0%</td><td><span class="sv">122.5</span><span class="sv">60.8</span><span class="sv">101.4</span></td></tr><tr><td class="fn">질의번호</td><td><span class="fk fk-t">텍스트</span></td><td class="num">450</td><td class="num">0%</td><td><span class="sv">LENS-00001</span><span class="sv">LENS-00002</span><span class="sv">LENS-00003</span></td></tr><tr><td class="fn">부대코드</td><td><span class="fk fk-t">텍스트</span></td><td class="num">3</td><td class="num">0%</td><td><span class="sv">부대A</span><span class="sv">부대C</span><span class="sv">부대B</span></td></tr><tr><td class="fn">재질의여부</td><td><span class="fk fk-t">텍스트</span></td><td class="num">2</td><td class="num">0%</td><td><span class="sv">부</span><span class="sv">여</span></td></tr><tr><td class="fn">질의내용</td><td><span class="fk fk-t">텍스트</span></td><td class="num">4</td><td class="num">0%</td><td><span class="sv">이번달 장비가동률은</span><span class="sv">인접부대와 현황 비교해줘</span><span class="sv">상급부대 재산현황을 알려줘</span></td></tr></tbody></table></div><p class="fmore">원본 필드 8개 중 주요 8개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>5_군수지원/1_질의응답/합성_18팀_군수질의데이터.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-pbl_lens-2" data-chart="pbl_lens-2">
+  <header><span class="kind kind-scatter">산점도</span><h3>사용자만족도 ↔ 응답시간초</h3></header>
+  <p class="meaning"><span>💡</span>군수 질의 챗봇이 1~2초만 늦어져도 만족도가 크게 떨어져요 — 응답 속도가 정확도만큼 중요한 서비스 품질 지표예요 (합성 데이터).</p>
+  <div class="chips"><span class="chip"><b>순위상관 ρ</b>-0.85</span><span class="chip"><b>선형상관 r</b>-0.82</span><span class="chip"><b>건수</b>450</span></div>
+  <ul class="insight"><li>사용자만족도와(과) 응답시간초는 매우 강한 음(−)의 관계예요 (스피어만 ρ = -0.85, 피어슨 r = -0.82, n = 450).</li><li>응답시간초 상위 25% 구간의 평균 사용자만족도는 1.32, 하위 25% 구간은 5.97예요.</li><li>점은 무작위 240개 표본이에요 (상관계수는 전체 450건으로 계산).</li><li>점 색: 빨강 = 세로축 값 상위 25%, 파랑 = 하위 25%, 보라 = 가운데.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="pbl_lens-2" data-height="360" style="min-height:360px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 표본 점
+[행번호]
+// 측정값 1: 응답시간초  (원본 행 데이터 기준)
+Avg([응답시간초])
+// 측정값 2: 사용자만족도  (원본 행 데이터 기준)
+Avg([사용자만족도])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 응답시간초
+Sum([응답시간초])
+// 사용자만족도
+Sum([사용자만족도])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;scatterplot&quot;
+  },
+  &quot;visualization&quot;: &quot;scatterplot&quot;,
+  &quot;title&quot;: &quot;사용자만족도 ↔ 응답시간초&quot;,
+  &quot;subtitle&quot;: &quot;ρ -0.85 · r -0.82&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[행번호]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;표본 점&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([응답시간초])&quot;,
+          &quot;qLabel&quot;: &quot;응답시간초&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qAttributeExpressions&quot;: [
+          {
+            &quot;qExpression&quot;: &quot;If(Avg([사용자만족도]) &gt;= 5, RGB(240,68,82), If(Avg([사용자만족도]) &lt;= 1, RGB(49,130,246), RGB(139,92,246)))&quot;,
+            &quot;id&quot;: &quot;colorByExpression&quot;,
+            &quot;label&quot;: &quot;값 구간 색&quot;
+          }
+        ]
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([사용자만족도])&quot;,
+          &quot;qLabel&quot;: &quot;사용자만족도&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 3,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byExpression&quot;,
+    &quot;expressionIsColor&quot;: true,
+    &quot;useBaseColors&quot;: &quot;off&quot;
+  }
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[pbl_lens_미리보기2]:
+LOAD * INLINE [
+점, 응답시간초, 사용자만족도
+1, 5.8, 3
+2, 5.7, 4
+3, 4, 5
+4, 7.1, 2
+5, 6.9, 1
+6, 1.8, 8
+7, 2.7, 6
+8, 7.5, 1
+9, 6, 1
+10, 3.4, 4
+11, 3.4, 2
+12, 5.6, 1
+13, 4.5, 2
+14, 3.2, 3
+15, 3.2, 2
+16, 0.5, 8
+17, 5, 2
+18, 10.1, 1
+19, 6.6, 1
+20, 5.6, 1
+21, 2.4, 7
+22, 3.8, 3
+23, 7.4, 1
+24, 1.9, 6
+25, 3.4, 3
+26, 7.5, 1
+27, 1.6, 7
+28, 6, 1
+29, 6.3, 1
+30, 2.1, 7
+31, 7.5, 1
+32, 7, 1
+33, 4.5, 4
+34, 8.9, 1
+35, 5, 3
+36, 9, 1
+37, 2.1, 7
+38, 3.1, 4
+39, 0.9, 6
+40, 3.1, 7
+41, 2.7, 5
+42, 4.1, 2
+43, 1.4, 6
+44, 4.3, 3
+45, 4.7, 1
+46, 6.2, 2
+47, 5.7, 1
+48, 1.9, 8
+49, 4.4, 3
+50, 5.2, 4
+51, 5.4, 3
+52, 1.5, 8
+53, 2.1, 5
+54, 3.4, 6
+55, 4.8, 4
+56, 4.3, 4
+57, 6.8, 1
+58, 4.8, 4
+59, 1.9, 7
+60, 1.5, 5
+61, 1.1, 7
+62, 6.6, 2
+63, 3.9, 3
+64, 2.8, 3
+65, 7.3, 1
+66, 3.5, 6
+67, 1.5, 7
+68, 2, 7
+69, 1.4, 5
+70, 5.1, 3
+71, 12.8, 1
+72, 8.1, 1
+73, 6.1, 1
+74, 7.1, 2
+75, 2.4, 5
+76, 2.2, 4
+77, 3.2, 3
+78, 5.9, 1
+79, 4.6, 4
+80, 2.4, 4
+81, 5, 2
+82, 6.7, 1
+83, 1.8, 8
+84, 2.1, 7
+85, 6.1, 1
+86, 6.1, 1
+87, 4.7, 4
+88, 5.1, 3
+89, 2.6, 5
+90, 3, 4
+91, 5.3, 1
+92, 3.2, 4
+93, 2.7, 5
+94, 4.1, 4
+95, 4.1, 5
+96, 3, 6
+97, 3.8, 2
+98, 1.3, 5
+99, 4.4, 2
+100, 6.3, 1
+101, 5, 4
+102, 5.1, 3
+103, 2.7, 7
+104, 4.1, 2
+105, 0.5, 9
+106, 4.8, 1
+107, 5.2, 1
+108, 5.5, 1
+109, 4.8, 4
+110, 8.7, 1
+111, 7.6, 1
+112, 1.5, 8
+113, 4.9, 3
+114, 0.5, 7
+115, 2.2, 6
+116, 4.4, 4
+117, 3.3, 5
+118, 4.6, 4
+119, 6.8, 2
+120, 6.6, 1
+121, 2, 7
+122, 1.2, 7
+123, 8.5, 1
+124, 6.3, 2
+125, 3.9, 5
+126, 5, 4
+127, 5.6, 1
+128, 3.2, 5
+129, 3.5, 3
+130, 2.3, 4
+131, 4.3, 4
+132, 4.2, 2
+133, 1.4, 7
+134, 6.9, 1
+135, 6.2, 3
+136, 3.9, 3
+137, 5.4, 2
+138, 6, 1
+139, 6.2, 2
+140, 3.4, 3
+141, 2.8, 5
+142, 0.9, 5
+143, 6.6, 2
+144, 5.7, 2
+145, 0.5, 6
+146, 7.3, 2
+147, 2.5, 6
+148, 4, 2
+149, 2.5, 7
+150, 4.8, 1
+151, 6.8, 1
+152, 4.1, 3
+153, 6.1, 2
+154, 6.9, 1
+155, 5.8, 3
+156, 10.5, 1
+157, 3.4, 5
+158, 6.2, 2
+159, 6.3, 3
+160, 1.4, 4
+161, 7.6, 1
+162, 5.2, 1
+163, 4.4, 2
+164, 2.3, 6
+165, 3.2, 5
+166, 2, 6
+167, 3.2, 3
+168, 2.1, 8
+169, 6.5, 2
+170, 9.1, 1
+171, 6, 3
+172, 2.2, 7
+173, 7.1, 2
+174, 5.6, 1
+175, 3.2, 4
+176, 1.4, 6
+177, 8, 1
+178, 6.8, 1
+179, 5.4, 2
+180, 5, 2
+181, 3.9, 6
+182, 2, 5
+183, 4.1, 1
+184, 3.9, 6
+185, 6.4, 2
+186, 2.6, 5
+187, 7.1, 1
+188, 0.5, 6
+189, 2.5, 4
+190, 7.4, 1
+191, 8.6, 1
+192, 1.6, 7
+193, 2.2, 5
+194, 0.6, 9
+195, 6, 3
+196, 5.2, 1
+197, 4, 4
+198, 2.1, 5
+199, 4.9, 2
+200, 2.2, 5
+201, 6.7, 2
+202, 6.1, 1
+203, 8.4, 1
+204, 6.6, 1
+205, 0.5, 6
+206, 3.3, 3
+207, 6.9, 1
+208, 4.1, 1
+209, 3.7, 4
+210, 3.8, 6
+211, 2.6, 6
+212, 1.5, 5
+213, 6.1, 2
+214, 3.3, 2
+215, 5.6, 4
+216, 8.2, 1
+217, 6.5, 1
+218, 5.4, 4
+219, 5.4, 1
+220, 6.1, 3
+221, 4.2, 2
+222, 2.9, 4
+223, 8, 1
+224, 3.5, 5
+225, 3.3, 5
+226, 5.3, 4
+227, 4.8, 2
+228, 3.9, 4
+229, 10, 1
+230, 1, 7
+231, 4.1, 1
+232, 2.5, 5
+233, 9.4, 1
+234, 4.1, 5
+235, 5, 1
+236, 6.3, 1
+237, 6.3, 1
+238, 4.3, 4
+239, 5.3, 1
+240, 4.4, 1
+];</code></pre></details>
+  </div>
+</article><article class="card" id="c-pbl_lens-1" data-chart="pbl_lens-1">
+  <header><span class="kind kind-bar">막대</span><h3>질의유형별 평균 응답시간초</h3></header>
+  <p class="meaning"><span>💡</span>&quot;소요판단&quot; 질의는 &quot;가동률&quot; 조회보다 두 배 가까이 오래 걸려요 — 판단형 질의는 미리 계산한 요약표를 준비해 두면 빨라져요 (합성 데이터).</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.18</span><span class="chip"><b>건수</b>450</span><span class="chip"><b>범주 수</b>4</span></div>
+  <ul class="insight"><li>질의유형에 따라 평균 응답시간초이(가) 뚜렷하게 달라요 (η² = 0.18: 응답시간초 차이의 18%를 질의유형로 설명).</li><li>가장 높은 &#x27;소요판단&#x27;는 5.95, 가장 낮은 &#x27;가동률&#x27;는 3.17로 1.9배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="pbl_lens-1" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 질의유형
+[질의유형]
+// 측정값 1: 평균 응답시간초  (원본 행 데이터 기준)
+Avg([응답시간초])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 응답시간초
+Sum([응답시간초 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;질의유형별 평균 응답시간초&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.18 · n 450&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[질의유형]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;질의유형&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([응답시간초])&quot;,
+          &quot;qLabel&quot;: &quot;평균 응답시간초&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0.0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;질의유형&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[pbl_lens_미리보기1]:
+LOAD * INLINE [
+질의유형, 응답시간초 합계, 건수
+소요판단, 571, 96
+현황비교, 623, 129
+재산현황, 543.9, 130
+가동률, 301.4, 95
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 5_군수지원/1_질의응답/합성_18팀_군수질의데이터.csv
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[pbl_lens]:
+LOAD
+    [질의유형],
+    [응답시간초],
+    [사용자만족도],
+    [응답정확도],
+    RowNo() AS [행번호]
+FROM [lib://공개데이터/5_군수지원/1_질의응답/합성_18팀_군수질의데이터.csv]
+(txt, codepage is 65001, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-pps_qa">
+  <div class="ds-head">
+    <h2>조달청 종합민원센터 계약 질의응답 (해석사례 865건)</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>865</span><span class="chip"><b>열</b>30</span><span class="chip"><b>차트</b>3</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>조달청 종합민원센터 계약 질의응답 (해석사례 865건)(조달청_질의응답_특징) · 원본 865행 · 필드 33개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>대분류</td><td><span class="fk fk-t">텍스트</span></td><td class="num">5</td><td class="num">12%</td><td><span class="sv">정부계약제도 일반</span><span class="sv">계약체결 및 관리</span><span class="sv">계약금액조정</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>조회수</td><td><span class="fk fk-n">숫자</span></td><td class="num">550</td><td class="num">0%</td><td><span class="sv">111</span><span class="sv">101</span><span class="sv">61</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>회신 글자수</td><td><span class="fk fk-n">숫자</span></td><td class="num">613</td><td class="num">0%</td><td><span class="sv">1238</span><span class="sv">1104</span><span class="sv">18</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>소분류</td><td><span class="fk fk-t">텍스트</span></td><td class="num">22</td><td class="num">14%</td><td><span class="sv">법규 사항</span><span class="sv">선금급</span><span class="sv">설계변경가능여부</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>단어_부정당제재</td><td><span class="fk fk-n">숫자</span></td><td class="num">2</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">1</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>회신일자</td><td><span class="fk fk-t">텍스트</span></td><td class="num">494</td><td class="num">0%</td><td><span class="sv">2025-06-16</span><span class="sv">2025-06-05</span><span class="sv">2025-06-02</span></td></tr><tr><td class="fn">공개번호</td><td><span class="fk fk-n">숫자</span></td><td class="num">865</td><td class="num">0%</td><td><span class="sv">2506110024</span><span class="sv">2505270043</span><span class="sv">2506020016</span></td></tr><tr><td class="fn">중분류</td><td><span class="fk fk-t">텍스트</span></td><td class="num">18</td><td class="num">17%</td><td><span class="sv">제도개선 등</span><span class="sv">선금 및 대가지급</span><span class="sv">설계변경에 의한 조정</span></td></tr><tr><td class="fn">제목</td><td><span class="fk fk-t">텍스트</span></td><td class="num">856</td><td class="num">0%</td><td><span class="sv">계약기간 자동연장이 가능한 특별한 사유 문의</span><span class="sv">공사중지 기간 중 간접비(근로자 소득, 사무실 임대) </span><span class="sv">터널바닥 암반청소 설계반영</span></td></tr><tr><td class="fn">제목 글자수</td><td><span class="fk fk-n">숫자</span></td><td class="num">69</td><td class="num">0%</td><td><span class="sv">24</span><span class="sv">38</span><span class="sv">14</span></td></tr><tr><td class="fn">질의 글자수</td><td><span class="fk fk-n">숫자</span></td><td class="num">564</td><td class="num">0%</td><td><span class="sv">502</span><span class="sv">146</span><span class="sv">1147</span></td></tr><tr><td class="fn">회신 법령 인용 수</td><td><span class="fk fk-n">숫자</span></td><td class="num">9</td><td class="num">0%</td><td><span class="sv">3</span><span class="sv">2</span><span class="sv">0</span></td></tr><tr><td class="fn">회신연도</td><td><span class="fk fk-n">숫자</span></td><td class="num">4</td><td class="num">0%</td><td><span class="sv">2025</span><span class="sv">2024</span><span class="sv">2023</span></td></tr><tr><td class="fn">단어_설계변경</td><td><span class="fk fk-n">숫자</span></td><td class="num">2</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">1</span></td></tr></tbody></table></div><p class="fmore">원본 필드 33개 중 주요 14개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>5_군수지원/1_질의응답/가공/조달청_질의응답_특징.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-pps_qa-4" data-chart="pps_qa-4">
+  <header><span class="kind kind-combo">콤보</span><h3>월별 건수와 평균 조회수 추이</h3></header>
+  <p class="meaning"><span>💡</span>최근 해석사례일수록 조회수가 낮은 건 &quot;덜 중요해서&quot;가 아니라 게시 기간이 짧아서예요 — 조회수로 인기 질의를 고를 땐 게시 후 기간으로 나눠 봐야 해요.</p>
+  <div class="chips"><span class="chip"><b>기간</b>42개 월</span><span class="chip"><b>추세 ρ</b>-0.76</span></div>
+  <ul class="insight"><li>월별 평균 조회수는 하락 추세예요 (시간 순서와 ρ = -0.76).</li><li>가장 높은 때는 2022-04 (644.3), 가장 낮은 때는 2025-06 (94.75)예요.</li><li>막대는 월별 건수, 선은 평균 조회수(오른쪽 축)예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="pps_qa-4" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 월
+[월]
+// 측정값 1: 건수  (원본 행 데이터 기준)
+Count([회신일자])
+// 측정값 2: 평균 조회수  (원본 행 데이터 기준)
+Avg([조회수])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 건수
+Sum([건수])
+// 평균 조회수
+Sum([조회수 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;combochart&quot;
+  },
+  &quot;visualization&quot;: &quot;combochart&quot;,
+  &quot;title&quot;: &quot;월별 건수와 평균 조회수 추이&quot;,
+  &quot;subtitle&quot;: &quot;기간 42개 월 · ρ(시간) -0.76&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[월]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;월&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Count([회신일자])&quot;,
+          &quot;qLabel&quot;: &quot;건수&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          },
+          &quot;series&quot;: {
+            &quot;type&quot;: &quot;bar&quot;,
+            &quot;axis&quot;: 0
+          }
+        }
+      },
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([조회수])&quot;,
+          &quot;qLabel&quot;: &quot;평균 조회수&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          },
+          &quot;series&quot;: {
+            &quot;type&quot;: &quot;line&quot;,
+            &quot;axis&quot;: 1
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 3,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: true
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: true
+  }
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[pps_qa_미리보기4]:
+LOAD * INLINE [
+월, 조회수 합계, 건수
+2022-01, 4628, 11
+2022-02, 10449, 23
+2022-03, 9633, 22
+2022-04, 21905, 34
+2022-05, 21231, 45
+2022-06, 16969, 29
+2022-07, 11317, 21
+2022-08, 8492, 14
+2022-09, 7519, 15
+2022-10, 12799, 20
+2022-11, 21721, 38
+2022-12, 13726, 27
+2023-01, 14213, 27
+2023-02, 17208, 31
+2023-03, 15083, 31
+2023-04, 15993, 30
+2023-05, 10270, 23
+2023-06, 11095, 28
+2023-07, 5770, 15
+2023-08, 12206, 23
+2023-09, 9614, 22
+2023-10, 16644, 28
+2023-11, 10894, 23
+2023-12, 6433, 13
+2024-01, 8263, 15
+2024-02, 6149, 15
+2024-03, 12073, 24
+2024-04, 7948, 19
+2024-05, 7664, 23
+2024-06, 10226, 25
+2024-07, 8217, 21
+2024-08, 6512, 19
+2024-09, 8308, 23
+2024-10, 3660, 16
+2024-11, 5289, 21
+2024-12, 5640, 20
+2025-01, 143, 1
+2025-02, 1250, 4
+2025-03, 2018, 7
+2025-04, 1010, 5
+2025-05, 1698, 10
+2025-06, 379, 4
+];</code></pre></details>
+  </div>
+</article><article class="card" id="c-pps_qa-2" data-chart="pps_qa-2">
+  <header><span class="kind kind-bar">막대</span><h3>대분류별 평균 회신 글자수</h3></header>
+  <p class="meaning"><span>💡</span>계약금액 조정(설계변경·물가변동) 질의는 답변이 가장 길어요 — 조건이 복잡한 분야라, 자동 답변보다 담당자 검토가 먼저 필요한 질의예요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.14</span><span class="chip"><b>건수</b>765</span><span class="chip"><b>범주 수</b>5</span></div>
+  <ul class="insight"><li>대분류에 따라 평균 회신 글자수이(가) 뚜렷하게 달라요 (η² = 0.14: 회신 글자수 차이의 14%를 대분류로 설명).</li><li>가장 높은 &#x27;계약금액조정&#x27;는 1,295, 가장 낮은 &#x27;정부계약제도 일반&#x27;는 953.5로 1.4배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="pps_qa-2" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 대분류
+[대분류]
+// 측정값 1: 평균 회신 글자수  (원본 행 데이터 기준)
+Avg([회신 글자수])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 회신 글자수
+Sum([회신 글자수 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;대분류별 평균 회신 글자수&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.14 · n 765&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[대분류]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;대분류&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([회신 글자수])&quot;,
+          &quot;qLabel&quot;: &quot;평균 회신 글자수&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;대분류&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[pps_qa_미리보기2]:
+LOAD * INLINE [
+대분류, 회신 글자수 합계, 건수
+계약금액조정, 380787, 294
+공동계약  하도급 및 대형공사, 52873, 47
+계약체결 및 관리, 139609, 125
+입찰 및 낙찰자선정, 174905, 183
+정부계약제도 일반, 110601, 116
+];</code></pre></details>
+  </div>
+</article><article class="card" id="c-pps_qa-1" data-chart="pps_qa-1">
+  <header><span class="kind kind-bar">막대</span><h3>대분류별 평균 조회수</h3></header>
+  <p class="meaning"><span>💡</span>공동계약·하도급·대형공사 질의가 가장 많이 읽혀요 — 업체들이 가장 헷갈려하는 분야라 FAQ·교육 자료를 먼저 보강할 곳이에요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.04</span><span class="chip"><b>건수</b>765</span><span class="chip"><b>범주 수</b>5</span></div>
+  <ul class="insight"><li>대분류에 따라 평균 조회수이(가) 뚜렷하게 달라요 (η² = 0.04: 조회수 차이의 4%를 대분류로 설명).</li><li>가장 높은 &#x27;공동계약, 하도급 및 대형공사&#x27;는 556.3, 가장 낮은 &#x27;정부계약제도 일반&#x27;는 335.6로 1.7배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="pps_qa-1" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 대분류
+[대분류]
+// 측정값 1: 평균 조회수  (원본 행 데이터 기준)
+Avg([조회수])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 조회수
+Sum([조회수 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;대분류별 평균 조회수&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.04 · n 765&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[대분류]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;대분류&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([조회수])&quot;,
+          &quot;qLabel&quot;: &quot;평균 조회수&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;대분류&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[pps_qa_미리보기1]:
+LOAD * INLINE [
+대분류, 조회수 합계, 건수
+공동계약  하도급 및 대형공사, 26144, 47
+입찰 및 낙찰자선정, 92907, 183
+계약체결 및 관리, 62449, 125
+계약금액조정, 134821, 294
+정부계약제도 일반, 38926, 116
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 5_군수지원/1_질의응답/가공/조달청_질의응답_특징.csv
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[pps_qa]:
+LOAD
+    [대분류],
+    [조회수],
+    [회신 글자수],
+    [소분류],
+    [단어_부정당제재],
+    [회신일자],
+    Date(MonthStart([회신일자]), &#x27;YYYY-MM&#x27;) AS [월]
+FROM [lib://공개데이터/5_군수지원/1_질의응답/가공/조달청_질의응답_특징.csv]
+(txt, codepage is 65001, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-d2b_faq">
+  <div class="ds-head">
+    <h2>방위사업청 국방전자조달 자주묻는질문 (101건)</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>101</span><span class="chip"><b>열</b>9</span><span class="chip"><b>차트</b>2</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>방위사업청 국방전자조달 자주묻는질문 (101건)(국방전자조달_FAQ_특징) · 원본 101행 · 필드 13개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>게시 후 경과 연수</td><td><span class="fk fk-n">숫자</span></td><td class="num">14</td><td class="num">0%</td><td><span class="sv">20.0</span><span class="sv">11.9</span><span class="sv">15.9</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>조회수</td><td><span class="fk fk-n">숫자</span></td><td class="num">99</td><td class="num">0%</td><td><span class="sv">3321</span><span class="sv">9275</span><span class="sv">27537</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>구분</td><td><span class="fk fk-t">텍스트</span></td><td class="num">13</td><td class="num">0%</td><td><span class="sv">인증관련문의</span><span class="sv">업체등록</span><span class="sv">전자입찰일반</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>연간 조회수</td><td><span class="fk fk-n">숫자</span></td><td class="num">85</td><td class="num">0%</td><td><span class="sv">166.0</span><span class="sv">464.0</span><span class="sv">2314.0</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>등록연도</td><td><span class="fk fk-n">숫자</span></td><td class="num">13</td><td class="num">0%</td><td><span class="sv">2006</span><span class="sv">2014</span><span class="sv">2010</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>답변 글자수</td><td><span class="fk fk-n">숫자</span></td><td class="num">94</td><td class="num">0%</td><td><span class="sv">778</span><span class="sv">206</span><span class="sv">1352</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>제목 글자수</td><td><span class="fk fk-n">숫자</span></td><td class="num">39</td><td class="num">0%</td><td><span class="sv">28</span><span class="sv">8</span><span class="sv">37</span></td></tr><tr><td class="fn">게시물번호</td><td><span class="fk fk-n">숫자</span></td><td class="num">101</td><td class="num">0%</td><td><span class="sv">1</span><span class="sv">2</span><span class="sv">3</span></td></tr><tr><td class="fn">제목</td><td><span class="fk fk-t">텍스트</span></td><td class="num">98</td><td class="num">0%</td><td><span class="sv">인증서 식별자 오류 [인증서 식별자]가 다릅니다. </span><span class="sv">사용자등록 안내</span><span class="sv">국방전자조달에 신규업체등록은 어떻게 하나요?_개정201</span></td></tr><tr><td class="fn">등록일</td><td><span class="fk fk-t">텍스트</span></td><td class="num">18</td><td class="num">0%</td><td><span class="sv">2006-06-05</span><span class="sv">2014-07-08</span><span class="sv">2010-07-07</span></td></tr><tr><td class="fn">수정일</td><td><span class="fk fk-t">텍스트</span></td><td class="num">18</td><td class="num">0%</td><td><span class="sv">2006-06-05</span><span class="sv">2014-07-08</span><span class="sv">2010-07-07</span></td></tr><tr><td class="fn">개정 표시</td><td><span class="fk fk-n">숫자</span></td><td class="num">2</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">1</span></td></tr><tr><td class="fn">방위사업청 업무</td><td><span class="fk fk-n">숫자</span></td><td class="num">2</td><td class="num">0%</td><td><span class="sv">0</span><span class="sv">1</span></td></tr></tbody></table></div><p class="fmore">원본 필드 13개 중 주요 13개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>5_군수지원/1_질의응답/가공/국방전자조달_FAQ_특징.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-d2b_faq-2" data-chart="d2b_faq-2">
+  <header><span class="kind kind-bar">막대</span><h3>구분별 평균 연간 조회수</h3></header>
+  <p class="meaning"><span>💡</span>&quot;업체등록&quot; 안내는 1년에 2천 번 넘게 읽혀요 — 처음 국방 조달에 들어오는 업체가 가장 많이 막히는 단계라, 안내를 단계별 화면으로 바꾸면 문의가 줄어요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.26</span><span class="chip"><b>건수</b>101</span><span class="chip"><b>범주 수</b>13</span></div>
+  <ul class="insight"><li>구분에 따라 평균 연간 조회수이(가) 뚜렷하게 달라요 (η² = 0.26: 연간 조회수 차이의 26%를 구분로 설명).</li><li>가장 높은 &#x27;업체등록&#x27;는 2,115, 가장 낮은 &#x27;착·중도금(방위사업청)&#x27;는 76.00로 27.8배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="d2b_faq-2" data-height="398" style="min-height:398px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 구분
+[구분]
+// 측정값 1: 평균 연간 조회수  (원본 행 데이터 기준)
+Avg([연간 조회수])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 연간 조회수
+Sum([연간 조회수 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;구분별 평균 연간 조회수&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.26 · n 101&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[구분]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;구분&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([연간 조회수])&quot;,
+          &quot;qLabel&quot;: &quot;평균 연간 조회수&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;구분&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;horizontal&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[d2b_faq_미리보기2]:
+LOAD * INLINE [
+구분, 연간 조회수 합계, 건수
+업체등록, 12688, 6
+지문인식관련, 3855, 11
+전자계약, 1047, 3
+입찰참가신청서제출, 1453, 5
+입찰서제출, 564, 2
+인증관련문의, 2069, 9
+전자입찰일반, 3793, 26
+선금(방위사업청), 1315, 10
+납품대가(방위사업청), 834, 8
+전자문서유통, 97, 1
+홈페이지일반, 90, 1
+기타, 250, 3
+착·중도금(방위사업청), 1216, 16
+];</code></pre></details>
+  </div>
+</article><article class="card" id="c-d2b_faq-1" data-chart="d2b_faq-1">
+  <header><span class="kind kind-bar">막대</span><h3>게시 후 경과 연수에 따른 평균 조회수</h3></header>
+  <p class="meaning"><span>💡</span>오래된 FAQ일수록 조회수가 쌓여 높아요 — 2006년 글이 아직도 많이 읽힌다면 내용이 최신 규정과 맞는지 먼저 점검해야 해요.</p>
+  <div class="chips"><span class="chip"><b>순위상관 ρ</b>0.81</span><span class="chip"><b>건수</b>101</span></div>
+  <ul class="insight"><li>조회수와(과) 게시 후 경과 연수는 매우 강한 양(+)의 관계예요 (스피어만 ρ = 0.81, 피어슨 r = 0.19, n = 101).</li><li>게시 후 경과 연수 상위 25% 구간의 평균 조회수는 3,535, 하위 25% 구간은 241.9예요.</li><li>값이 한쪽으로 크게 치우쳐 있어 조회수은(는) 로그(log10) 축으로 그렸어요.</li><li>색이 진할수록 값이 커요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="d2b_faq-1" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 게시 후 경과 연수
+[게시 후 경과 연수]
+// 측정값 1: 평균 조회수  (원본 행 데이터 기준)
+Avg([조회수])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 조회수
+Sum([조회수 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;게시 후 경과 연수에 따른 평균 조회수&quot;,
+  &quot;subtitle&quot;: &quot;ρ 0.81 · n 101&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[게시 후 경과 연수]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;게시 후 경과 연수&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByNumeric&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([조회수])&quot;,
+          &quot;qLabel&quot;: &quot;평균 조회수&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byMeasure&quot;,
+    &quot;measureScheme&quot;: &quot;sg&quot;,
+    &quot;byMeasureDef&quot;: {
+      &quot;type&quot;: &quot;expression&quot;,
+      &quot;key&quot;: &quot;Avg([조회수])&quot;,
+      &quot;label&quot;: &quot;평균 조회수&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[d2b_faq_미리보기1]:
+LOAD * INLINE [
+게시 후 경과 연수, 조회수 합계, 건수
+0, 322, 9
+3, 10320, 35
+3.5, 6296, 6
+6.1, 3270, 1
+7.3, 3426, 1
+9.3, 2799, 1
+10, 4379, 2
+11.9, 135027, 2
+12.5, 21988, 8
+14.7, 17145, 3
+15.7, 12640, 2
+15.9, 83465, 22
+18.5, 2488, 1
+20, 23625, 8
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 5_군수지원/1_질의응답/가공/국방전자조달_FAQ_특징.csv
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[d2b_faq]:
+LOAD
+    [게시 후 경과 연수],
+    [조회수],
+    [구분],
+    [연간 조회수],
+    [등록연도],
+    [답변 글자수],
+    [제목 글자수]
+FROM [lib://공개데이터/5_군수지원/1_질의응답/가공/국방전자조달_FAQ_특징.csv]
+(txt, codepage is 65001, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><section class="dataset" id="d-koica_qa">
+  <div class="ds-head">
+    <h2>KOICA 조달계약 규정 질의응답 세트 (259건)</h2>
+    <div class="chips"><span class="chip"><b>분석 행</b>259</span><span class="chip"><b>열</b>5</span><span class="chip"><b>차트</b>1</span></div>
+  </div>
+  <details class="fields"><summary>🗂 원본 데이터 · 주요 필드 <small>KOICA 조달계약 규정 질의응답 세트 (259건)(KOICA_조달계약_질의응답_특징) · 원본 259행 · 필드 7개</small></summary><div class="ftable"><table><thead><tr><th>필드 — 한글(영어)</th><th>종류</th><th>고유값</th><th>빈칸</th><th>본보기값</th></tr></thead><tbody><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>근거 유형</td><td><span class="fk fk-t">텍스트</span></td><td class="num">5</td><td class="num">0%</td><td><span class="sv">매뉴얼·가이드</span><span class="sv">계약예규·조건</span><span class="sv">법령</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>답변 글자수</td><td><span class="fk fk-n">숫자</span></td><td class="num">184</td><td class="num">0%</td><td><span class="sv">273</span><span class="sv">101</span><span class="sv">76</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>답변 숫자 개수</td><td><span class="fk fk-n">숫자</span></td><td class="num">18</td><td class="num">0%</td><td><span class="sv">18</span><span class="sv">0</span><span class="sv">4</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>답변 항목 수</td><td><span class="fk fk-n">숫자</span></td><td class="num">8</td><td class="num">0%</td><td><span class="sv">7</span><span class="sv">1</span><span class="sv">0</span></td></tr><tr><td class="fn"><i class="used" title="차트에 쓴 필드">★</i>질문 글자수</td><td><span class="fk fk-n">숫자</span></td><td class="num">84</td><td class="num">0%</td><td><span class="sv">19</span><span class="sv">27</span><span class="sv">40</span></td></tr><tr><td class="fn">No</td><td><span class="fk fk-n">숫자</span></td><td class="num">259</td><td class="num">0%</td><td><span class="sv">1</span><span class="sv">2</span><span class="sv">3</span></td></tr><tr><td class="fn">질문</td><td><span class="fk fk-t">텍스트</span></td><td class="num">254</td><td class="num">0%</td><td><span class="sv">지체상금 산정기준은 어떻게 되나요?</span><span class="sv">기자재 조달 계약의 지체상금은 어떻게 산정하나요?</span><span class="sv">구매 입찰에서 실적 등 제한경쟁입찰이 가능한지요?</span></td></tr></tbody></table></div><p class="fmore">원본 필드 7개 중 주요 7개 · ★ = 차트에 쓴 필드 · 개인정보·링크 열은 뺐어요</p></details>
+  <details class="files"><summary>원본 파일</summary><ul><li><code>5_군수지원/1_질의응답/가공/KOICA_조달계약_질의응답_특징.csv</code></li></ul></details>
+  
+  <div class="grid"><article class="card" id="c-koica_qa-1" data-chart="koica_qa-1">
+  <header><span class="kind kind-bar">막대</span><h3>근거 유형별 평균 답변 글자수</h3></header>
+  <p class="meaning"><span>💡</span>FAQ를 근거로 한 답변이 가장 길고, 계약예규 조항을 근거로 한 답변은 짧아요 — 조항 번호를 정확히 인용하면 답이 짧고 분명해져요.</p>
+  <div class="chips"><span class="chip"><b>설명력 η²</b>0.08</span><span class="chip"><b>건수</b>259</span><span class="chip"><b>범주 수</b>5</span></div>
+  <ul class="insight"><li>근거 유형에 따라 평균 답변 글자수이(가) 뚜렷하게 달라요 (η² = 0.08: 답변 글자수 차이의 8%를 근거 유형로 설명).</li><li>가장 높은 &#x27;FAQ&#x27;는 325.4, 가장 낮은 &#x27;계약예규·조건&#x27;는 171.8로 1.9배 차이예요.</li></ul><p class="onote">위 설명은 원래 차트 기준이에요.</p>
+  <div class="obar"><button type="button" class="otoggle">🎛 차트 옵션 바꿔 보기</button><span class="ohint">LLM 없이 옵션만으로 — 차트·표현식·JSON이 함께 바뀌어요</span></div><div class="opanel"></div>
+  <div class="chart" data-id="koica_qa-1" data-height="330" style="min-height:330px"></div>
+  
+  <div class="codes">
+    <details class="code" data-lang="qlik" data-role="expr"><summary><span>클릭센스 차트 표현식 (차원 · 측정값)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 차원 1: 근거 유형
+[근거 유형]
+// 측정값 1: 평균 답변 글자수  (원본 행 데이터 기준)
+Avg([답변 글자수])
+
+// ── 미리보기용 집계 표(INLINE)에서 같은 값을 내는 식 ──
+// 평균 답변 글자수
+Sum([답변 글자수 합계]) / Sum([건수])</code></pre></details>
+    <details class="code" data-lang="json" data-role="rjson"><summary><span>시각화 JSON (원본 데이터용 · Engine API 개체 속성)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>{
+  &quot;qInfo&quot;: {
+    &quot;qType&quot;: &quot;barchart&quot;
+  },
+  &quot;visualization&quot;: &quot;barchart&quot;,
+  &quot;title&quot;: &quot;근거 유형별 평균 답변 글자수&quot;,
+  &quot;subtitle&quot;: &quot;η² 0.08 · n 259&quot;,
+  &quot;qHyperCubeDef&quot;: {
+    &quot;qDimensions&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qFieldDefs&quot;: [
+            &quot;[근거 유형]&quot;
+          ],
+          &quot;qFieldLabels&quot;: [
+            &quot;근거 유형&quot;
+          ],
+          &quot;qSortCriterias&quot;: [
+            {
+              &quot;qSortByAscii&quot;: 1
+            }
+          ]
+        },
+        &quot;qNullSuppression&quot;: true
+      }
+    ],
+    &quot;qMeasures&quot;: [
+      {
+        &quot;qDef&quot;: {
+          &quot;qDef&quot;: &quot;Avg([답변 글자수])&quot;,
+          &quot;qLabel&quot;: &quot;평균 답변 글자수&quot;,
+          &quot;qNumFormat&quot;: {
+            &quot;qType&quot;: &quot;F&quot;,
+            &quot;qFmt&quot;: &quot;#,##0&quot;,
+            &quot;qnDec&quot;: 2,
+            &quot;qUseThou&quot;: 1,
+            &quot;qDec&quot;: &quot;.&quot;,
+            &quot;qThou&quot;: &quot;,&quot;
+          }
+        },
+        &quot;qSortBy&quot;: {
+          &quot;qSortByNumeric&quot;: -1
+        }
+      }
+    ],
+    &quot;qSuppressZero&quot;: false,
+    &quot;qSuppressMissing&quot;: true,
+    &quot;qInitialDataFetch&quot;: [
+      {
+        &quot;qLeft&quot;: 0,
+        &quot;qTop&quot;: 0,
+        &quot;qWidth&quot;: 2,
+        &quot;qHeight&quot;: 1000
+      }
+    ],
+    &quot;qInterColumnSortOrder&quot;: [
+      1,
+      0
+    ]
+  },
+  &quot;legend&quot;: {
+    &quot;show&quot;: false
+  },
+  &quot;color&quot;: {
+    &quot;auto&quot;: false,
+    &quot;mode&quot;: &quot;byDimension&quot;,
+    &quot;byDimDef&quot;: {
+      &quot;type&quot;: &quot;index&quot;,
+      &quot;key&quot;: &quot;0&quot;,
+      &quot;label&quot;: &quot;근거 유형&quot;
+    }
+  },
+  &quot;dataPoint&quot;: {
+    &quot;showLabels&quot;: true
+  },
+  &quot;orientation&quot;: &quot;vertical&quot;
+}</code></pre></details>
+    <details class="code" data-lang="qlik" data-role="script"><summary><span>미리보기 재현: INLINE 집계 스크립트 (붙여 넣으면 같은 차트)</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 미리보기 재현용: 원본을 집계·표본 추출한 값 (클릭센스 미리보기 엔진에 그대로 넣은 스크립트)
+[koica_qa_미리보기1]:
+LOAD * INLINE [
+근거 유형, 답변 글자수 합계, 건수
+FAQ, 7810, 24
+법령, 4053, 17
+기타·내부 질의, 33506, 163
+매뉴얼·가이드, 7036, 36
+계약예규·조건, 3265, 19
+];</code></pre></details>
+  </div>
+</article></div>
+  <div class="ds-load"><details class="code" data-lang="qlik"><summary><span>이 데이터셋의 데이터 로드 스크립트 — 원본 파일을 직접 연결</span><button type="button" class="copy" title="복사">복사</button></summary><pre><code>// 원본 파일: 5_군수지원/1_질의응답/가공/KOICA_조달계약_질의응답_특징.csv
+// &#x27;lib://공개데이터&#x27; 데이터 연결은 원본 폴더(공개데이터_물류수위증명서_20261204)를 가리키게 만든다
+[koica_qa]:
+LOAD
+    [근거 유형],
+    [답변 글자수],
+    [답변 숫자 개수],
+    [답변 항목 수],
+    [질문 글자수],
+    RowNo() AS [행번호]
+FROM [lib://공개데이터/5_군수지원/1_질의응답/가공/KOICA_조달계약_질의응답_특징.csv]
+(txt, codepage is 65001, embedded labels, delimiter is &#x27;,&#x27;, msq);</code></pre></details></div>
+</section><script type="application/json" id="models">{"pbl_lens-2": {"model": {"type": "scatterplot", "title": "사용자만족도 ↔ 응답시간초", "subtitle": "ρ -0.85 · r -0.82", "message": null, "dataSource": "pbl_lens_미리보기2 · 240행", "notes": [], "categories": [], "series": [{"name": "응답시간초", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}, {"name": "사용자만족도", "values": [], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": false, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "표본 점", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [{"label": "1", "x": 5.8, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "2", "x": 5.7, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "3", "x": 4, "y": 5, "size": null, "color": "#F04452"}, {"label": "4", "x": 7.1, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "5", "x": 6.9, "y": 1, "size": null, "color": "#3182F6"}, {"label": "6", "x": 1.8, "y": 8, "size": null, "color": "#F04452"}, {"label": "7", "x": 2.7, "y": 6, "size": null, "color": "#F04452"}, {"label": "8", "x": 7.5, "y": 1, "size": null, "color": "#3182F6"}, {"label": "9", "x": 6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "10", "x": 3.4, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "11", "x": 3.4, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "12", "x": 5.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "13", "x": 4.5, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "14", "x": 3.2, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "15", "x": 3.2, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "16", "x": 0.5, "y": 8, "size": null, "color": "#F04452"}, {"label": "17", "x": 5, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "18", "x": 10.1, "y": 1, "size": null, "color": "#3182F6"}, {"label": "19", "x": 6.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "20", "x": 5.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "21", "x": 2.4, "y": 7, "size": null, "color": "#F04452"}, {"label": "22", "x": 3.8, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "23", "x": 7.4, "y": 1, "size": null, "color": "#3182F6"}, {"label": "24", "x": 1.9, "y": 6, "size": null, "color": "#F04452"}, {"label": "25", "x": 3.4, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "26", "x": 7.5, "y": 1, "size": null, "color": "#3182F6"}, {"label": "27", "x": 1.6, "y": 7, "size": null, "color": "#F04452"}, {"label": "28", "x": 6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "29", "x": 6.3, "y": 1, "size": null, "color": "#3182F6"}, {"label": "30", "x": 2.1, "y": 7, "size": null, "color": "#F04452"}, {"label": "31", "x": 7.5, "y": 1, "size": null, "color": "#3182F6"}, {"label": "32", "x": 7, "y": 1, "size": null, "color": "#3182F6"}, {"label": "33", "x": 4.5, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "34", "x": 8.9, "y": 1, "size": null, "color": "#3182F6"}, {"label": "35", "x": 5, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "36", "x": 9, "y": 1, "size": null, "color": "#3182F6"}, {"label": "37", "x": 2.1, "y": 7, "size": null, "color": "#F04452"}, {"label": "38", "x": 3.1, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "39", "x": 0.9, "y": 6, "size": null, "color": "#F04452"}, {"label": "40", "x": 3.1, "y": 7, "size": null, "color": "#F04452"}, {"label": "41", "x": 2.7, "y": 5, "size": null, "color": "#F04452"}, {"label": "42", "x": 4.1, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "43", "x": 1.4, "y": 6, "size": null, "color": "#F04452"}, {"label": "44", "x": 4.3, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "45", "x": 4.7, "y": 1, "size": null, "color": "#3182F6"}, {"label": "46", "x": 6.2, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "47", "x": 5.7, "y": 1, "size": null, "color": "#3182F6"}, {"label": "48", "x": 1.9, "y": 8, "size": null, "color": "#F04452"}, {"label": "49", "x": 4.4, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "50", "x": 5.2, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "51", "x": 5.4, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "52", "x": 1.5, "y": 8, "size": null, "color": "#F04452"}, {"label": "53", "x": 2.1, "y": 5, "size": null, "color": "#F04452"}, {"label": "54", "x": 3.4, "y": 6, "size": null, "color": "#F04452"}, {"label": "55", "x": 4.8, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "56", "x": 4.3, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "57", "x": 6.8, "y": 1, "size": null, "color": "#3182F6"}, {"label": "58", "x": 4.8, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "59", "x": 1.9, "y": 7, "size": null, "color": "#F04452"}, {"label": "60", "x": 1.5, "y": 5, "size": null, "color": "#F04452"}, {"label": "61", "x": 1.1, "y": 7, "size": null, "color": "#F04452"}, {"label": "62", "x": 6.6, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "63", "x": 3.9, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "64", "x": 2.8, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "65", "x": 7.3, "y": 1, "size": null, "color": "#3182F6"}, {"label": "66", "x": 3.5, "y": 6, "size": null, "color": "#F04452"}, {"label": "67", "x": 1.5, "y": 7, "size": null, "color": "#F04452"}, {"label": "68", "x": 2, "y": 7, "size": null, "color": "#F04452"}, {"label": "69", "x": 1.4, "y": 5, "size": null, "color": "#F04452"}, {"label": "70", "x": 5.1, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "71", "x": 12.8, "y": 1, "size": null, "color": "#3182F6"}, {"label": "72", "x": 8.1, "y": 1, "size": null, "color": "#3182F6"}, {"label": "73", "x": 6.1, "y": 1, "size": null, "color": "#3182F6"}, {"label": "74", "x": 7.1, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "75", "x": 2.4, "y": 5, "size": null, "color": "#F04452"}, {"label": "76", "x": 2.2, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "77", "x": 3.2, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "78", "x": 5.9, "y": 1, "size": null, "color": "#3182F6"}, {"label": "79", "x": 4.6, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "80", "x": 2.4, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "81", "x": 5, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "82", "x": 6.7, "y": 1, "size": null, "color": "#3182F6"}, {"label": "83", "x": 1.8, "y": 8, "size": null, "color": "#F04452"}, {"label": "84", "x": 2.1, "y": 7, "size": null, "color": "#F04452"}, {"label": "85", "x": 6.1, "y": 1, "size": null, "color": "#3182F6"}, {"label": "86", "x": 6.1, "y": 1, "size": null, "color": "#3182F6"}, {"label": "87", "x": 4.7, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "88", "x": 5.1, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "89", "x": 2.6, "y": 5, "size": null, "color": "#F04452"}, {"label": "90", "x": 3, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "91", "x": 5.3, "y": 1, "size": null, "color": "#3182F6"}, {"label": "92", "x": 3.2, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "93", "x": 2.7, "y": 5, "size": null, "color": "#F04452"}, {"label": "94", "x": 4.1, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "95", "x": 4.1, "y": 5, "size": null, "color": "#F04452"}, {"label": "96", "x": 3, "y": 6, "size": null, "color": "#F04452"}, {"label": "97", "x": 3.8, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "98", "x": 1.3, "y": 5, "size": null, "color": "#F04452"}, {"label": "99", "x": 4.4, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "100", "x": 6.3, "y": 1, "size": null, "color": "#3182F6"}, {"label": "101", "x": 5, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "102", "x": 5.1, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "103", "x": 2.7, "y": 7, "size": null, "color": "#F04452"}, {"label": "104", "x": 4.1, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "105", "x": 0.5, "y": 9, "size": null, "color": "#F04452"}, {"label": "106", "x": 4.8, "y": 1, "size": null, "color": "#3182F6"}, {"label": "107", "x": 5.2, "y": 1, "size": null, "color": "#3182F6"}, {"label": "108", "x": 5.5, "y": 1, "size": null, "color": "#3182F6"}, {"label": "109", "x": 4.8, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "110", "x": 8.7, "y": 1, "size": null, "color": "#3182F6"}, {"label": "111", "x": 7.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "112", "x": 1.5, "y": 8, "size": null, "color": "#F04452"}, {"label": "113", "x": 4.9, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "114", "x": 0.5, "y": 7, "size": null, "color": "#F04452"}, {"label": "115", "x": 2.2, "y": 6, "size": null, "color": "#F04452"}, {"label": "116", "x": 4.4, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "117", "x": 3.3, "y": 5, "size": null, "color": "#F04452"}, {"label": "118", "x": 4.6, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "119", "x": 6.8, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "120", "x": 6.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "121", "x": 2, "y": 7, "size": null, "color": "#F04452"}, {"label": "122", "x": 1.2, "y": 7, "size": null, "color": "#F04452"}, {"label": "123", "x": 8.5, "y": 1, "size": null, "color": "#3182F6"}, {"label": "124", "x": 6.3, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "125", "x": 3.9, "y": 5, "size": null, "color": "#F04452"}, {"label": "126", "x": 5, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "127", "x": 5.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "128", "x": 3.2, "y": 5, "size": null, "color": "#F04452"}, {"label": "129", "x": 3.5, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "130", "x": 2.3, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "131", "x": 4.3, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "132", "x": 4.2, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "133", "x": 1.4, "y": 7, "size": null, "color": "#F04452"}, {"label": "134", "x": 6.9, "y": 1, "size": null, "color": "#3182F6"}, {"label": "135", "x": 6.2, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "136", "x": 3.9, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "137", "x": 5.4, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "138", "x": 6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "139", "x": 6.2, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "140", "x": 3.4, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "141", "x": 2.8, "y": 5, "size": null, "color": "#F04452"}, {"label": "142", "x": 0.9, "y": 5, "size": null, "color": "#F04452"}, {"label": "143", "x": 6.6, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "144", "x": 5.7, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "145", "x": 0.5, "y": 6, "size": null, "color": "#F04452"}, {"label": "146", "x": 7.3, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "147", "x": 2.5, "y": 6, "size": null, "color": "#F04452"}, {"label": "148", "x": 4, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "149", "x": 2.5, "y": 7, "size": null, "color": "#F04452"}, {"label": "150", "x": 4.8, "y": 1, "size": null, "color": "#3182F6"}, {"label": "151", "x": 6.8, "y": 1, "size": null, "color": "#3182F6"}, {"label": "152", "x": 4.1, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "153", "x": 6.1, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "154", "x": 6.9, "y": 1, "size": null, "color": "#3182F6"}, {"label": "155", "x": 5.8, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "156", "x": 10.5, "y": 1, "size": null, "color": "#3182F6"}, {"label": "157", "x": 3.4, "y": 5, "size": null, "color": "#F04452"}, {"label": "158", "x": 6.2, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "159", "x": 6.3, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "160", "x": 1.4, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "161", "x": 7.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "162", "x": 5.2, "y": 1, "size": null, "color": "#3182F6"}, {"label": "163", "x": 4.4, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "164", "x": 2.3, "y": 6, "size": null, "color": "#F04452"}, {"label": "165", "x": 3.2, "y": 5, "size": null, "color": "#F04452"}, {"label": "166", "x": 2, "y": 6, "size": null, "color": "#F04452"}, {"label": "167", "x": 3.2, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "168", "x": 2.1, "y": 8, "size": null, "color": "#F04452"}, {"label": "169", "x": 6.5, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "170", "x": 9.1, "y": 1, "size": null, "color": "#3182F6"}, {"label": "171", "x": 6, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "172", "x": 2.2, "y": 7, "size": null, "color": "#F04452"}, {"label": "173", "x": 7.1, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "174", "x": 5.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "175", "x": 3.2, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "176", "x": 1.4, "y": 6, "size": null, "color": "#F04452"}, {"label": "177", "x": 8, "y": 1, "size": null, "color": "#3182F6"}, {"label": "178", "x": 6.8, "y": 1, "size": null, "color": "#3182F6"}, {"label": "179", "x": 5.4, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "180", "x": 5, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "181", "x": 3.9, "y": 6, "size": null, "color": "#F04452"}, {"label": "182", "x": 2, "y": 5, "size": null, "color": "#F04452"}, {"label": "183", "x": 4.1, "y": 1, "size": null, "color": "#3182F6"}, {"label": "184", "x": 3.9, "y": 6, "size": null, "color": "#F04452"}, {"label": "185", "x": 6.4, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "186", "x": 2.6, "y": 5, "size": null, "color": "#F04452"}, {"label": "187", "x": 7.1, "y": 1, "size": null, "color": "#3182F6"}, {"label": "188", "x": 0.5, "y": 6, "size": null, "color": "#F04452"}, {"label": "189", "x": 2.5, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "190", "x": 7.4, "y": 1, "size": null, "color": "#3182F6"}, {"label": "191", "x": 8.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "192", "x": 1.6, "y": 7, "size": null, "color": "#F04452"}, {"label": "193", "x": 2.2, "y": 5, "size": null, "color": "#F04452"}, {"label": "194", "x": 0.6, "y": 9, "size": null, "color": "#F04452"}, {"label": "195", "x": 6, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "196", "x": 5.2, "y": 1, "size": null, "color": "#3182F6"}, {"label": "197", "x": 4, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "198", "x": 2.1, "y": 5, "size": null, "color": "#F04452"}, {"label": "199", "x": 4.9, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "200", "x": 2.2, "y": 5, "size": null, "color": "#F04452"}, {"label": "201", "x": 6.7, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "202", "x": 6.1, "y": 1, "size": null, "color": "#3182F6"}, {"label": "203", "x": 8.4, "y": 1, "size": null, "color": "#3182F6"}, {"label": "204", "x": 6.6, "y": 1, "size": null, "color": "#3182F6"}, {"label": "205", "x": 0.5, "y": 6, "size": null, "color": "#F04452"}, {"label": "206", "x": 3.3, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "207", "x": 6.9, "y": 1, "size": null, "color": "#3182F6"}, {"label": "208", "x": 4.1, "y": 1, "size": null, "color": "#3182F6"}, {"label": "209", "x": 3.7, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "210", "x": 3.8, "y": 6, "size": null, "color": "#F04452"}, {"label": "211", "x": 2.6, "y": 6, "size": null, "color": "#F04452"}, {"label": "212", "x": 1.5, "y": 5, "size": null, "color": "#F04452"}, {"label": "213", "x": 6.1, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "214", "x": 3.3, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "215", "x": 5.6, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "216", "x": 8.2, "y": 1, "size": null, "color": "#3182F6"}, {"label": "217", "x": 6.5, "y": 1, "size": null, "color": "#3182F6"}, {"label": "218", "x": 5.4, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "219", "x": 5.4, "y": 1, "size": null, "color": "#3182F6"}, {"label": "220", "x": 6.1, "y": 3, "size": null, "color": "#8B5CF6"}, {"label": "221", "x": 4.2, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "222", "x": 2.9, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "223", "x": 8, "y": 1, "size": null, "color": "#3182F6"}, {"label": "224", "x": 3.5, "y": 5, "size": null, "color": "#F04452"}, {"label": "225", "x": 3.3, "y": 5, "size": null, "color": "#F04452"}, {"label": "226", "x": 5.3, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "227", "x": 4.8, "y": 2, "size": null, "color": "#8B5CF6"}, {"label": "228", "x": 3.9, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "229", "x": 10, "y": 1, "size": null, "color": "#3182F6"}, {"label": "230", "x": 1, "y": 7, "size": null, "color": "#F04452"}, {"label": "231", "x": 4.1, "y": 1, "size": null, "color": "#3182F6"}, {"label": "232", "x": 2.5, "y": 5, "size": null, "color": "#F04452"}, {"label": "233", "x": 9.4, "y": 1, "size": null, "color": "#3182F6"}, {"label": "234", "x": 4.1, "y": 5, "size": null, "color": "#F04452"}, {"label": "235", "x": 5, "y": 1, "size": null, "color": "#3182F6"}, {"label": "236", "x": 6.3, "y": 1, "size": null, "color": "#3182F6"}, {"label": "237", "x": 6.3, "y": 1, "size": null, "color": "#3182F6"}, {"label": "238", "x": 4.3, "y": 4, "size": null, "color": "#8B5CF6"}, {"label": "239", "x": 5.3, "y": 1, "size": null, "color": "#3182F6"}, {"label": "240", "x": 4.4, "y": 1, "size": null, "color": "#3182F6"}], "xLabel": "응답시간초", "yLabel": "사용자만족도", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byExpression", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "kind": "scatter", "sort": null, "realDim": "[행번호]", "dims": [{"name": "점", "label": "표본 점"}], "measures": [{"label": "응답시간초", "real": "Avg([응답시간초])", "preview": "Sum([응답시간초])", "fmt": "#,##0.0", "series": null}, {"label": "사용자만족도", "real": "Avg([사용자만족도])", "preview": "Sum([사용자만족도])", "fmt": "#,##0.0", "series": null}], "header": ["점", "응답시간초", "사용자만족도"], "rows": [["1", "5.8", "3"], ["2", "5.7", "4"], ["3", "4", "5"], ["4", "7.1", "2"], ["5", "6.9", "1"], ["6", "1.8", "8"], ["7", "2.7", "6"], ["8", "7.5", "1"], ["9", "6", "1"], ["10", "3.4", "4"], ["11", "3.4", "2"], ["12", "5.6", "1"], ["13", "4.5", "2"], ["14", "3.2", "3"], ["15", "3.2", "2"], ["16", "0.5", "8"], ["17", "5", "2"], ["18", "10.1", "1"], ["19", "6.6", "1"], ["20", "5.6", "1"], ["21", "2.4", "7"], ["22", "3.8", "3"], ["23", "7.4", "1"], ["24", "1.9", "6"], ["25", "3.4", "3"], ["26", "7.5", "1"], ["27", "1.6", "7"], ["28", "6", "1"], ["29", "6.3", "1"], ["30", "2.1", "7"], ["31", "7.5", "1"], ["32", "7", "1"], ["33", "4.5", "4"], ["34", "8.9", "1"], ["35", "5", "3"], ["36", "9", "1"], ["37", "2.1", "7"], ["38", "3.1", "4"], ["39", "0.9", "6"], ["40", "3.1", "7"], ["41", "2.7", "5"], ["42", "4.1", "2"], ["43", "1.4", "6"], ["44", "4.3", "3"], ["45", "4.7", "1"], ["46", "6.2", "2"], ["47", "5.7", "1"], ["48", "1.9", "8"], ["49", "4.4", "3"], ["50", "5.2", "4"], ["51", "5.4", "3"], ["52", "1.5", "8"], ["53", "2.1", "5"], ["54", "3.4", "6"], ["55", "4.8", "4"], ["56", "4.3", "4"], ["57", "6.8", "1"], ["58", "4.8", "4"], ["59", "1.9", "7"], ["60", "1.5", "5"], ["61", "1.1", "7"], ["62", "6.6", "2"], ["63", "3.9", "3"], ["64", "2.8", "3"], ["65", "7.3", "1"], ["66", "3.5", "6"], ["67", "1.5", "7"], ["68", "2", "7"], ["69", "1.4", "5"], ["70", "5.1", "3"], ["71", "12.8", "1"], ["72", "8.1", "1"], ["73", "6.1", "1"], ["74", "7.1", "2"], ["75", "2.4", "5"], ["76", "2.2", "4"], ["77", "3.2", "3"], ["78", "5.9", "1"], ["79", "4.6", "4"], ["80", "2.4", "4"], ["81", "5", "2"], ["82", "6.7", "1"], ["83", "1.8", "8"], ["84", "2.1", "7"], ["85", "6.1", "1"], ["86", "6.1", "1"], ["87", "4.7", "4"], ["88", "5.1", "3"], ["89", "2.6", "5"], ["90", "3", "4"], ["91", "5.3", "1"], ["92", "3.2", "4"], ["93", "2.7", "5"], ["94", "4.1", "4"], ["95", "4.1", "5"], ["96", "3", "6"], ["97", "3.8", "2"], ["98", "1.3", "5"], ["99", "4.4", "2"], ["100", "6.3", "1"], ["101", "5", "4"], ["102", "5.1", "3"], ["103", "2.7", "7"], ["104", "4.1", "2"], ["105", "0.5", "9"], ["106", "4.8", "1"], ["107", "5.2", "1"], ["108", "5.5", "1"], ["109", "4.8", "4"], ["110", "8.7", "1"], ["111", "7.6", "1"], ["112", "1.5", "8"], ["113", "4.9", "3"], ["114", "0.5", "7"], ["115", "2.2", "6"], ["116", "4.4", "4"], ["117", "3.3", "5"], ["118", "4.6", "4"], ["119", "6.8", "2"], ["120", "6.6", "1"], ["121", "2", "7"], ["122", "1.2", "7"], ["123", "8.5", "1"], ["124", "6.3", "2"], ["125", "3.9", "5"], ["126", "5", "4"], ["127", "5.6", "1"], ["128", "3.2", "5"], ["129", "3.5", "3"], ["130", "2.3", "4"], ["131", "4.3", "4"], ["132", "4.2", "2"], ["133", "1.4", "7"], ["134", "6.9", "1"], ["135", "6.2", "3"], ["136", "3.9", "3"], ["137", "5.4", "2"], ["138", "6", "1"], ["139", "6.2", "2"], ["140", "3.4", "3"], ["141", "2.8", "5"], ["142", "0.9", "5"], ["143", "6.6", "2"], ["144", "5.7", "2"], ["145", "0.5", "6"], ["146", "7.3", "2"], ["147", "2.5", "6"], ["148", "4", "2"], ["149", "2.5", "7"], ["150", "4.8", "1"], ["151", "6.8", "1"], ["152", "4.1", "3"], ["153", "6.1", "2"], ["154", "6.9", "1"], ["155", "5.8", "3"], ["156", "10.5", "1"], ["157", "3.4", "5"], ["158", "6.2", "2"], ["159", "6.3", "3"], ["160", "1.4", "4"], ["161", "7.6", "1"], ["162", "5.2", "1"], ["163", "4.4", "2"], ["164", "2.3", "6"], ["165", "3.2", "5"], ["166", "2", "6"], ["167", "3.2", "3"], ["168", "2.1", "8"], ["169", "6.5", "2"], ["170", "9.1", "1"], ["171", "6", "3"], ["172", "2.2", "7"], ["173", "7.1", "2"], ["174", "5.6", "1"], ["175", "3.2", "4"], ["176", "1.4", "6"], ["177", "8", "1"], ["178", "6.8", "1"], ["179", "5.4", "2"], ["180", "5", "2"], ["181", "3.9", "6"], ["182", "2", "5"], ["183", "4.1", "1"], ["184", "3.9", "6"], ["185", "6.4", "2"], ["186", "2.6", "5"], ["187", "7.1", "1"], ["188", "0.5", "6"], ["189", "2.5", "4"], ["190", "7.4", "1"], ["191", "8.6", "1"], ["192", "1.6", "7"], ["193", "2.2", "5"], ["194", "0.6", "9"], ["195", "6", "3"], ["196", "5.2", "1"], ["197", "4", "4"], ["198", "2.1", "5"], ["199", "4.9", "2"], ["200", "2.2", "5"], ["201", "6.7", "2"], ["202", "6.1", "1"], ["203", "8.4", "1"], ["204", "6.6", "1"], ["205", "0.5", "6"], ["206", "3.3", "3"], ["207", "6.9", "1"], ["208", "4.1", "1"], ["209", "3.7", "4"], ["210", "3.8", "6"], ["211", "2.6", "6"], ["212", "1.5", "5"], ["213", "6.1", "2"], ["214", "3.3", "2"], ["215", "5.6", "4"], ["216", "8.2", "1"], ["217", "6.5", "1"], ["218", "5.4", "4"], ["219", "5.4", "1"], ["220", "6.1", "3"], ["221", "4.2", "2"], ["222", "2.9", "4"], ["223", "8", "1"], ["224", "3.5", "5"], ["225", "3.3", "5"], ["226", "5.3", "4"], ["227", "4.8", "2"], ["228", "3.9", "4"], ["229", "10", "1"], ["230", "1", "7"], ["231", "4.1", "1"], ["232", "2.5", "5"], ["233", "9.4", "1"], ["234", "4.1", "5"], ["235", "5", "1"], ["236", "6.3", "1"], ["237", "6.3", "1"], ["238", "4.3", "4"], ["239", "5.3", "1"], ["240", "4.4", "1"]], "rjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "사용자만족도 ↔ 응답시간초", "subtitle": "ρ -0.85 · r -0.82", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[행번호]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([응답시간초])", "qLabel": "응답시간초", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Avg([사용자만족도]) >= 5, RGB(240,68,82), If(Avg([사용자만족도]) <= 1, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Avg([사용자만족도])", "qLabel": "사용자만족도", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}, "pjson": {"qInfo": {"qType": "scatterplot"}, "visualization": "scatterplot", "title": "사용자만족도 ↔ 응답시간초", "subtitle": "ρ -0.85 · r -0.82", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[점]"], "qFieldLabels": ["표본 점"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([응답시간초])", "qLabel": "응답시간초", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qAttributeExpressions": [{"qExpression": "If(Sum([사용자만족도]) >= 5, RGB(240,68,82), If(Sum([사용자만족도]) <= 1, RGB(49,130,246), RGB(139,92,246)))", "id": "colorByExpression", "label": "값 구간 색"}]}, {"qDef": {"qDef": "Sum([사용자만족도])", "qLabel": "사용자만족도", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byExpression", "expressionIsColor": true, "useBaseColors": "off"}}}, "pbl_lens-1": {"model": {"type": "barchart", "title": "질의유형별 평균 응답시간초", "subtitle": "η² 0.18 · n 450", "message": null, "dataSource": "pbl_lens_미리보기1 · 4행", "notes": [], "categories": ["소요판단", "현황비교", "재산현황", "가동률"], "series": [{"name": "평균 응답시간초", "values": [5.947916666666667, 4.829457364341085, 4.1838461538461535, 3.1726315789473682], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0.0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "질의유형", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "질의유형", "label": "질의유형"}], "measures": [{"label": "평균 응답시간초", "real": "Avg([응답시간초])", "preview": "Sum([응답시간초 합계]) / Sum([건수])", "fmt": "#,##0.0", "series": null}], "header": ["질의유형", "응답시간초 합계", "건수"], "rows": [["소요판단", "571", "96"], ["현황비교", "623", "129"], ["재산현황", "543.9", "130"], ["가동률", "301.4", "95"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "질의유형별 평균 응답시간초", "subtitle": "η² 0.18 · n 450", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[질의유형]"], "qFieldLabels": ["질의유형"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([응답시간초])", "qLabel": "평균 응답시간초", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "질의유형"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "질의유형별 평균 응답시간초", "subtitle": "η² 0.18 · n 450", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[질의유형]"], "qFieldLabels": ["질의유형"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([응답시간초 합계]) / Sum([건수])", "qLabel": "평균 응답시간초", "qNumFormat": {"qType": "F", "qFmt": "#,##0.0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "질의유형"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}}, "pps_qa-4": {"model": {"type": "combochart", "title": "월별 건수와 평균 조회수 추이", "subtitle": "기간 42개 월 · ρ(시간) -0.76", "message": null, "dataSource": "pps_qa_미리보기4 · 42행", "notes": ["차원 값 42개 중 30개만 표시"], "categories": ["2022-01", "2022-02", "2022-03", "2022-04", "2022-05", "2022-06", "2022-07", "2022-08", "2022-09", "2022-10", "2022-11", "2022-12", "2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06"], "series": [{"name": "건수", "values": [11, 23, 22, 34, 45, 29, 21, 14, 15, 20, 38, 27, 27, 31, 31, 30, 23, 28, 15, 23, 22, 28, 23, 13, 15, 15, 24, 19, 23, 25], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}, {"name": "평균 조회수", "values": [420.72727272727275, 454.30434782608694, 437.8636363636364, 644.2647058823529, 471.8, 585.1379310344828, 538.9047619047619, 606.5714285714286, 501.26666666666665, 639.95, 571.6052631578947, 508.3703703703704, 526.4074074074074, 555.0967741935484, 486.5483870967742, 533.1, 446.5217391304348, 396.25, 384.6666666666667, 530.695652173913, 437, 594.4285714285714, 473.6521739130435, 494.84615384615387, 550.8666666666667, 409.93333333333334, 503.0416666666667, 418.3157894736842, 333.2173913043478, 409.04], "kind": "line", "axis": 1, "pointColors": null, "format": "#,##0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": false, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": true, "footnote": "", "dimensionLabel": "월", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "auto", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "kind": "combo", "sort": "dim_text", "realDim": "[월]", "dims": [{"name": "월", "label": "월"}], "measures": [{"label": "건수", "real": "Count([회신일자])", "preview": "Sum([건수])", "fmt": "#,##0", "series": {"type": "bar", "axis": 0}}, {"label": "평균 조회수", "real": "Avg([조회수])", "preview": "Sum([조회수 합계]) / Sum([건수])", "fmt": "#,##0", "series": {"type": "line", "axis": 1}}], "header": ["월", "조회수 합계", "건수"], "rows": [["2022-01", "4628", "11"], ["2022-02", "10449", "23"], ["2022-03", "9633", "22"], ["2022-04", "21905", "34"], ["2022-05", "21231", "45"], ["2022-06", "16969", "29"], ["2022-07", "11317", "21"], ["2022-08", "8492", "14"], ["2022-09", "7519", "15"], ["2022-10", "12799", "20"], ["2022-11", "21721", "38"], ["2022-12", "13726", "27"], ["2023-01", "14213", "27"], ["2023-02", "17208", "31"], ["2023-03", "15083", "31"], ["2023-04", "15993", "30"], ["2023-05", "10270", "23"], ["2023-06", "11095", "28"], ["2023-07", "5770", "15"], ["2023-08", "12206", "23"], ["2023-09", "9614", "22"], ["2023-10", "16644", "28"], ["2023-11", "10894", "23"], ["2023-12", "6433", "13"], ["2024-01", "8263", "15"], ["2024-02", "6149", "15"], ["2024-03", "12073", "24"], ["2024-04", "7948", "19"], ["2024-05", "7664", "23"], ["2024-06", "10226", "25"], ["2024-07", "8217", "21"], ["2024-08", "6512", "19"], ["2024-09", "8308", "23"], ["2024-10", "3660", "16"], ["2024-11", "5289", "21"], ["2024-12", "5640", "20"], ["2025-01", "143", "1"], ["2025-02", "1250", "4"], ["2025-03", "2018", "7"], ["2025-04", "1010", "5"], ["2025-05", "1698", "10"], ["2025-06", "379", "4"]], "rjson": {"qInfo": {"qType": "combochart"}, "visualization": "combochart", "title": "월별 건수와 평균 조회수 추이", "subtitle": "기간 42개 월 · ρ(시간) -0.76", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[월]"], "qFieldLabels": ["월"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Count([회신일자])", "qLabel": "건수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}, "series": {"type": "bar", "axis": 0}}}, {"qDef": {"qDef": "Avg([조회수])", "qLabel": "평균 조회수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}, "series": {"type": "line", "axis": 1}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": true}, "color": {"auto": true}}, "pjson": {"qInfo": {"qType": "combochart"}, "visualization": "combochart", "title": "월별 건수와 평균 조회수 추이", "subtitle": "기간 42개 월 · ρ(시간) -0.76", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[월]"], "qFieldLabels": ["월"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([건수])", "qLabel": "건수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}, "series": {"type": "bar", "axis": 0}}}, {"qDef": {"qDef": "Sum([조회수 합계]) / Sum([건수])", "qLabel": "평균 조회수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}, "series": {"type": "line", "axis": 1}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 3, "qHeight": 1000}]}, "legend": {"show": true}, "color": {"auto": true}}}, "pps_qa-2": {"model": {"type": "barchart", "title": "대분류별 평균 회신 글자수", "subtitle": "η² 0.14 · n 765", "message": null, "dataSource": "pps_qa_미리보기2 · 5행", "notes": [], "categories": ["계약금액조정", "공동계약  하도급 및 대형공사", "계약체결 및 관리", "입찰 및 낙찰자선정", "정부계약제도 일반"], "series": [{"name": "평균 회신 글자수", "values": [1295.1938775510205, 1124.9574468085107, 1116.872, 955.7650273224044, 953.4568965517242], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "대분류", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "대분류", "label": "대분류"}], "measures": [{"label": "평균 회신 글자수", "real": "Avg([회신 글자수])", "preview": "Sum([회신 글자수 합계]) / Sum([건수])", "fmt": "#,##0", "series": null}], "header": ["대분류", "회신 글자수 합계", "건수"], "rows": [["계약금액조정", "380787", "294"], ["공동계약  하도급 및 대형공사", "52873", "47"], ["계약체결 및 관리", "139609", "125"], ["입찰 및 낙찰자선정", "174905", "183"], ["정부계약제도 일반", "110601", "116"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "대분류별 평균 회신 글자수", "subtitle": "η² 0.14 · n 765", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[대분류]"], "qFieldLabels": ["대분류"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([회신 글자수])", "qLabel": "평균 회신 글자수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "대분류"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "대분류별 평균 회신 글자수", "subtitle": "η² 0.14 · n 765", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[대분류]"], "qFieldLabels": ["대분류"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([회신 글자수 합계]) / Sum([건수])", "qLabel": "평균 회신 글자수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "대분류"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}}, "pps_qa-1": {"model": {"type": "barchart", "title": "대분류별 평균 조회수", "subtitle": "η² 0.04 · n 765", "message": null, "dataSource": "pps_qa_미리보기1 · 5행", "notes": [], "categories": ["공동계약  하도급 및 대형공사", "입찰 및 낙찰자선정", "계약체결 및 관리", "계약금액조정", "정부계약제도 일반"], "series": [{"name": "평균 조회수", "values": [556.2553191489362, 507.6885245901639, 499.592, 458.5748299319728, 335.5689655172414], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "대분류", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "대분류", "label": "대분류"}], "measures": [{"label": "평균 조회수", "real": "Avg([조회수])", "preview": "Sum([조회수 합계]) / Sum([건수])", "fmt": "#,##0", "series": null}], "header": ["대분류", "조회수 합계", "건수"], "rows": [["공동계약  하도급 및 대형공사", "26144", "47"], ["입찰 및 낙찰자선정", "92907", "183"], ["계약체결 및 관리", "62449", "125"], ["계약금액조정", "134821", "294"], ["정부계약제도 일반", "38926", "116"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "대분류별 평균 조회수", "subtitle": "η² 0.04 · n 765", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[대분류]"], "qFieldLabels": ["대분류"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([조회수])", "qLabel": "평균 조회수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "대분류"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "대분류별 평균 조회수", "subtitle": "η² 0.04 · n 765", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[대분류]"], "qFieldLabels": ["대분류"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([조회수 합계]) / Sum([건수])", "qLabel": "평균 조회수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "대분류"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}}, "d2b_faq-2": {"model": {"type": "barchart", "title": "구분별 평균 연간 조회수", "subtitle": "η² 0.26 · n 101", "message": null, "dataSource": "d2b_faq_미리보기2 · 13행", "notes": [], "categories": ["업체등록", "지문인식관련", "전자계약", "입찰참가신청서제출", "입찰서제출", "인증관련문의", "전자입찰일반", "선금(방위사업청)", "납품대가(방위사업청)", "전자문서유통", "홈페이지일반", "기타", "착·중도금(방위사업청)"], "series": [{"name": "평균 연간 조회수", "values": [2114.6666666666665, 350.45454545454544, 349, 290.6, 282, 229.88888888888889, 145.8846153846154, 131.5, 104.25, 97, 90, 83.33333333333333, 76], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}], "stacked": false, "horizontal": true, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "구분", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "구분", "label": "구분"}], "measures": [{"label": "평균 연간 조회수", "real": "Avg([연간 조회수])", "preview": "Sum([연간 조회수 합계]) / Sum([건수])", "fmt": "#,##0", "series": null}], "header": ["구분", "연간 조회수 합계", "건수"], "rows": [["업체등록", "12688", "6"], ["지문인식관련", "3855", "11"], ["전자계약", "1047", "3"], ["입찰참가신청서제출", "1453", "5"], ["입찰서제출", "564", "2"], ["인증관련문의", "2069", "9"], ["전자입찰일반", "3793", "26"], ["선금(방위사업청)", "1315", "10"], ["납품대가(방위사업청)", "834", "8"], ["전자문서유통", "97", "1"], ["홈페이지일반", "90", "1"], ["기타", "250", "3"], ["착·중도금(방위사업청)", "1216", "16"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "구분별 평균 연간 조회수", "subtitle": "η² 0.26 · n 101", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[구분]"], "qFieldLabels": ["구분"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([연간 조회수])", "qLabel": "평균 연간 조회수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "구분"}}, "dataPoint": {"showLabels": true}, "orientation": "horizontal"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "구분별 평균 연간 조회수", "subtitle": "η² 0.26 · n 101", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[구분]"], "qFieldLabels": ["구분"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([연간 조회수 합계]) / Sum([건수])", "qLabel": "평균 연간 조회수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "구분"}}, "dataPoint": {"showLabels": true}, "orientation": "horizontal"}}, "d2b_faq-1": {"model": {"type": "barchart", "title": "게시 후 경과 연수에 따른 평균 조회수", "subtitle": "ρ 0.81 · n 101", "message": null, "dataSource": "d2b_faq_미리보기1 · 14행", "notes": [], "categories": ["0", "3", "3.5", "6.1", "7.3", "9.3", "10", "11.9", "12.5", "14.7", "15.7", "15.9", "18.5", "20"], "series": [{"name": "평균 조회수", "values": [35.77777777777778, 294.85714285714283, 1049.3333333333333, 3270, 3426, 2799, 2189.5, 67513.5, 2748.5, 5715, 6320, 3793.8636363636365, 2488, 2953.125], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "게시 후 경과 연수", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byMeasure", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": true}, "kind": "bar", "sort": "dim_num", "realDim": null, "dims": [{"name": "게시 후 경과 연수", "label": "게시 후 경과 연수"}], "measures": [{"label": "평균 조회수", "real": "Avg([조회수])", "preview": "Sum([조회수 합계]) / Sum([건수])", "fmt": "#,##0", "series": null}], "header": ["게시 후 경과 연수", "조회수 합계", "건수"], "rows": [["0", "322", "9"], ["3", "10320", "35"], ["3.5", "6296", "6"], ["6.1", "3270", "1"], ["7.3", "3426", "1"], ["9.3", "2799", "1"], ["10", "4379", "2"], ["11.9", "135027", "2"], ["12.5", "21988", "8"], ["14.7", "17145", "3"], ["15.7", "12640", "2"], ["15.9", "83465", "22"], ["18.5", "2488", "1"], ["20", "23625", "8"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "게시 후 경과 연수에 따른 평균 조회수", "subtitle": "ρ 0.81 · n 101", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[게시 후 경과 연수]"], "qFieldLabels": ["게시 후 경과 연수"], "qSortCriterias": [{"qSortByNumeric": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([조회수])", "qLabel": "평균 조회수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byMeasure", "measureScheme": "sg", "byMeasureDef": {"type": "expression", "key": "Avg([조회수])", "label": "평균 조회수"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "게시 후 경과 연수에 따른 평균 조회수", "subtitle": "ρ 0.81 · n 101", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[게시 후 경과 연수]"], "qFieldLabels": ["게시 후 경과 연수"], "qSortCriterias": [{"qSortByNumeric": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([조회수 합계]) / Sum([건수])", "qLabel": "평균 조회수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byMeasure", "measureScheme": "sg", "byMeasureDef": {"type": "expression", "key": "Sum([조회수 합계]) / Sum([건수])", "label": "평균 조회수"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}}, "koica_qa-1": {"model": {"type": "barchart", "title": "근거 유형별 평균 답변 글자수", "subtitle": "η² 0.08 · n 259", "message": null, "dataSource": "koica_qa_미리보기1 · 5행", "notes": [], "categories": ["FAQ", "법령", "기타·내부 질의", "매뉴얼·가이드", "계약예규·조건"], "series": [{"name": "평균 답변 글자수", "values": [325.4166666666667, 238.41176470588235, 205.55828220858896, 195.44444444444446, 171.8421052631579], "kind": "bar", "axis": 0, "pointColors": null, "format": "#,##0"}], "stacked": false, "horizontal": false, "donut": false, "showLabels": true, "showMarkers": false, "axisMin": null, "axisMax": null, "showLegend": false, "footnote": "", "dimensionLabel": "근거 유형", "tableHeaders": [], "tableRows": [], "tableDimensionCount": 0, "points": [], "xLabel": "", "yLabel": "", "referenceLines": [], "boxes": [], "distributionShowPoints": true, "distributionShowBox": true, "boxMethod": "", "colorMode": "byDimension", "primaryColor": null, "seriesAreDimension": false, "colorByFirstDimension": false}, "kind": "bar", "sort": "measure_desc", "realDim": null, "dims": [{"name": "근거 유형", "label": "근거 유형"}], "measures": [{"label": "평균 답변 글자수", "real": "Avg([답변 글자수])", "preview": "Sum([답변 글자수 합계]) / Sum([건수])", "fmt": "#,##0", "series": null}], "header": ["근거 유형", "답변 글자수 합계", "건수"], "rows": [["FAQ", "7810", "24"], ["법령", "4053", "17"], ["기타·내부 질의", "33506", "163"], ["매뉴얼·가이드", "7036", "36"], ["계약예규·조건", "3265", "19"]], "rjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "근거 유형별 평균 답변 글자수", "subtitle": "η² 0.08 · n 259", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[근거 유형]"], "qFieldLabels": ["근거 유형"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Avg([답변 글자수])", "qLabel": "평균 답변 글자수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "근거 유형"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}, "pjson": {"qInfo": {"qType": "barchart"}, "visualization": "barchart", "title": "근거 유형별 평균 답변 글자수", "subtitle": "η² 0.08 · n 259", "qHyperCubeDef": {"qDimensions": [{"qDef": {"qFieldDefs": ["[근거 유형]"], "qFieldLabels": ["근거 유형"], "qSortCriterias": [{"qSortByAscii": 1}]}, "qNullSuppression": true}], "qMeasures": [{"qDef": {"qDef": "Sum([답변 글자수 합계]) / Sum([건수])", "qLabel": "평균 답변 글자수", "qNumFormat": {"qType": "F", "qFmt": "#,##0", "qnDec": 2, "qUseThou": 1, "qDec": ".", "qThou": ","}}, "qSortBy": {"qSortByNumeric": -1}}], "qSuppressZero": false, "qSuppressMissing": true, "qInitialDataFetch": [{"qLeft": 0, "qTop": 0, "qWidth": 2, "qHeight": 1000}], "qInterColumnSortOrder": [1, 0]}, "legend": {"show": false}, "color": {"auto": false, "mode": "byDimension", "byDimDef": {"type": "index", "key": "0", "label": "근거 유형"}}, "dataPoint": {"showLabels": true}, "orientation": "vertical"}}}</script></main></div>
+<script src="assets/text.js"></script><script src="assets/chart.js"></script><script src="assets/page.js"></script><script src="assets/opt.js"></script>
+</body></html>

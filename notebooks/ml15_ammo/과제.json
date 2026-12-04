@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml15_ammo",
+ "title": "탄약 관련 조달 계약금액 규모 예측 (탄약고·사격장·폭발물 처리)",
+ "metric": "mae",
+ "label": "계약금액(log10)",
+ "problem_no": 15,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   0.4459,
+   1.0
+  ],
+  [
+   0.4668,
+   0.8
+  ],
+  [
+   0.5155,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 0.5155,
+  "baseline_val": 0.4668,
+  "target_val": 0.4459
+ },
+ "experiments": [
+  {
+   "name": "① 계약기간(일) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "계약기간(일)"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 모델을 HistGradientBoosting 으로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "hgb"
+    }
+   ]
+  },
+  {
+   "name": "④ 파생 변수 장기 계약 추가",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "contains": "장기 계약"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "예정가격을 입력에서 뺀 이유는?",
+   "options": [
+    "a) 계약금액과 거의 같이 움직여 정답을 미리 보는 셈이라서",
+    "b) 결측이 많아서",
+    "c) 글자 열이라서"
+   ],
+   "answer_hash": "481acbef22"
+  },
+  {
+   "q": "정답을 계약금액 대신 log10(계약금액)으로 둔 이유는?",
+   "options": [
+    "a) 금액이 수십만 원~수백억 원으로 차이가 커서, 큰 계약이 오차를 독차지하지 않게",
+    "b) 계산이 빨라서",
+    "c) 음수가 많아서"
+   ],
+   "answer_hash": "481acbef22"
+  }
+ ],
+ "report_keywords": [
+  "mae",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

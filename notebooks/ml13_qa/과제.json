@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml13_qa",
+ "title": "조달 계약 질의를 분야별로 자동 분류 (조달청 해석사례)",
+ "metric": "accuracy",
+ "label": "대분류",
+ "problem_no": 13,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   0.6504,
+   1.0
+  ],
+  [
+   0.6504,
+   0.8
+  ],
+  [
+   0.374,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 0.374,
+  "baseline_val": 0.6504,
+  "target_val": 0.6504
+ },
+ "experiments": [
+  {
+   "name": "① 단어_설계변경 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "단어_설계변경"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 모델을 HistGradientBoosting 으로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "hgb"
+    }
+   ]
+  },
+  {
+   "name": "④ 파생 변수 단어 종류 수 추가",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "contains": "단어 종류 수"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "회신 글자수를 입력에서 뺀 이유는?",
+   "options": [
+    "a) 답변이 나온 뒤에야 알 수 있는 값이라, 질의를 받는 순간엔 쓸 수 없어서",
+    "b) 숫자가 너무 커서",
+    "c) 결측이 많아서"
+   ],
+   "answer_hash": "8daf23cf36"
+  },
+  {
+   "q": "\"설계변경\" 단어를 뺐더니 정확도가 크게 떨어졌다면?",
+   "options": [
+    "a) 계약금액조정 분야는 \"설계변경\" 한 단어가 가장 강한 단서다",
+    "b) 모델이 과적합되었다",
+    "c) 데이터가 시간순이 아니다"
+   ],
+   "answer_hash": "8daf23cf36"
+  }
+ ],
+ "report_keywords": [
+  "accuracy",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "set": "머신러닝보고서_ml14_drawing",
+ "title": "도면 표제란 오류 자동 검사 (어느 칸이 틀렸나)",
+ "metric": "accuracy",
+ "label": "오류 계열",
+ "problem_no": 14,
+ "test_file": "test_x.csv",
+ "key_col": "id",
+ "tiers": [
+  [
+   0.934,
+   1.0
+  ],
+  [
+   0.7358,
+   0.8
+  ],
+  [
+   0.2075,
+   0.5
+  ]
+ ],
+ "ref": {
+  "naive_val": 0.2075,
+  "baseline_val": 0.7358,
+  "target_val": 0.934
+ },
+ "experiments": [
+  {
+   "name": "① 날짜 칸 특징(날짜_잉크) 빼기",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "not_contains": "날짜_잉크(%)"
+    }
+   ]
+  },
+  {
+   "name": "② 모델을 랜덤 포레스트로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "rf"
+    }
+   ]
+  },
+  {
+   "name": "③ 모델을 HistGradientBoosting 으로",
+   "rules": [
+    {
+     "key": "MODEL",
+     "eq": "hgb"
+    }
+   ]
+  },
+  {
+   "name": "④ 파생 변수 제목 칸 밀도 추가",
+   "rules": [
+    {
+     "key": "FEATURES",
+     "contains": "제목 칸 밀도"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "q": "파일 이름(예: Part3_D02_1.jpg)을 입력에서 뺀 이유는?",
+   "options": [
+    "a) 이름 안에 오류 코드(정답)가 들어 있어서",
+    "b) 글자라서 모델에 못 넣어서",
+    "c) 파일마다 길이가 달라서"
+   ],
+   "answer_hash": "c28a7bbcab"
+  },
+  {
+   "q": "칸별 잉크 양만으로 \"척도 1:10이 1to2로 잘못 적힘\" 같은 오류를 잡기 어려운 이유는?",
+   "options": [
+    "a) 칸이 채워져 있어 잉크 양은 비슷하고, 글자 내용을 읽어야 틀린 걸 알 수 있어서",
+    "b) 척도 칸이 너무 커서",
+    "c) 이미지가 흑백이라서"
+   ],
+   "answer_hash": "c28a7bbcab"
+  }
+ ],
+ "report_keywords": [
+  "accuracy",
+  "FEATURES",
+  "MODEL",
+  "변수",
+  "검증"
+ ]
+}
